@@ -62,6 +62,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           name="business-profile-verification"
           content="DZ8hxLG1w_gC0aRG_4RJPt6DGZzaidUAzS8l3P5aa4g"
         />
+        <meta
+          name="business-profile-verification"
+          content="DZ8hxLG1w_gC0aRG_4RJPt6DGZzaidUAzS8l3P5aa4g"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(OrganizationSchema) }}
