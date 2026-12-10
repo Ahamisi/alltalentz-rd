@@ -58,6 +58,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           name="google-site-verification"
           content="lYMDAYOc3Se9uAkUoehfNd6vA7MfyKMJtvNc8gKOAQo"
         />
+        <meta
+          name="business-profile-verification"
+          content="DZ8hxLG1w_gC0aRG_4RJPt6DGZzaidUAzS8l3P5aa4g"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(OrganizationSchema) }}
