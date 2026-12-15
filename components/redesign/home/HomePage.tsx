@@ -1,4 +1,7 @@
+import AskAi from "@/components/redesign/AskAi";
 import Header from "@/components/redesign/Header";
+import LeadPopup from "@/components/redesign/LeadPopup";
+import ThemeSwitch from "@/components/redesign/ThemeSwitch";
 import Footer from "@/components/redesign/Footer";
 import FAQ from "./FAQ";
 import FinalCta from "./FinalCta";
@@ -25,6 +28,9 @@ export default function HomePage() {
       <FAQ />
       <FinalCta />
       <Footer />
+      <AskAi />
+      <ThemeSwitch />
+      <LeadPopup />
     </div>
   );
 }

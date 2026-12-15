@@ -99,3 +99,15 @@ Component-level loops (marquees, glass stacks, story roadmap) live on the Design
     No pages exist yet for Terms, Cookie policy or Security; they point at /privacy-policy, as the old footer did.
   - Newsletter submits to Substack (blog.alltalentz.com/subscribe) in a new tab, replacing the old footer's
     plain link to the blog.
+- Home: floating Ask AI, theme switch and lead popup done (positions and sizes match Figma).
+  - Ask AI (`components/redesign/AskAi.tsx`) is the prototype's scripted assistant: four quick questions,
+    1.2s typing indicator, canned answer + one action + two follow-ups, 200ms dissolves. It is not
+    connected to a model. Typed questions get a "talk to our team" hand-off (copy not in the design).
+    Tawk live chat still loads site-wide; its bubble sits below these buttons and doesn't overlap.
+  - Theme switch: the prototype wires neither option and no dark page designs exist, so the choice is
+    saved but pages stay light. Needs dark designs, or hide the switch, before launch.
+  - Lead popup (`components/redesign/LeadPopup.tsx`): opens 0.8s after load, 350ms fade, once per browser
+    session. Posts to /api/quick-lead (same as the old welcome popup: email, Sheets, HubSpot). The
+    success and error states aren't designed; they reuse the card's styles.
+  - Tailwind 3 only has opacity steps of 5/10 (and 0/100…); values like `/55` silently don't generate —
+    use `/[0.55]`.

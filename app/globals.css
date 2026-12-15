@@ -319,3 +319,9 @@ li.dot.selected {
 @media (prefers-reduced-motion: reduce) {
   .chart-draw, .chart-reveal, .chart-pop, .chart-grow { animation: none !important; }
 }
+
+/* 2026 redesign: Figma "dissolve" transitions for floating UI (Ask AI panel, lead popup). */
+@keyframes ai-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
