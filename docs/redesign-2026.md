@@ -71,3 +71,12 @@ Component-level loops (marquees, glass stacks, story roadmap) live on the Design
   - Wax seals are Figma renders (2x WebP, shadow included), placed at the 198px instance scale.
   - Serif display lines use Instrument Serif Italic (`font-serif italic`).
   - Assets: `public/redesign/{seals,logos,industries,home}`.
+- Home: How it works and Testimonials done; both match Figma heights (912 / 918).
+  - How it works accordion: open step 600px, closed 260px; auto-advances every 4s while in view, click a
+    step to open it; 600ms ease-in-out (width, colours, body fade, window slide). No auto-advance under
+    reduced motion.
+  - Testimonials ring: 5 stories, centre card 784×440 with two spines each side; next story every 5s
+    while in view, arrows/spines change it; 600ms ease-in-out. Client name/role are still the design's
+    placeholders, and the play button is decorative until client videos exist.
+  - Figma API rate limit hit (see below); vectors for these sections were rendered from cached
+    geometry rather than the images endpoint. Assets: `public/redesign/{how,testimonials}`.

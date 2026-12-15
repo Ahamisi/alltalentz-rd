@@ -1,7 +1,9 @@
 import Header from "@/components/redesign/Header";
 import HeroSlider from "./HeroSlider";
+import HowItWorks from "./HowItWorks";
 import Industries from "./Industries";
 import Stats from "./Stats";
+import Testimonials from "./Testimonials";
 import Trusted from "./Trusted";
 
 // Figma: Home · Desktop (39:2). Sections are added top to bottom as they're built.
@@ -13,6 +15,8 @@ export default function HomePage() {
       <Trusted />
       <Stats />
       <Industries />
+      <HowItWorks />
+      <Testimonials />
     </div>
   );
 }
