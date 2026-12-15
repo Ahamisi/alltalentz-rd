@@ -1,8 +1,10 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import Button from "@/components/redesign/Button";
+import { saveHiringBrief } from "@/lib/redesign/hiringBrief";
 import { ROUTES } from "@/lib/redesign/routes";
 
 // Figma: Home · Desktop › Get started (173:2048). 1440×1270 at desktop.
@@ -130,10 +132,109 @@ function BriefBuilder() {
   );
 }
 
+// Figma: Home · Mobile › Get started (1027:23154). A real short form instead of the desktop demo.
+// "Get my shortlist" hands the answers to the request-talent form (sessionStorage, no URL params).
+const M_INDUSTRIES = ["Healthcare", "Technology", "Finance", "Construction", "Legal", "Pest Control", "Other"];
+const M_SIZES = ["1", "2–5", "6–10", "10+"];
+// Shown label → request-talent timeline value.
+const M_TIMELINES: [string, string][] = [
+  ["ASAP", "ASAP"],
+  ["This month", "Within 30 days"],
+  ["Within 3 months", "Within 90 days"],
+  ["Just planning", "Planning ahead"],
+];
+
+const mLabel = "text-[14px] font-medium leading-[20px] text-[#52525B]";
+const mInput =
+  "h-[52px] w-full rounded-[14px] bg-white pl-[16px] pr-[14px] text-[16px] leading-[24px] text-[#18181B] shadow-[inset_0_0_0_1px_#71717A] outline-none focus:shadow-[inset_0_0_0_1.5px_#E07E0B]";
+
+function Chevron() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#52525B" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="pointer-events-none absolute right-[14px] top-1/2 -translate-y-1/2">
+      <path d="M4.5 7L9 11.5 13.5 7" />
+    </svg>
+  );
+}
+
+function MobileBrief() {
+  const router = useRouter();
+  const [industry, setIndustry] = useState("Healthcare");
+  const [size, setSize] = useState("2–5");
+  const [timeline, setTimeline] = useState("Within 30 days");
+  const [email, setEmail] = useState("");
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    saveHiringBrief({ industry, timeline, email: email.trim() || undefined, roles: `Team size: ${size}` });
+    router.push(ROUTES.getTalentz);
+  };
+
+  const select = (label: string, value: string, set: (v: string) => void, options: [string, string][]) => (
+    <label className="flex flex-col gap-[6px]">
+      <span className={mLabel}>{label}</span>
+      <span className="relative">
+        <select value={value} onChange={(e) => set(e.target.value)} className={`${mInput} appearance-none`}>
+          {options.map(([text, v]) => (
+            <option key={v} value={v}>
+              {text}
+            </option>
+          ))}
+        </select>
+        <Chevron />
+      </span>
+    </label>
+  );
+
+  return (
+    <div className="flex flex-col gap-[20px] px-[24px] py-[56px] lg:hidden">
+      <h2 className="text-[24px] font-semibold leading-[32px] tracking-[-0.24px] text-[#18181B]">
+        Tell us who you need. We&apos;ll send a shortlist in 48 hours.
+      </h2>
+      <p className="text-[16px] leading-[24px] text-[#52525B]">Four quick questions. No commitment and no hidden fees.</p>
+      <a href="tel:+16145021440" className="text-[14px] font-medium leading-[20px] text-[#A65A08]">
+        Prefer to talk? +1 (614) 502-1440
+      </a>
+      <form
+        onSubmit={submit}
+        className="flex flex-col gap-[16px] rounded-[24px] bg-white px-[21px] py-[25px] shadow-[inset_0_0_0_1px_#E4E4E7]"
+      >
+        <h3 className="text-[18px] font-semibold leading-[24px] text-[#18181B]">Your hiring brief</h3>
+        <p className="text-[14px] leading-[20px] text-[#52525B]">
+          Ready to see your shortlist in 48 hours? Takes under a minute.
+        </p>
+        {select("Which industry are you hiring for?", industry, setIndustry, M_INDUSTRIES.map((i) => [i, i]))}
+        {select("How many people?", size, setSize, M_SIZES.map((x) => [x, x]))}
+        {select("How soon?", timeline, setTimeline, M_TIMELINES)}
+        <label className="flex flex-col gap-[6px]">
+          <span className={mLabel}>Your work email</span>
+          <input
+            type="email"
+            autoComplete="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="name@company.com"
+            className={`${mInput} placeholder:text-[#71717A]`}
+          />
+        </label>
+        <button
+          type="submit"
+          className="flex h-[52px] items-center justify-center gap-[8px] rounded-full bg-[#F99621] text-[16px] font-medium leading-[24px] text-[#09090B]"
+        >
+          Get my shortlist
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M3.5 9h11M10 4.5L14.5 9 10 13.5" />
+          </svg>
+        </button>
+      </form>
+    </div>
+  );
+}
+
 export default function GetStarted() {
   return (
-    <section className="bg-[#FAFAFA] py-[112px]">
-      <div className="flex flex-col items-center text-center">
+    <section className="bg-[#FAFAFA]">
+      <MobileBrief />
+      <div className="desk-zoom hidden flex-col items-center py-[112px] text-center lg:flex">
         <h2 className="w-[720px] text-[40px] font-semibold leading-[48px] tracking-[-0.4px] text-[#18181B]">
           Tell us who you need.
           <br />

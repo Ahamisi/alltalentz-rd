@@ -92,9 +92,91 @@ const CERTS = [
   { src: "/redesign/footer/hipaa.webp", alt: "HIPAA compliant", w: 100, h: 56 },
 ];
 
+const MOBILE_CERTS = [
+  { src: "/redesign/footer/iso-27001.webp", alt: "ISO 27001 certified", w: 61, h: 61 },
+  { src: "/redesign/footer/aicpa-soc.webp", alt: "AICPA SOC", w: 51, h: 51 },
+  { src: "/redesign/footer/gptw.webp", alt: "Great Place to Work certified", w: 36, h: 51 },
+  { src: "/redesign/footer/hipaa.webp", alt: "HIPAA compliant", w: 85, h: 48 },
+];
+
+// Figma: Mobile · Footer (1027:23247). 390×1177.
+function MobileFooter() {
+  return (
+    <div className="relative flex flex-col gap-[28px] px-[24px] pt-[48px] lg:hidden">
+      <div className="flex flex-col gap-[16px]">
+        <Link href={ROUTES.home} aria-label="All Talentz home" className="self-start">
+          <Image src="/redesign/icons/logo.svg" alt="All Talentz" width={149} height={39} unoptimized />
+        </Link>
+        <p className="text-[16px] leading-[24px] text-[#52525B]">Pre-vetted remote talent from Africa, for US businesses.</p>
+        <div className="flex gap-[10px]">
+          {SOCIAL.map((s) => (
+            <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className={tileCls}>
+              {s.icon}
+            </a>
+          ))}
+        </div>
+        <form action="https://blog.alltalentz.com/subscribe" method="get" target="_blank" className="flex items-center gap-[8px]">
+          <input
+            type="email"
+            name="email"
+            required
+            aria-label="Email for news"
+            placeholder="Email for news"
+            className="h-[48px] min-w-0 flex-1 rounded-full bg-white px-[16px] text-[14px] leading-[20px] text-[#18181B] shadow-[inset_0_0_0_1px_#71717A] outline-none placeholder:text-[#71717A] focus:shadow-[inset_0_0_0_1.5px_#E07E0B]"
+          />
+          <button
+            type="submit"
+            className="h-[46px] w-[102px] shrink-0 rounded-full bg-[#F99621] text-[14px] font-medium leading-[20px] text-[#09090B]"
+          >
+            Subscribe
+          </button>
+        </form>
+      </div>
+
+      <nav aria-label="Footer" className="grid grid-cols-2 gap-x-[16px] gap-y-[28px]">
+        {COLUMNS.map((col) => (
+          <div key={col.heading} className="flex flex-col gap-[12px]">
+            <h2 className="text-[14px] font-medium leading-[20px] text-[#18181B]">{col.heading}</h2>
+            {col.links.map((l) => (
+              <Link key={l.label} href={l.href} className="self-start text-[14px] leading-[20px] text-[#52525B]">
+                {l.label}
+              </Link>
+            ))}
+          </div>
+        ))}
+      </nav>
+
+      <div className="flex items-center gap-[20px]">
+        {MOBILE_CERTS.map((c) => (
+          <Image key={c.src} src={c.src} alt={c.alt} width={c.w} height={c.h} />
+        ))}
+      </div>
+
+      <div className="h-px bg-[#F4F4F5]" />
+
+      <div className="flex flex-col gap-[8px] text-[12px] leading-[16px] text-[#52525B]">
+        <p>United States · 2020 Brice Road, Suite 180, Reynoldsburg, OH 43068</p>
+        <p>Nigeria · 151 Herbert Macaulay Way, Yaba, Lagos</p>
+        <p>© {new Date().getFullYear()} All Talentz LLC</p>
+      </div>
+
+      <div className="relative h-[240px]">
+        <Image src="/redesign/footer/landscape.webp" alt="" fill sizes="(max-width: 1023px) 100vw, 1px" className="object-cover" />
+        <span
+          aria-hidden
+          className="absolute inset-x-[-24px] top-[-20px] h-[120px]"
+          style={{ background: "linear-gradient(180deg, #FFF8EF 0%, rgba(255,248,239,0.92) 74%, rgba(255,248,239,0) 100%)" }}
+        />
+      </div>
+    </div>
+  );
+}
+
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-[#FFF8EF] px-[64px] pb-[420px] pt-[80px] font-geist">
+    <footer className="bg-[#FFF8EF] font-geist">
+      <MobileFooter />
+    <div className="desk-zoom relative hidden overflow-hidden px-[64px] pb-[420px] pt-[80px] lg:block">
       <Image
         src="/redesign/footer/landscape.webp"
         alt=""
@@ -189,6 +271,7 @@ export default function Footer() {
           </div>
         </div>
       </div>
+    </div>
     </footer>
   );
 }

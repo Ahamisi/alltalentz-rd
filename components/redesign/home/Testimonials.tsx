@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
+import { ArrowRight } from "@/components/redesign/icons";
 import { ROUTES } from "@/lib/redesign/routes";
 
 // Figma: Home · Desktop › Testimonials (169:15341). 1440×918 at desktop.
@@ -32,6 +33,8 @@ const SLOTS = [
 ];
 
 const N = STORIES.length;
+// Tab order in the mobile frame.
+const MOBILE_TAB_ORDER = ["restoration", "finance", "technology", "legal", "healthcare"] as const;
 const T = "duration-[600ms] ease-figma-in-out motion-reduce:transition-none";
 
 export default function Testimonials() {
@@ -40,14 +43,26 @@ export default function Testimonials() {
   const [cycle, setCycle] = useState(0);
   const reduce = useReducedMotion();
   const root = useRef<HTMLDivElement>(null);
+  const mobileRoot = useRef<HTMLDivElement>(null);
+  const tabsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const el = root.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.35 });
-    io.observe(el);
+    // Only one layout is displayed; the hidden one never intersects.
+    const els = [root.current, mobileRoot.current].filter(Boolean) as HTMLElement[];
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.target.getClientRects().length) setInView(e.isIntersecting);
+    }, { threshold: 0.35 });
+    els.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
+
+  // Mobile: keep the active story tab in view.
+  useEffect(() => {
+    const tabs = tabsRef.current;
+    if (!tabs || tabs.offsetParent === null) return;
+    const tab = tabs.querySelector<HTMLElement>(`[data-key="${STORIES[active].key}"]`);
+    if (tab) tabs.scrollTo({ left: tab.offsetLeft - 24, behavior: "smooth" });
+  }, [active]);
 
   useEffect(() => {
     if (!inView || reduce) return;
@@ -60,9 +75,79 @@ export default function Testimonials() {
     setCycle((c) => c + 1);
   };
 
+  const story = STORIES[active];
+
   return (
-    <section className="bg-[linear-gradient(180deg,#FFE9CF_0%,#FFF8EF_50%,#FDEBDD_100%)] py-[104px]">
-      <div className="flex flex-col items-center text-center">
+    <section className="bg-[linear-gradient(180deg,#FFE9CF_0%,#FFF8EF_50%,#FDEBDD_100%)]">
+      {/* Figma: Home · Mobile › Testimonials (1027:23127). One 342×420 story card with story tabs
+          below it; shares the desktop's 5s auto-advance. */}
+      <div className="flex flex-col gap-[20px] py-[56px] lg:hidden">
+        <h2 className="px-[24px] text-center text-[24px] font-semibold leading-[32px] tracking-[-0.24px] text-[#18181B]">
+          Teams that hired with All Talentz
+        </h2>
+        <p className="px-[24px] text-center text-[16px] leading-[24px] text-[#52525B]">
+          Hear how growing businesses across the U.S. built their teams with vetted All Talentz specialists.
+        </p>
+        <div ref={mobileRoot} role="region" aria-roledescription="carousel" aria-label="Customer stories" className="px-[24px]">
+          <div className="relative h-[420px] overflow-hidden rounded-[24px] bg-[#0B0B0F]">
+            {STORIES.map((s) => (
+              <Image
+                key={s.key}
+                src={`/redesign/testimonials/${s.key}.webp`}
+                alt=""
+                fill
+                sizes="(max-width: 1023px) 100vw, 1px"
+                className={`object-cover transition-opacity ${T} ${s.key === story.key ? "opacity-100" : "opacity-0"}`}
+              />
+            ))}
+            <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0)_45%,rgba(0,0,0,0.75)_100%)]" />
+            <span className="absolute left-1/2 top-[160px] flex h-[56px] w-[56px] -translate-x-1/2 items-center justify-center rounded-full bg-white">
+              <svg width="22" height="22" viewBox="0 0 20 20" aria-hidden>
+                <path d="M17 10L5.5 16.64V3.36L17 10Z" fill="#0B0B0F" />
+              </svg>
+            </span>
+            <div className="absolute inset-x-[20px] bottom-[20px] flex flex-col gap-[4px]">
+              <p className="text-[16px] font-semibold leading-[24px] text-white">[CLIENT NAME]</p>
+              <p className="text-[14px] leading-[20px] text-white">[Role], [Company]</p>
+              <p className="text-[12px] leading-[16px] text-[#FA9621]">{story.label} · client story</p>
+            </div>
+          </div>
+        </div>
+        <div
+          ref={tabsRef}
+          role="tablist"
+          aria-label="Customer stories"
+          className="flex gap-[12px] overflow-x-auto px-[24px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {MOBILE_TAB_ORDER.map((key) => {
+            const i = STORIES.findIndex((s) => s.key === key);
+            const on = i === active;
+            return (
+              <button
+                key={key}
+                data-key={key}
+                role="tab"
+                aria-selected={on}
+                onClick={() => go(i)}
+                className={`shrink-0 rounded-full px-[14px] py-[8px] text-[12px] font-medium leading-[16px] transition-colors ${T} ${
+                  on ? "bg-[#18181B] text-white" : "bg-[#FAFAFA] text-[#52525B]"
+                }`}
+              >
+                {STORIES[i].label}
+              </button>
+            );
+          })}
+        </div>
+        <Link
+          href={ROUTES.successStories}
+          className="flex h-[52px] items-center gap-[8px] self-center rounded-full bg-[#18181B] pl-[24px] pr-[18px] text-[16px] font-medium leading-[24px] text-white"
+        >
+          See all customer stories
+          <ArrowRight className="h-[18px] w-[18px]" />
+        </Link>
+      </div>
+
+      <div className="desk-zoom hidden flex-col items-center py-[104px] text-center lg:flex">
         <h2 className="text-[48px] font-bold leading-[56px] tracking-[-0.48px] text-[#18181B]">
           Teams that hired with All Talentz
         </h2>

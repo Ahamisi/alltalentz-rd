@@ -112,3 +112,12 @@ Component-level loops (marquees, glass stacks, story roadmap) live on the Design
     success and error states aren't designed; they reuse the card's styles.
   - Tailwind 3 only has opacity steps of 5/10 (and 0/100…); values like `/55` silently don't generate —
     use `/[0.55]`.
+
+### Home · mobile layouts (2026-12-15)
+- Breakpoint: below 1024px the 390 mobile frame is used, stretched to the width; from 1024 to 1439px the 1440 desktop layout is scaled with `zoom` (`.desk-zoom` + `DesktopScale`, `--dz = width/1440`).
+- Each section renders a mobile block (`lg:hidden`) and a desktop block (`desk-zoom hidden lg:block`) in the same `<section>`, so timers and state (hero slides, How it works steps, testimonials) are shared.
+- Mobile heights match Figma at 390: hero 826, Trusted 1224, Stats 683, Industries 843, How it works 746, Testimonials 832, Get started 878, FAQ 1058, CTA 432, footer 1177.
+- Industries mobile: the frame uses light-theme greys on the dark background (fails contrast), so the desktop's light text colours are used.
+- Get started mobile is a real form. "Get my shortlist" saves the answers to sessionStorage (`lib/redesign/hiringBrief.ts`, no email in the URL) and opens /request-talent, which prefills industry, timeline, email and team size.
+- Ask AI on mobile: launcher right 16 / bottom 24; panel 358×560 (capped to the viewport height) 12px above it.
+- The theme ("Appearance") row in the mobile menu is left out while the theme switch is hidden.

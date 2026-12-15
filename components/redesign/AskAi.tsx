@@ -96,7 +96,7 @@ export default function AskAi() {
           id={panelId}
           role="dialog"
           aria-label="Talentz AI"
-          className={`fixed bottom-[190px] right-[168px] z-[60] flex h-[560px] w-[384px] flex-col overflow-hidden rounded-[24px] bg-white font-geist shadow-[inset_0_0_0_1px_#E4E4E7,0_20px_56px_rgba(0,0,0,0.22)] ${fade}`}
+          className={`fixed bottom-[92px] right-[16px] z-[60] flex h-[min(560px,calc(100dvh-108px))] w-[calc(100vw-32px)] max-w-[358px] lg:bottom-[190px] lg:right-[168px] lg:h-[560px] lg:w-[384px] lg:max-w-none flex-col overflow-hidden rounded-[24px] bg-white font-geist shadow-[inset_0_0_0_1px_#E4E4E7,0_20px_56px_rgba(0,0,0,0.22)] ${fade}`}
         >
           <div className="flex h-[73px] shrink-0 items-center gap-[12px] py-[16px] pl-[21px] pr-[17px]">
             <span className="flex h-[40px] w-[40px] items-center justify-center rounded-full bg-[#F99621]">
@@ -216,7 +216,7 @@ export default function AskAi() {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
-        className="fixed bottom-[260px] right-[28px] z-[60] flex h-[56px] w-[124px] items-center justify-center gap-[8px] rounded-full bg-[#F99621] font-geist text-[15px] font-semibold leading-[22px] text-[#09090B] shadow-[0_8px_24px_rgba(0,0,0,0.22)] transition-colors duration-200 hover:bg-[#E07E0B]"
+        className="fixed bottom-[24px] right-[16px] z-[60] lg:bottom-[260px] lg:right-[28px] flex h-[56px] w-[124px] items-center justify-center gap-[8px] rounded-full bg-[#F99621] font-geist text-[15px] font-semibold leading-[22px] text-[#09090B] shadow-[0_8px_24px_rgba(0,0,0,0.22)] transition-colors duration-200 hover:bg-[#E07E0B]"
       >
         <img src={open ? "/redesign/ai/close20.svg" : "/redesign/ai/spark.svg"} alt="" width={20} height={20} />
         {open ? "Close" : "Ask AI"}

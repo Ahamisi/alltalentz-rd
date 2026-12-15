@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import Button from "@/components/redesign/Button";
-import { StepPen, StepShield, StepUsers } from "@/components/redesign/icons";
+import { ArrowRight, StepPen, StepShield, StepUsers } from "@/components/redesign/icons";
 import { ROUTES } from "@/lib/redesign/routes";
 
 // Figma: Home · Desktop › How it works (165:1763). 1440×912 at desktop.
@@ -13,6 +14,12 @@ import { ROUTES } from "@/lib/redesign/routes";
 
 const ADVANCE_MS = 4000;
 const EASE = "duration-[600ms] ease-figma-in-out";
+
+const MOBILE_STEPS = [
+  { title: "Tell us what you need", body: "Share your role, vertical and timeline. We start matching immediately." },
+  { title: "We source, vet and match", body: "We go straight to our pre-trained talent pool and find the talent for you." },
+  { title: "Your hire is live", body: "Onboarded, integrated into your workflow and delivering from day one." },
+];
 
 const STEPS = [
   {
@@ -127,12 +134,15 @@ export default function HowItWorks() {
   const [cycle, setCycle] = useState(0); // bumps to restart the timer after a click
   const reduce = useReducedMotion();
   const root = useRef<HTMLDivElement>(null);
+  const mobileRoot = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const el = root.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.35 });
-    io.observe(el);
+    // Only one layout is displayed; the hidden one never intersects.
+    const els = [root.current, mobileRoot.current].filter(Boolean) as HTMLElement[];
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.target.getClientRects().length) setInView(e.isIntersecting);
+    }, { threshold: 0.35 });
+    els.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
 
@@ -148,8 +158,53 @@ export default function HowItWorks() {
   };
 
   return (
-    <section className="bg-white py-[104px]">
-      <div className="flex flex-col items-center text-center">
+    <section className="bg-white">
+      {/* Figma: Home · Mobile › How it works (1027:23099). Stacked step cards; the active one is
+          highlighted and advances on the same 4s timer as desktop. Copy follows the mobile frame. */}
+      <div className="flex flex-col gap-[20px] px-[24px] py-[56px] lg:hidden">
+        <p className="text-[12px] font-semibold uppercase leading-[16px] tracking-[0.48px] text-[#A65A08]">How it works</p>
+        <h2 className="text-[24px] font-semibold leading-[32px] tracking-[-0.24px] text-[#18181B]">
+          From brief to working team member in 7 days.
+        </h2>
+        <div ref={mobileRoot} className="flex flex-col gap-[20px]">
+          {MOBILE_STEPS.map((m, i) => {
+            const active = i === open;
+            return (
+              <button
+                key={m.title}
+                type="button"
+                onClick={() => select(i)}
+                aria-pressed={active}
+                className={`flex min-h-[134px] gap-[16px] rounded-[20px] p-[21px] text-left shadow-[inset_0_0_0_1px_#E4E4E7] transition-colors duration-[600ms] ease-figma-in-out ${
+                  active ? "bg-[#FFF6EB]" : "bg-white"
+                }`}
+              >
+                <span
+                  className={`flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-full text-[16px] font-medium leading-[24px] transition-colors duration-[600ms] ease-figma-in-out ${
+                    active ? "bg-[#F99621] text-[#09090B]" : "bg-[#FAFAFA] text-[#18181B]"
+                  }`}
+                >
+                  {i + 1}
+                </span>
+                <span className="flex flex-col gap-[6px]">
+                  <span className="text-[12px] font-semibold uppercase leading-[16px] tracking-[0.48px] text-[#A65A08]">Step {i + 1}</span>
+                  <span className="text-[16px] font-semibold leading-[24px] text-[#18181B]">{m.title}</span>
+                  <span className="text-[14px] leading-[20px] text-[#52525B]">{m.body}</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        <Link
+          href={ROUTES.getTalentz}
+          className="flex h-[52px] items-center justify-center gap-[8px] rounded-full bg-[#F99621] text-[16px] font-medium leading-[24px] text-[#09090B]"
+        >
+          Get started
+          <ArrowRight className="h-[18px] w-[18px]" />
+        </Link>
+      </div>
+
+      <div className="desk-zoom hidden flex-col items-center py-[104px] text-center lg:flex">
         <h2 className="text-[48px] font-bold leading-[56px] tracking-[-0.48px] text-[#18181B]">How it works</h2>
         <p className="mt-[16px] text-[18px] leading-[28px] text-[#52525B]">From brief to working team member in 7 days.</p>
 

@@ -325,3 +325,9 @@ li.dot.selected {
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+/* 2026 redesign: the desktop design is 1440 wide. Between 1024 and 1439px it is scaled down
+   as a whole (--dz is set by DesktopScale); below 1024px the mobile layouts take over. */
+@media (min-width: 1024px) {
+  .desk-zoom { zoom: var(--dz, 1); }
+}

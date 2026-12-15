@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useEffect, useId, useRef, useState } from "react";
 import Button from "@/components/redesign/Button";
-import { Calendar, ShieldCheck, Stopwatch, WalletMoney } from "@/components/redesign/icons";
+import { ArrowRight, Calendar, ShieldCheck, Stopwatch, WalletMoney } from "@/components/redesign/icons";
 import { ROUTES } from "@/lib/redesign/routes";
 
 // Figma: Home · Desktop › Stats (160:1620). 1440×906 at desktop.
@@ -16,7 +17,7 @@ type Stat = {
   values: string[];
   note: string;
   Icon: typeof WalletMoney;
-  chart: React.ReactNode;
+  Chart: () => React.ReactElement;
 };
 
 const ROLL_MS = 1400;
@@ -90,16 +91,18 @@ function Donut() {
 }
 
 function LineChart() {
+  // Desktop and mobile both render this chart, so the gradient id must be unique.
+  const gid = `stats-area-${useId().replace(/:/g, "")}`;
   return (
     <div className="relative h-[90px] w-[230px]" aria-hidden>
       <svg width="232" height="70" viewBox="0 0 232 70" fill="none" className="chart-reveal absolute left-0 top-[14px]">
         <defs>
-          <linearGradient id="stats-area" x1="116" y1="0" x2="116" y2="70" gradientUnits="userSpaceOnUse">
+          <linearGradient id={gid} x1="116" y1="0" x2="116" y2="70" gradientUnits="userSpaceOnUse">
             <stop stopColor="#F99621" stopOpacity="0.32" />
             <stop offset="1" stopColor="#F99621" stopOpacity="0" />
           </linearGradient>
         </defs>
-        <path d="M0 44C28 44 40 12 70 14C100 16 112 50 142 46C172 42 184 6 214 2L232 0V70H0V44Z" fill="url(#stats-area)" />
+        <path d="M0 44C28 44 40 12 70 14C100 16 112 50 142 46C172 42 184 6 214 2L232 0V70H0V44Z" fill={`url(#${gid})`} />
       </svg>
       <svg width="235" height="49" viewBox="0 0 235 49" fill="none" className="absolute left-[-1.25px] top-[12.75px]">
         <path
@@ -159,7 +162,7 @@ const STATS: Stat[] = [
     values: ["75%", "60%", "45%", "30%", "15%", "0%"],
     note: "up to, on total cost",
     Icon: WalletMoney,
-    chart: <Donut />,
+    Chart: Donut,
   },
   {
     key: "days",
@@ -167,7 +170,7 @@ const STATS: Stat[] = [
     values: ["7 days", "6 days", "5 days", "4 days", "3 days", "2 days", "1 day"],
     note: "from kickoff to first task",
     Icon: Calendar,
-    chart: <LineChart />,
+    Chart: LineChart,
   },
   {
     key: "shortlist",
@@ -175,7 +178,7 @@ const STATS: Stat[] = [
     values: ["48 h", "36 h", "24 h", "12 h", "0 h"],
     note: "vetted candidates in your inbox",
     Icon: Stopwatch,
-    chart: <Bars />,
+    Chart: Bars,
   },
   {
     key: "audits",
@@ -183,12 +186,12 @@ const STATS: Stat[] = [
     values: ["2 audits", "1 audit", "0 audits"],
     note: "both certified",
     Icon: ShieldCheck,
-    chart: <Certs />,
+    Chart: Certs,
   },
 ];
 
 function StatCard({ stat, run }: { stat: Stat; run: boolean }) {
-  const { Icon } = stat;
+  const { Icon, Chart } = stat;
   return (
     <div className="group flex h-[272px] w-[272px] flex-col gap-[12px] rounded-[20px] bg-white p-[20px] shadow-[inset_0_0_0_1px_#F4F4F5,0_6px_16px_rgba(102,51,0,0.08)] transition-shadow duration-[250ms] ease-figma-out hover:shadow-[inset_0_0_0_1px_#F99621,0_18px_36px_rgba(153,77,0,0.18)]">
       <span className="flex h-[36px] w-[36px] items-center justify-center rounded-[10px] bg-[#FFE9CC] text-[#E07E0B] transition-colors duration-[250ms] ease-figma-out group-hover:bg-[#F99621] group-hover:text-[#09090B]">
@@ -199,33 +202,72 @@ function StatCard({ stat, run }: { stat: Stat; run: boolean }) {
         <Counter values={stat.values} run={run} />
         <p className="flex-1 text-[12px] leading-[16px] text-[#52525B]">{stat.note}</p>
       </div>
-      {stat.chart}
+      <Chart />
     </div>
   );
 }
 
 export default function Stats() {
   const panel = useRef<HTMLDivElement>(null);
+  const mobileRow = useRef<HTMLDivElement>(null);
   const [run, setRun] = useState(false);
 
   useEffect(() => {
-    const el = panel.current;
-    if (!el) return;
+    // Only one of the two layouts is displayed; whichever is visible starts the counters.
+    const els = [panel.current, mobileRow.current].filter(Boolean) as HTMLElement[];
     const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
           setRun(true);
           io.disconnect();
         }
       },
       { threshold: 0.4 },
     );
-    io.observe(el);
+    els.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
 
   return (
-    <section className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#FFFBF6_0%,#FFEBD3_55%,#FFD3A1_100%)] pb-[96px] pt-[112px]">
+    <section>
+      {/* Figma: Home · Mobile › Stats (1025:23086). Cards scroll sideways. */}
+      <div className="relative isolate overflow-hidden bg-white py-[56px] lg:hidden">
+        <Image src="/redesign/home/stats-office.webp" alt="" fill sizes="(max-width: 1023px) 100vw, 1px" className="-z-10 object-cover opacity-[0.55]" />
+        <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[700px] bg-[linear-gradient(180deg,#FFFBF6_0%,rgba(255,251,246,0.7)_60%,rgba(255,251,246,0)_100%)]" />
+        <div className="flex flex-col items-center gap-[16px] px-[24px] text-center">
+          <h2>
+            <span className="block text-[32px] font-medium leading-[36.8px] tracking-[-0.64px] text-[#18181B]">
+              Hire faster, spend less,
+            </span>
+            <span className="mt-[16px] block bg-[linear-gradient(90deg,#E8730A_0%,#F99621_50%,#D9650A_100%)] bg-clip-text font-serif italic text-[40px] leading-[46px] text-transparent">
+              and scale with confidence
+            </span>
+          </h2>
+          <p className="h-[54px] text-[16px] leading-[18.4px] text-[#52525B]">
+            Vetted remote specialists, matched to your industry and working inside your tools in days, not months.
+          </p>
+          <Link
+            href={ROUTES.contact}
+            className="flex h-[52px] items-center gap-[8px] rounded-full bg-[#F99621] pl-[24px] pr-[18px] text-[16px] font-medium leading-[24px] text-[#09090B]"
+          >
+            Book a consultation
+            <ArrowRight className="h-[18px] w-[18px]" />
+          </Link>
+        </div>
+        <div
+          ref={mobileRow}
+          data-run={run}
+          className="-mb-[16px] mt-[16px] flex snap-x snap-mandatory scroll-px-[24px] gap-[12px] overflow-x-auto px-[24px] pb-[16px] text-left [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {STATS.map((s) => (
+            <div key={s.key} className="shrink-0 snap-start">
+              <StatCard stat={s} run={run} />
+            </div>
+          ))}
+        </div>
+      </div>
+
+    <div className="desk-zoom relative isolate hidden overflow-hidden bg-[linear-gradient(180deg,#FFFBF6_0%,#FFEBD3_55%,#FFD3A1_100%)] pb-[96px] pt-[112px] lg:block">
       <Image
         src="/redesign/home/stats-office.webp"
         alt=""
@@ -268,6 +310,7 @@ export default function Stats() {
           ))}
         </div>
       </div>
+    </div>
     </section>
   );
 }

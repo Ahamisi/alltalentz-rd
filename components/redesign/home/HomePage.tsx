@@ -1,4 +1,5 @@
 import AskAi from "@/components/redesign/AskAi";
+import DesktopScale from "@/components/redesign/DesktopScale";
 import Header from "@/components/redesign/Header";
 import LeadPopup from "@/components/redesign/LeadPopup";
 import Footer from "@/components/redesign/Footer";
@@ -16,6 +17,7 @@ import Trusted from "./Trusted";
 export default function HomePage() {
   return (
     <div data-theme="light" className="bg-white font-geist text-content antialiased">
+      <DesktopScale />
       <Header />
       <HeroSlider />
       <Trusted />

@@ -1,10 +1,10 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "@/components/redesign/icons";
 import Button from "@/components/redesign/Button";
 import { ROUTES } from "@/lib/redesign/routes";
 
 // Figma: Home · Desktop › Trusted (136:14749). 1440×1244 at desktop.
-
-const SEAL_SCALE = 198 / 220;
 
 // Seal boxes are the rotated bounding boxes from Figma; the 198px seal sits
 // centred inside and is rotated about its centre. The exported PNG includes
@@ -39,15 +39,29 @@ function GridLines() {
   );
 }
 
-function Seal({ k, label, box, rot, img }: { k: string; label: string; box: number; rot: number; img: readonly number[] }) {
-  // The component is 220px; instances are scaled to 198px (×0.9).
-  const [dx, dy, w, h] = img.map((n) => n * SEAL_SCALE);
-  const inset = (box - 198) / 2;
+function Seal({
+  k,
+  label,
+  box,
+  rot,
+  img,
+  size = 198,
+}: {
+  k: string;
+  label: string;
+  box: number;
+  rot: number;
+  img: readonly number[];
+  size?: number;
+}) {
+  // The component is 220px; desktop instances are 198px, mobile ones 155px.
+  const [dx, dy, w, h] = img.map((n) => (n * size) / 220);
+  const inset = (box - size) / 2;
   return (
     <div className="relative shrink-0" style={{ width: box, height: box }}>
       <div
-        className="absolute h-[198px] w-[198px]"
-        style={{ left: inset, top: inset, transform: `rotate(${rot}deg)` }}
+        className="absolute"
+        style={{ left: inset, top: inset, width: size, height: size, transform: rot ? `rotate(${rot}deg)` : undefined }}
       >
         <Image
           src={`/redesign/seals/${k}.webp`}
@@ -87,9 +101,70 @@ function LogoTile({ slug, name, tone }: { slug: string; name: string; tone: "dar
   );
 }
 
+// Figma: Home · Mobile › Trusted (1025:22891). Logos in a 2-column grid; the mobile list swaps
+// PuroClean for Restoration Specialist.
+const MOBILE_LOGOS = [
+  ["restoration-specialist", "Restoration Specialist"],
+  ["property-doctors", "Property Doctors"],
+  ["on-site", "On-Site"],
+  ["signal", "Signal"],
+  ["wonder", "Wonder"],
+  ["cleanslate", "CleanSlate"],
+  ["servpro", "SERVPRO"],
+  ["alacrity", "Alacrity"],
+] as const;
+
+function MobileTrusted() {
+  return (
+    <div className="flex flex-col gap-[20px] px-[24px] py-[56px] lg:hidden">
+      <p className="text-[12px] font-semibold uppercase leading-[16px] tracking-[0.48px] text-[#A65A08]">Trusted &amp; certified</p>
+      <h2 className="text-[24px] font-semibold leading-[32px] tracking-[-0.24px] text-[#18181B]">
+        Certified security. Trusted by growing teams across the U.S.
+      </h2>
+      <p className="text-[16px] leading-[24px] text-[#52525B]">
+        Every All Talentz professional is vetted, background-checked and placed under ISO 27001 and SOC 2 Type 2
+        controls, so your data and your customers stay protected from day one.
+      </p>
+      <Link
+        href={ROUTES.getTalentz}
+        className="flex h-[52px] items-center justify-center gap-[8px] rounded-full bg-[#F99621] text-[16px] font-medium leading-[24px] text-[#09090B]"
+      >
+        Hire verified talent
+        <ArrowRight className="h-[18px] w-[18px]" />
+      </Link>
+      <Link
+        href={ROUTES.contact}
+        className="flex h-[54px] items-center justify-center gap-[8px] rounded-full bg-white text-[16px] font-medium leading-[24px] text-[#18181B] shadow-[inset_0_0_0_1px_#E4E4E7]"
+      >
+        Request security pack
+        <ArrowRight className="h-[18px] w-[18px]" />
+      </Link>
+      <div className="grid grid-cols-[repeat(2,155px)] justify-center gap-[16px]">
+        {SEALS.flat().map((s) => (
+          <Seal key={s.key} k={s.key} label={s.label} box={155} rot={0} img={s.img} size={155} />
+        ))}
+      </div>
+      <p className="text-center text-[12px] font-semibold uppercase leading-[16px] tracking-[0.48px] text-[#52525B]">
+        Trusted by growing businesses across the U.S.
+      </p>
+      <div className="grid grid-cols-2 gap-[12px]">
+        {MOBILE_LOGOS.map(([slug, name]) => (
+          <div key={slug} className="flex h-[72px] items-center justify-center rounded-[16px] bg-white px-[20px]">
+            <div className="relative h-[46px] w-full max-w-[125px]">
+              <Image src={`/redesign/logos/${slug}-mono.webp`} alt={name} fill sizes="125px" className="object-contain mix-blend-multiply" />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function Trusted() {
   return (
-    <section className="relative overflow-hidden bg-[#FAFAFA] pb-[112px] pt-[104px]">
+    <section className="bg-[#FAFAFA]">
+      <MobileTrusted />
+    <div className="desk-zoom relative hidden overflow-hidden bg-[#FAFAFA] pb-[112px] pt-[104px] lg:block">
       <GridLines />
       <div className="relative mx-auto flex w-[1187px] gap-[120px]">
         <div className="flex w-[441px] shrink-0 flex-col gap-[28px]">
@@ -141,6 +216,7 @@ export default function Trusted() {
           </div>
         ))}
       </div>
+    </div>
     </section>
   );
 }

@@ -101,9 +101,76 @@ function FanCard({ card, index }: { card: (typeof CARDS)[number]; index: number 
   );
 }
 
+// Figma: Home · Mobile › Industries (1027:23043). Cards sit flat in a sideways-scrolling row.
+// The mobile frame uses light-theme greys (#52525B body, #A65A08 eyebrow) on this near-black
+// background, which fails contrast, so the desktop's light text colours are used instead.
+function MobileIndustries() {
+  return (
+    <div className="flex flex-col gap-[20px] bg-[linear-gradient(180deg,#0A0705_0%,#140B04_100%)] py-[56px] lg:hidden">
+      <div className="flex items-center gap-[12px] px-[24px] text-[12px] font-medium leading-[16px]">
+        <span className="flex h-[30px] items-center gap-[6px] rounded-full bg-[linear-gradient(90deg,rgba(249,150,33,0.4)_0%,rgba(247,217,15,0.25)_100%)] px-[12px] text-[#FAFAFA] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.72)]">
+          <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden>
+            <path d="M5 0L6.06066 3.93934L10 5L6.06066 6.06066L5 10L3.93934 6.06066L0 5L3.93934 3.93934L5 0Z" fill="#F7D90F" />
+          </svg>
+          6 industries
+        </span>
+        <span className="text-[#FDBE68]">Vetted. Trained. Ready.</span>
+      </div>
+      <h2 className="px-[24px] text-center">
+        <span className="block bg-[linear-gradient(180deg,#FFFFFF_0%,#FFE2BC_100%)] bg-clip-text text-[32px] font-medium leading-[36.8px] tracking-[-0.64px] text-transparent">
+          Specialists who speak
+        </span>
+        <span className="mt-[20px] block bg-[linear-gradient(90deg,#FBE77A_0%,#F7D90F_35%,#F99621_70%,#E8730A_100%)] bg-clip-text font-serif italic text-[38px] leading-[43.7px] tracking-[-0.38px] text-transparent">
+          your industry&apos;s language
+        </span>
+      </h2>
+      <p className="px-[24px] text-center text-[16px] leading-[24px] text-[#D4D4D8]">
+        From medical billing to Xactimate estimates, every All Talentz professional is vetted, trained for your
+        industry and ready from day one.
+      </p>
+      <Link
+        href={ROUTES.ourSolutions}
+        className="mx-[24px] flex h-[48px] items-center gap-[16px] self-start rounded-full bg-[linear-gradient(180deg,#F4F4F5_0%,#A1A1AA_100%)] pl-[24px] pr-[6px] text-[14px] font-medium leading-[20px] text-[#0B0B0F] shadow-[0_0_24px_rgba(255,255,255,0.18),inset_0_1px_0_rgba(255,255,255,0.9)]"
+      >
+        Find your industry team
+        <span className="flex h-[36px] w-[36px] items-center justify-center rounded-full bg-[#F99621]">
+          <img src="/redesign/icons/cta-arrow.svg" alt="" width={16} height={14} />
+        </span>
+      </Link>
+      <div className="flex snap-x snap-mandatory scroll-px-[24px] gap-[12px] overflow-x-auto px-[24px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {CARDS.map((card, i) => (
+          <Link key={card.slug} href={card.href} className="relative h-[400px] w-[260px] shrink-0 snap-start">
+            <div
+              className="absolute inset-x-0 top-[24px] h-[376px] overflow-hidden rounded-[20px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.18),inset_0_1px_0_rgba(255,255,255,0.18)]"
+              style={{ background: `linear-gradient(180deg, ${card.from} 0%, ${card.to} 100%)` }}
+            >
+              <span className="absolute inset-x-0 top-0 h-[180px] bg-[linear-gradient(180deg,rgba(255,255,255,0.16)_0%,rgba(255,255,255,0)_100%)]" />
+              <p className="absolute left-[20px] top-[22px] text-[16px] font-semibold leading-[24px] text-white">{card.title}</p>
+              <p className="absolute left-[20px] top-[56px] text-[12px] leading-[16px] text-white/[0.72]">{card.sub}</p>
+              <span className="absolute right-[20px] top-[24px] font-geist-mono text-[12px] leading-[16px] text-white/60">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <Image
+                src={`/redesign/industries/${card.slug}.webp`}
+                alt=""
+                width={236}
+                height={236}
+                sizes="236px"
+                className="absolute left-[12px] top-[132px] h-[236px] w-[236px] rounded-[14px] object-cover"
+              />
+            </div>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function Industries() {
   return (
-    <section className="relative h-[1120px] overflow-hidden bg-[linear-gradient(180deg,#0A0705_0%,#140B04_100%)]">
+    <section>
+      <MobileIndustries />
+    <div className="desk-zoom relative hidden h-[1120px] overflow-hidden bg-[linear-gradient(180deg,#0A0705_0%,#140B04_100%)] lg:block">
       <div className="absolute inset-y-0 left-1/2 w-[1440px] -translate-x-1/2">
         {GLOWS.map((g, i) => (
           <span
@@ -166,6 +233,7 @@ export default function Industries() {
           <FanCard key={c.slug} card={c} index={i} />
         ))}
       </div>
+    </div>
     </section>
   );
 }

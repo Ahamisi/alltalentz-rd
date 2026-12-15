@@ -22,7 +22,19 @@ function Plus() {
   );
 }
 
-function Item({ q, a, open, onToggle }: { q: string; a: string; open: boolean; onToggle: () => void }) {
+function Item({
+  q,
+  a,
+  open,
+  onToggle,
+  mobile = false,
+}: {
+  q: string;
+  a: string;
+  open: boolean;
+  onToggle: () => void;
+  mobile?: boolean;
+}) {
   const id = useId();
   return (
     <div className="flex flex-col">
@@ -31,10 +43,10 @@ function Item({ q, a, open, onToggle }: { q: string; a: string; open: boolean; o
         onClick={onToggle}
         aria-expanded={open}
         aria-controls={id}
-        className="group flex items-center gap-[10px] self-start pl-[36px] text-left outline-none"
+        className={`group flex items-center self-start text-left outline-none ${mobile ? "gap-[8px] pl-[28px]" : "gap-[10px] pl-[36px]"}`}
       >
         <span
-          className={`rounded-[20px_20px_20px_6px] px-[18px] py-[14px] text-[16px] leading-[24px] transition-colors group-focus-visible:ring-2 group-focus-visible:ring-[#F99621] group-focus-visible:ring-offset-2 ${T} ${
+          className={`rounded-[20px_20px_20px_6px] text-[16px] ${mobile ? "px-[16px] py-[12px]" : "px-[18px] py-[14px]"} leading-[24px] transition-colors group-focus-visible:ring-2 group-focus-visible:ring-[#F99621] group-focus-visible:ring-offset-2 ${T} ${
             open ? "bg-[#F99621] text-[#09090B]" : "bg-[#18181B] text-white group-hover:bg-[#27272A]"
           }`}
         >
@@ -56,11 +68,11 @@ function Item({ q, a, open, onToggle }: { q: string; a: string; open: boolean; o
       >
         {/* Padding/negative margin give the bubble's shadow room inside the clip without changing layout. */}
         <div className="pointer-events-none -mx-[32px] -mb-[40px] overflow-hidden px-[32px] pb-[40px]">
-          <div className="pointer-events-auto flex items-end gap-[8px] pt-[8px]">
-            <span className="flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-full bg-[#F99621] text-[10px] font-bold leading-[13px] text-[#09090B] shadow-[inset_0_0_0_2px_#fff]">
+          <div className={`pointer-events-auto flex items-end pt-[8px] ${mobile ? "gap-[6px]" : "gap-[8px]"}`}>
+            <span className={`flex shrink-0 items-center ${mobile ? "h-[22px] w-[22px]" : "h-[28px] w-[28px]"} justify-center rounded-full bg-[#F99621] text-[10px] font-bold leading-[13px] text-[#09090B] shadow-[inset_0_0_0_2px_#fff]`}>
               AT
             </span>
-            <p className="w-[440px] rounded-[6px_20px_20px_20px] bg-white px-[18px] py-[17px] text-[14px] leading-[20px] text-[#18181B] shadow-[inset_0_0_0_1px_#F4F4F5,0_12px_28px_rgba(51,26,0,0.1)]">
+            <p className={`rounded-[6px_20px_20px_20px] bg-white ${mobile ? "flex-1 px-[16px] py-[15px]" : "w-[440px] px-[18px] py-[17px]"} text-[14px] leading-[20px] text-[#18181B] shadow-[inset_0_0_0_1px_#F4F4F5,0_12px_28px_rgba(51,26,0,0.1)]`}>
               {a}
             </p>
           </div>
@@ -73,8 +85,39 @@ function Item({ q, a, open, onToggle }: { q: string; a: string; open: boolean; o
 export default function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
 
+  const toggle = (i: number) => setOpen((o) => (o === i ? null : i));
+
   return (
-    <section className="bg-[#FAFAFA] px-[64px] py-[56px]">
+    <section className="bg-[#FAFAFA]">
+      {/* Figma: Home · Mobile › FAQ (1027:23187, guide frame 1043:26130). Same accordion, one outer guide frame. */}
+      <div className="px-[24px] py-[48px] lg:hidden">
+        <div className="relative flex flex-col p-px">
+          <span aria-hidden className="absolute inset-x-0 top-0 h-px" style={hLine} />
+          <span aria-hidden className="absolute inset-x-0 bottom-0 h-px" style={hLine} />
+          <span aria-hidden className="absolute inset-y-0 left-0 w-px" style={vLine} />
+          <span aria-hidden className="absolute inset-y-0 right-0 w-px" style={vLine} />
+          <div className="flex flex-col gap-[12px] px-[20px] pb-[33px] pt-[32px] text-center">
+            <h2 className="text-[28px] font-semibold leading-[36px] tracking-[-0.28px] text-[#18181B]">FAQ</h2>
+            <p className="text-[16px] leading-[24px] text-[#52525B]">
+              Questions, answered.
+              <br />
+              Can&apos;t find what you need? Book a call and ask us directly.
+            </p>
+          </div>
+          <div className="flex min-h-[670px] flex-col gap-[12px] px-[11px] py-[28px]">
+            {homepageFAQs.map((f, i) => (
+              <Item key={f.question} q={f.question} a={f.answer} open={open === i} onToggle={() => toggle(i)} mobile />
+            ))}
+          </div>
+          <div className="flex justify-center pb-[25px] pt-[24px]">
+            <Button href={ROUTES.faq} variant="outline" className="[&>svg]:hidden">
+              Read all FAQ
+            </Button>
+          </div>
+        </div>
+      </div>
+
+    <div className="desk-zoom hidden px-[64px] py-[56px] lg:block">
       <div className="relative mx-auto flex w-[1312px] flex-col p-px">
         {/* Guide frame */}
         <span aria-hidden className="absolute inset-x-0 top-0 h-px" style={hLine} />
@@ -102,7 +145,7 @@ export default function FAQ() {
                 q={f.question}
                 a={f.answer}
                 open={open === i}
-                onToggle={() => setOpen((o) => (o === i ? null : i))}
+                onToggle={() => toggle(i)}
               />
             ))}
           </div>
@@ -115,6 +158,7 @@ export default function FAQ() {
           </Button>
         </div>
       </div>
+    </div>
     </section>
   );
 }

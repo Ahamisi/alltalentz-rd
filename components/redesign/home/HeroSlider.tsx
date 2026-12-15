@@ -100,8 +100,17 @@ export default function HeroSlider() {
     <section
       aria-roledescription="carousel"
       aria-label="Talent by industry"
-      className="relative h-[800px] overflow-hidden bg-[linear-gradient(180deg,#FFFBF6_0%,#FFF1E2_100%)]"
+      className="relative"
     >
+      <MobileHero
+        slide={slide}
+        feature={feature}
+        phase={phase}
+        runId={run.id}
+        progressOffset={progressOffset}
+        goTo={goTo}
+      />
+      <div className="desk-zoom relative hidden h-[800px] overflow-hidden bg-[linear-gradient(180deg,#FFFBF6_0%,#FFF1E2_100%)] lg:block">
       <div className="relative mx-auto h-full max-w-[1440px]">
         {/* Grid lines every 240px from x=120 */}
         {[120, 360, 600, 840, 1080, 1320].map((x) => (
@@ -220,7 +229,150 @@ export default function HeroSlider() {
           <ArrowButton dir="right" onClick={() => goTo(slide + 1)} />
         </div>
       </div>
+      </div>
     </section>
+  );
+}
+
+// Figma: Home · Mobile › Hero (1025:22852). One column: copy, CTA, a 342×400 photo with a single
+// hotspot that cycles the slide's three features, and scrollable industry tabs. Shares the
+// desktop timeline (same slide and feature timing).
+function MobileHero({
+  slide,
+  feature,
+  phase,
+  runId,
+  progressOffset,
+  goTo,
+}: {
+  slide: number;
+  feature: number;
+  phase: CardPhase;
+  runId: number;
+  progressOffset: number;
+  goTo: (i: number) => void;
+}) {
+  const current = HERO_SLIDES[slide];
+  const f = current.features[Math.max(feature, 0)];
+  const tabsRef = useRef<HTMLDivElement>(null);
+
+  // Keep the active tab in view as the slider advances.
+  useEffect(() => {
+    const tabs = tabsRef.current;
+    const tab = tabs?.children[slide] as HTMLElement | undefined;
+    if (!tabs || !tab || tabs.offsetParent === null) return;
+    tabs.scrollTo({ left: tab.offsetLeft - 24, behavior: "smooth" });
+  }, [slide]);
+
+  return (
+    <div className="bg-[linear-gradient(180deg,#FFFBF6_0%,#FFF1E2_100%)] pb-[32px] pt-[32px] lg:hidden">
+      <AnimatePresence mode="popLayout" initial={false}>
+        <motion.div
+          key={current.key}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: DISSOLVE / 1000, ease: EASE_IN_OUT }}
+          className="flex flex-col gap-[18px] px-[24px]"
+        >
+          <p className="font-geist text-[12px] leading-[16px] text-[#52525B]">
+            {String(slide + 1).padStart(2, "0")} / 06 · {current.industry} · ISO 27001 &amp; SOC 2 certified
+          </p>
+          <h1 className="font-geist text-[40px] font-bold leading-[48px] tracking-[-0.8px] text-[#18181B]">
+            {current.headline[0]}
+            <br />
+            <span className="text-[#A65A08]">{current.headline[1]}</span>
+          </h1>
+          <p className="font-geist text-[16px] leading-[24px] text-[#52525B]">{current.paragraph}</p>
+          <Link
+            href={current.href}
+            className="inline-flex h-[56px] items-center gap-[12px] self-start rounded-full bg-white py-[6px] pl-[22px] pr-[6px] shadow-[0_8px_24px_rgba(0,0,0,0.12)]"
+          >
+            <span className="font-geist text-[16px] font-medium leading-[24px] text-[#18181B]">{current.cta}</span>
+            <span className="flex h-[44px] w-[44px] items-center justify-center rounded-full bg-brand-500">
+              <Image src="/redesign/icons/arrow-right.svg" alt="" width={18} height={18} unoptimized />
+            </span>
+          </Link>
+
+          <div className="relative h-[400px] overflow-hidden rounded-[28px] bg-[#FFF1E2]">
+            {/* Figma crops the square photo to 460×428 at x −80 inside the 342-wide frame. */}
+            <div className="absolute left-[-23.4%] top-0 h-[107%] w-[134.5%]">
+              <Image src={current.photo} alt="" fill priority={slide === 0} sizes="(max-width: 1023px) 130vw, 1px" className="object-cover" />
+            </div>
+            <div className="absolute bottom-[16px] left-[16px] h-[150px] w-[260px]">
+              <motion.div
+                key={f.title}
+                variants={cardVariants}
+                initial={false}
+                animate={phase}
+                className="pointer-events-none absolute left-[10px] top-[40px] w-[240px]"
+                aria-hidden={phase === "rest"}
+              >
+                <div className="flex items-center gap-[10px] rounded-[16px] border border-white/[0.72] bg-white/[0.56] py-[10px] pl-[10px] pr-[14px] shadow-[0_10px_28px_-4px_rgba(15,10,5,0.14),inset_0_1px_0_rgba(255,255,255,0.6)] backdrop-blur-[9px]">
+                  <span className="flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-[12px] border border-white bg-[#FFF6EB]">
+                    <Image src={`/redesign/icons/${f.icon}.svg`} alt="" width={20} height={20} unoptimized />
+                  </span>
+                  <span className="flex min-w-0 flex-col gap-[2px]">
+                    <span className="font-geist text-[14px] font-medium leading-[20px] text-[#18181B]">{f.title}</span>
+                    <span className="font-geist text-[12px] leading-[16px] text-[#52525B]">{f.detail}</span>
+                  </span>
+                </div>
+              </motion.div>
+              <motion.span
+                aria-hidden
+                variants={pulseVariants}
+                initial={false}
+                animate={phase}
+                className="absolute left-[107px] top-[105px] h-[46px] w-[46px] rounded-full bg-[#F99621]/[0.22]"
+              />
+              <span
+                aria-hidden
+                className="absolute left-[116px] top-[114px] flex h-[28px] w-[28px] items-center justify-center rounded-full bg-brand-500 shadow-[0_0_0_3px_#fff,0_1px_2px_3px_rgba(0,0,0,0.16)]"
+              >
+                <motion.span variants={plusVariants} initial={false} animate={phase} className="relative block h-[12px] w-[12px]">
+                  <span className="absolute left-0 top-[5px] h-[2px] w-[12px] rounded-[1px] bg-[#09090B]" />
+                  <span className="absolute left-[5px] top-0 h-[12px] w-[2px] rounded-[1px] bg-[#09090B]" />
+                </motion.span>
+              </span>
+            </div>
+          </div>
+        </motion.div>
+      </AnimatePresence>
+
+      <div
+        ref={tabsRef}
+        role="tablist"
+        aria-label="Industries"
+        className="mt-[18px] flex gap-[12px] overflow-x-auto px-[24px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {HERO_SLIDES.map((s, i) => {
+          const active = i === slide;
+          return (
+            <button
+              key={s.key}
+              role="tab"
+              aria-selected={active}
+              onClick={() => goTo(i)}
+              className={`relative shrink-0 overflow-hidden whitespace-nowrap rounded-full px-[14px] py-[8px] font-geist text-[12px] font-medium leading-[16px] transition-colors duration-[600ms] ${
+                active ? "bg-[#18181B] text-white" : "bg-[#FAFAFA] text-[#52525B]"
+              }`}
+            >
+              {active && (
+                <span
+                  key={`${slide}-${runId}`}
+                  aria-hidden
+                  className="absolute inset-y-0 left-0 bg-white/10"
+                  style={{ animation: `hero-progress ${SLIDE_MS}ms linear forwards`, animationDelay: `-${progressOffset}ms` }}
+                />
+              )}
+              <span className="relative">
+                {String(i + 1).padStart(2, "0")} {s.tab}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
   );
 }
 
