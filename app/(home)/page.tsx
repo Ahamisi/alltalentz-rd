@@ -1,5 +1,5 @@
-import HomePageFragment from "@/fragments/HomePageFragment";
+import HomePage from "@/components/redesign/home/HomePage";
 
-export default function HomePage() {
-  return <HomePageFragment />;
+export default function Home() {
+  return <HomePage />;
 }

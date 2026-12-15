@@ -43,3 +43,6 @@ next-env.d.ts
 ._*
 .AppleDouble
 .LSOverride
+
+# Playwright MCP scratch output
+.playwright-mcp/

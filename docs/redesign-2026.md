@@ -52,3 +52,10 @@ Floating: Theme switch, AI chatbot launcher.
 - AI chatbot (launcher, quick asks, close, restart): dissolve 200ms ease-out.
 - Home lead popup: overlay after timeout, dissolve 350ms ease-out.
 Component-level loops (marquees, glass stacks, story roadmap) live on the Design Components page — play them in the prototype before building.
+
+## Build log
+- Home: Header (+ Hire Talentz / Company / Resources dropdowns) and Hero talent slider done; checked against
+  Figma renders at 1440px (layout within 1–4px; remaining diff is text anti-aliasing).
+- Routes for nav links live in `lib/redesign/routes.ts` (existing URLs kept). Pages listed in
+  `REDESIGNED_PATHS` hide the legacy SocialMedia bar and WelcomeLeadModal.
+- Assets: `public/redesign/{hero,icons,icons3d}`. Hero photos are Figma's 1024px originals (soft on 2x screens).

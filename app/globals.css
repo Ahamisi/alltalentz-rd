@@ -269,3 +269,19 @@ li.dot.selected {
   display: block;
   text-align: center;
 }
+
+/* 2026 redesign: hero slide progress bar (components/redesign/home/HeroSlider.tsx) */
+@keyframes hero-progress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-progress-active {
+    animation: none !important;
+    width: 100% !important;
+  }
+}
