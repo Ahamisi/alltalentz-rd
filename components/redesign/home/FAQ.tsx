@@ -1,0 +1,120 @@
+"use client";
+
+import { useId, useState } from "react";
+import Button from "@/components/redesign/Button";
+import { homepageFAQs } from "@/lib/homepage-faqs";
+import { ROUTES } from "@/lib/redesign/routes";
+
+// Figma: Home · Desktop › FAQ (179:2031). 1440×1040 at desktop with the first answer open.
+// Chat-style accordion: each question toggles on its own (several can be open),
+// smart animate 300ms. The frame is drawn with 4/4 dashed guide lines (#3F3F46).
+
+const DASH = "#3F3F46 0 4px, transparent 4px 8px";
+const hLine = { backgroundImage: `repeating-linear-gradient(90deg, ${DASH})` };
+const vLine = { backgroundImage: `repeating-linear-gradient(180deg, ${DASH})` };
+const T = "duration-300 ease-figma-out motion-reduce:transition-none";
+
+function Plus() {
+  return (
+    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden>
+      <path d="M6 0V12M0 6H12" stroke="currentColor" strokeWidth="1.75" />
+    </svg>
+  );
+}
+
+function Item({ q, a, open, onToggle }: { q: string; a: string; open: boolean; onToggle: () => void }) {
+  const id = useId();
+  return (
+    <div className="flex flex-col">
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={open}
+        aria-controls={id}
+        className="group flex items-center gap-[10px] self-start pl-[36px] text-left outline-none"
+      >
+        <span
+          className={`rounded-[20px_20px_20px_6px] px-[18px] py-[14px] text-[16px] leading-[24px] transition-colors group-focus-visible:ring-2 group-focus-visible:ring-[#F99621] group-focus-visible:ring-offset-2 ${T} ${
+            open ? "bg-[#F99621] text-[#09090B]" : "bg-[#18181B] text-white group-hover:bg-[#27272A]"
+          }`}
+        >
+          {q}
+        </span>
+        <span
+          className={`flex h-[32px] w-[32px] shrink-0 items-center justify-center rounded-full transition-[background-color,color,transform] ${T} ${
+            open ? "rotate-45 bg-[#18181B] text-white" : "bg-[#E4E4E7] text-[#18181B]"
+          }`}
+        >
+          <Plus />
+        </span>
+      </button>
+      <div
+        id={id}
+        role="region"
+        aria-hidden={!open}
+        className={`grid transition-[grid-template-rows,opacity] ${T} ${open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+      >
+        {/* Padding/negative margin give the bubble's shadow room inside the clip without changing layout. */}
+        <div className="pointer-events-none -mx-[32px] -mb-[40px] overflow-hidden px-[32px] pb-[40px]">
+          <div className="pointer-events-auto flex items-end gap-[8px] pt-[8px]">
+            <span className="flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-full bg-[#F99621] text-[10px] font-bold leading-[13px] text-[#09090B] shadow-[inset_0_0_0_2px_#fff]">
+              AT
+            </span>
+            <p className="w-[440px] rounded-[6px_20px_20px_20px] bg-white px-[18px] py-[17px] text-[14px] leading-[20px] text-[#18181B] shadow-[inset_0_0_0_1px_#F4F4F5,0_12px_28px_rgba(51,26,0,0.1)]">
+              {a}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function FAQ() {
+  const [open, setOpen] = useState<boolean[]>(() => homepageFAQs.map((_, i) => i === 0));
+
+  return (
+    <section className="bg-[#FAFAFA] px-[64px] py-[56px]">
+      <div className="relative mx-auto flex w-[1312px] flex-col p-px">
+        {/* Guide frame */}
+        <span aria-hidden className="absolute inset-x-0 top-0 h-px" style={hLine} />
+        <span aria-hidden className="absolute inset-x-0 bottom-0 h-px" style={hLine} />
+        <span aria-hidden className="absolute inset-y-0 left-0 w-px" style={vLine} />
+        <span aria-hidden className="absolute inset-y-0 right-0 w-px" style={vLine} />
+
+        <div className="relative flex flex-col items-center gap-[12px] pb-[57px] pt-[56px] text-center">
+          <h2 className="text-[48px] font-bold leading-[56px] tracking-[-0.48px] text-[#18181B]">FAQ</h2>
+          <p className="text-[18px] leading-[28px] text-[#52525B]">
+            Questions, answered.
+            <br />
+            Can&apos;t find what you need? Book a call and ask us directly.
+          </p>
+          <span aria-hidden className="absolute inset-x-0 bottom-0 h-px" style={hLine} />
+        </div>
+
+        <div className="flex justify-center">
+          <div className="relative flex min-h-[576px] w-[760px] flex-col gap-[14px] pb-[56px] pl-[80px] pr-[40px] pt-[56px]">
+            <span aria-hidden className="absolute inset-y-0 left-0 w-px" style={vLine} />
+            <span aria-hidden className="absolute inset-y-0 right-0 w-px" style={vLine} />
+            {homepageFAQs.map((f, i) => (
+              <Item
+                key={f.question}
+                q={f.question}
+                a={f.answer}
+                open={open[i]}
+                onToggle={() => setOpen((o) => o.map((v, j) => (j === i ? !v : v)))}
+              />
+            ))}
+          </div>
+        </div>
+
+        <div className="relative flex justify-center pb-[28px] pt-[29px]">
+          <span aria-hidden className="absolute inset-x-0 top-0 h-px" style={hLine} />
+          <Button href={ROUTES.faq} variant="outline" className="[&>svg]:hidden">
+            Read all FAQ
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
+}

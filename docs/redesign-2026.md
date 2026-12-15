@@ -80,3 +80,13 @@ Component-level loops (marquees, glass stacks, story roadmap) live on the Design
     placeholders, and the play button is decorative until client videos exist.
   - Figma API rate limit hit (see below); vectors for these sections were rendered from cached
     geometry rather than the images endpoint. Assets: `public/redesign/{how,testimonials}`.
+- Home: Get started and FAQ done; heights match Figma (1270 / 1040) and FAQ item positions match to the pixel.
+  - Brief builder: looping drag-to-reorder demo as in the prototype — 4 moves (industry→2, email→3,
+    people→2, how soon→3) that return to the start order; each frame holds 1.6s then animates 450ms.
+    Runs only in view; static under reduced motion. The rows are illustrative, not form fields;
+    "Get my shortlist" goes to Get Talentz.
+  - FAQ: chat-style accordion, each question toggles independently (300ms), first one open by default.
+    Answers come from `lib/homepage-faqs.ts`, now updated to the design's copy so the FAQPage schema
+    matches what's on the page.
+  - Figma counts 1px strokes in layout on some frames (brief card, FAQ guide frame, answer bubbles);
+    those were added to match heights.

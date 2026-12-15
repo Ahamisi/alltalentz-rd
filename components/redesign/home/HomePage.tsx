@@ -1,4 +1,6 @@
 import Header from "@/components/redesign/Header";
+import FAQ from "./FAQ";
+import GetStarted from "./GetStarted";
 import HeroSlider from "./HeroSlider";
 import HowItWorks from "./HowItWorks";
 import Industries from "./Industries";
@@ -17,6 +19,8 @@ export default function HomePage() {
       <Industries />
       <HowItWorks />
       <Testimonials />
+      <GetStarted />
+      <FAQ />
     </div>
   );
 }
