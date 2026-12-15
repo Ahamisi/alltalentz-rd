@@ -66,6 +66,8 @@ Component-level loops (marquees, glass stacks, story roadmap) live on the Design
     ease-out-back (lift 24px, stronger rim + shadow).
   - Stat counters: the design stacks each value down to zero, so the column rolls up to the target
     when the panel enters view (1.4s). Reduced motion shows the target straight away.
+  - Stat charts loop on a shared 4s cycle once in view: donut and line draw in, area wipes in, end
+    dot and "Day 7" pop, bars grow with a 70ms stagger; hold, retract, repeat. Static under reduced motion.
   - Wax seals are Figma renders (2x WebP, shadow included), placed at the 198px instance scale.
   - Serif display lines use Instrument Serif Italic (`font-serif italic`).
   - Assets: `public/redesign/{seals,logos,industries,home}`.

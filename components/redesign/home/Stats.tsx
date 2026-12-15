@@ -51,23 +51,28 @@ function Counter({ values, run }: { values: string[]; run: boolean }) {
   );
 }
 
+// Charts loop on a shared 4s cycle (globals.css › "Home › Stats chart loops").
+// Each one's resting style is its final frame, so reduced motion shows it complete.
+
 function Donut() {
   // Outer radius 42, inner radius 0.6 → ring 16.8px wide, centre line r=33.6.
-  const r = 33.6;
-  const c = 2 * Math.PI * r;
+  // pathLength=100 makes the dash maths percentages: 75 drawn, rest gap.
   return (
     <div className="flex h-[90px] items-start gap-[20px]">
       <svg width="84" height="84" viewBox="0 0 84 84" aria-hidden>
-        <circle cx="42" cy="42" r={r} fill="none" stroke="#FFE9CC" strokeWidth="16.8" />
+        <circle cx="42" cy="42" r="33.6" fill="none" stroke="#FFE9CC" strokeWidth="16.8" />
         <circle
           cx="42"
           cy="42"
-          r={r}
+          r="33.6"
           fill="none"
           stroke="#F99621"
           strokeWidth="16.8"
-          strokeDasharray={`${c * 0.75} ${c}`}
+          pathLength={100}
+          strokeDasharray="75 100"
           transform="rotate(-90 42 42)"
+          className="chart-draw"
+          style={{ "--chart-from": 75 } as React.CSSProperties}
         />
       </svg>
       <ul className="mt-[20px] flex flex-col gap-[8px] text-[12px] leading-[16px] text-[#52525B]">
@@ -87,10 +92,31 @@ function Donut() {
 function LineChart() {
   return (
     <div className="relative h-[90px] w-[230px]" aria-hidden>
-      <img src="/redesign/icons/chart-area.svg" alt="" width={232} height={70} className="absolute left-0 top-[14px] max-w-none" />
-      <img src="/redesign/icons/chart-line.svg" alt="" width={235} height={49} className="absolute left-[-1.25px] top-[12.75px] max-w-none" />
-      <span className="absolute left-[227px] top-[9px] h-[10px] w-[10px] rounded-full bg-[#F99621] shadow-[inset_0_0_0_2px_#fff]" />
-      <span className="absolute left-[195px] top-[28px] text-[12px] font-medium leading-[16px] text-[#A65A08]">Day 7</span>
+      <svg width="232" height="70" viewBox="0 0 232 70" fill="none" className="chart-reveal absolute left-0 top-[14px]">
+        <defs>
+          <linearGradient id="stats-area" x1="116" y1="0" x2="116" y2="70" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#F99621" stopOpacity="0.32" />
+            <stop offset="1" stopColor="#F99621" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path d="M0 44C28 44 40 12 70 14C100 16 112 50 142 46C172 42 184 6 214 2L232 0V70H0V44Z" fill="url(#stats-area)" />
+      </svg>
+      <svg width="235" height="49" viewBox="0 0 235 49" fill="none" className="absolute left-[-1.25px] top-[12.75px]">
+        <path
+          d="M1.25266 45.3465C29.3124 45.3465 41.3379 13.2782 71.4019 15.2825C101.466 17.2868 113.491 51.3592 143.555 47.3507C173.619 43.3422 185.645 7.26545 215.709 3.25693L233.747 1.25266"
+          stroke="#F99621"
+          strokeWidth="2.50533"
+          strokeLinecap="round"
+          pathLength={100}
+          strokeDasharray="100 100"
+          className="chart-draw"
+          style={{ "--chart-from": 100 } as React.CSSProperties}
+        />
+      </svg>
+      <span className="chart-pop absolute left-[227px] top-[9px] h-[10px] w-[10px] rounded-full bg-[#F99621] shadow-[inset_0_0_0_2px_#fff]" />
+      <span className="chart-pop absolute left-[195px] top-[28px] origin-right text-[12px] font-medium leading-[16px] text-[#A65A08]">
+        Day 7
+      </span>
     </div>
   );
 }
@@ -102,8 +128,8 @@ function Bars() {
       {heights.map((h, i) => (
         <span
           key={i}
-          className={`w-[28px] rounded-t-[6px] ${i === 3 ? "bg-[#F99621]" : "bg-[#FFE9CC]"}`}
-          style={{ height: h }}
+          className={`chart-grow w-[28px] rounded-t-[6px] ${i === 3 ? "bg-[#F99621]" : "bg-[#FFE9CC]"}`}
+          style={{ height: h, animationDelay: `${i * 70}ms` }}
         />
       ))}
     </div>
@@ -234,6 +260,7 @@ export default function Stats() {
 
         <div
           ref={panel}
+          data-run={run}
           className="mt-[72px] flex h-[306px] gap-[16px] rounded-[28px] bg-white/[0.56] p-[16px] text-left shadow-[inset_0_0_0_1px_rgba(255,255,255,0.72),0_24px_60px_rgba(153,77,0,0.12)] backdrop-blur-[12px]"
         >
           {STATS.map((s) => (
