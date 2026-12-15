@@ -85,7 +85,8 @@ Component-level loops (marquees, glass stacks, story roadmap) live on the Design
     people→2, how soon→3) that return to the start order; each frame holds 1.6s then animates 450ms.
     Runs only in view; static under reduced motion. The rows are illustrative, not form fields;
     "Get my shortlist" goes to Get Talentz.
-  - FAQ: chat-style accordion, each question toggles independently (300ms), first one open by default.
+  - FAQ: chat-style accordion, one answer open at a time (300ms), first one open by default. The
+    prototype lets several stay open; one-at-a-time was requested in review.
     Answers come from `lib/homepage-faqs.ts`, now updated to the design's copy so the FAQPage schema
     matches what's on the page.
   - Figma counts 1px strokes in layout on some frames (brief card, FAQ guide frame, answer bubbles);

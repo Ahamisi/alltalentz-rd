@@ -6,8 +6,8 @@ import { homepageFAQs } from "@/lib/homepage-faqs";
 import { ROUTES } from "@/lib/redesign/routes";
 
 // Figma: Home · Desktop › FAQ (179:2031). 1440×1040 at desktop with the first answer open.
-// Chat-style accordion: each question toggles on its own (several can be open),
-// smart animate 300ms. The frame is drawn with 4/4 dashed guide lines (#3F3F46).
+// Chat-style accordion: one answer open at a time (opening a question closes the
+// others; clicking the open one closes it), smart animate 300ms. The frame is drawn with 4/4 dashed guide lines (#3F3F46).
 
 const DASH = "#3F3F46 0 4px, transparent 4px 8px";
 const hLine = { backgroundImage: `repeating-linear-gradient(90deg, ${DASH})` };
@@ -71,7 +71,7 @@ function Item({ q, a, open, onToggle }: { q: string; a: string; open: boolean; o
 }
 
 export default function FAQ() {
-  const [open, setOpen] = useState<boolean[]>(() => homepageFAQs.map((_, i) => i === 0));
+  const [open, setOpen] = useState<number | null>(0);
 
   return (
     <section className="bg-[#FAFAFA] px-[64px] py-[56px]">
@@ -101,8 +101,8 @@ export default function FAQ() {
                 key={f.question}
                 q={f.question}
                 a={f.answer}
-                open={open[i]}
-                onToggle={() => setOpen((o) => o.map((v, j) => (j === i ? !v : v)))}
+                open={open === i}
+                onToggle={() => setOpen((o) => (o === i ? null : i))}
               />
             ))}
           </div>
