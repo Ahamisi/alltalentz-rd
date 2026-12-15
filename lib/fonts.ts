@@ -1,4 +1,4 @@
-import { Geist, Geist_Mono, Poppins, Montserrat } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif, Poppins, Montserrat } from "next/font/google";
 
 // 2026 redesign type stack (Figma: All Talentz 2026 · Typography).
 // Exposed as CSS variables so they only apply where the redesign opts in.
@@ -12,6 +12,15 @@ export const geistMono = Geist_Mono({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-geist-mono",
+});
+
+// Display serif used for the second line of section headings.
+export const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: "italic",
+  display: "swap",
+  variable: "--font-instrument-serif",
 });
 
 // Header nav links use Poppins in the design.
@@ -32,6 +41,7 @@ export const montserrat = Montserrat({
 export const fontVariables = [
   geist.variable,
   geistMono.variable,
+  instrumentSerif.variable,
   poppins.variable,
   montserrat.variable,
 ].join(" ");

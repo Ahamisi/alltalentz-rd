@@ -1,5 +1,8 @@
 import Header from "@/components/redesign/Header";
 import HeroSlider from "./HeroSlider";
+import Industries from "./Industries";
+import Stats from "./Stats";
+import Trusted from "./Trusted";
 
 // Figma: Home · Desktop (39:2). Sections are added top to bottom as they're built.
 export default function HomePage() {
@@ -7,6 +10,9 @@ export default function HomePage() {
     <div data-theme="light" className="bg-white font-geist text-content antialiased">
       <Header />
       <HeroSlider />
+      <Trusted />
+      <Stats />
+      <Industries />
     </div>
   );
 }

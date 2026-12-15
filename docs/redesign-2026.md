@@ -59,3 +59,13 @@ Component-level loops (marquees, glass stacks, story roadmap) live on the Design
 - Routes for nav links live in `lib/redesign/routes.ts` (existing URLs kept). Pages listed in
   `REDESIGNED_PATHS` hide the legacy SocialMedia bar and WelcomeLeadModal.
 - Assets: `public/redesign/{hero,icons,icons3d}`. Hero photos are Figma's 1024px originals (soft on 2x screens).
+- Home: Trusted, Stats and Industries done. Section heights match Figma exactly (1244 / 906 / 1120);
+  pixel diff vs Figma renders 2.0% / 7.2% / 1.3% (Stats remainder is the blurred office photo and text AA).
+  - Hovers from Figma variants: logo tiles 300ms ease-out (mono → colour logo, scale 1.06, brand ring);
+    stat cards 250ms ease-out (brand ring, deeper shadow, icon tile turns brand); fan cards 350ms
+    ease-out-back (lift 24px, stronger rim + shadow).
+  - Stat counters: the design stacks each value down to zero, so the column rolls up to the target
+    when the panel enters view (1.4s). Reduced motion shows the target straight away.
+  - Wax seals are Figma renders (2x WebP, shadow included), placed at the 198px instance scale.
+  - Serif display lines use Instrument Serif Italic (`font-serif italic`).
+  - Assets: `public/redesign/{seals,logos,industries,home}`.
