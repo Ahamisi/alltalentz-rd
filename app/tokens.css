@@ -1,0 +1,81 @@
+/*
+ * All Talentz 2026 design tokens.
+ * Source: Figma "All Talentz 2026" → Token Preview (Light · Web / Dark · Web).
+ * Semantic colours switch with [data-theme="dark"]; Tailwind maps them in tailwind.config.js.
+ * Values are space-separated RGB so Tailwind opacity modifiers work (bg-surface/60).
+ */
+:root {
+  /* surfaces */
+  --at-bg: 255 255 255; /* #FFFFFF */
+  --at-bg-subtle: 250 250 250; /* #FAFAFA */
+  --at-bg-muted: 244 244 245; /* #F4F4F5 */
+  --at-bg-raised: 255 255 255; /* cards, inputs */
+  --at-bg-inverse: 24 24 27; /* #18181B tooltip */
+  --at-bg-brand-subtle: 255 246 235; /* #FFF6EB */
+
+  /* text */
+  --at-fg: 24 24 27; /* #18181B */
+  --at-fg-secondary: 82 82 91; /* #52525B */
+  --at-fg-muted: 113 113 122; /* #71717A */
+  --at-fg-disabled: 161 161 170; /* #A1A1AA */
+  --at-fg-inverse: 255 255 255;
+  --at-fg-brand: 166 90 8; /* #A65A08 */
+
+  /* borders */
+  --at-border: 228 228 231; /* #E4E4E7 */
+  --at-border-strong: 212 212 216; /* #D4D4D8 */
+
+  /* brand + status */
+  --at-brand: 249 150 33; /* #F99621 */
+  --at-brand-hover: 224 126 11; /* #E07E0B */
+  --at-brand-fg: 9 9 11; /* text on brand */
+  --at-accent: 247 217 15; /* #F7D90F */
+  --at-success: 11 127 72; /* #0B7F48 */
+  --at-success-subtle: 237 253 244;
+  --at-success-fg: 11 110 65; /* #0B6E41 */
+  --at-danger: 220 38 38; /* #DC2626 */
+  --at-danger-subtle: 254 242 242;
+  --at-danger-fg: 185 28 28;
+  --at-warning: 245 158 11; /* #F59E0B */
+  --at-warning-subtle: 255 251 235;
+  --at-warning-fg: 146 64 14;
+  --at-info: 37 99 235; /* #2563EB */
+  --at-info-subtle: 239 246 255;
+  --at-info-fg: 29 78 216;
+}
+
+[data-theme="dark"] {
+  --at-bg: 9 9 11; /* #09090B */
+  --at-bg-subtle: 17 17 19; /* #111113 */
+  --at-bg-muted: 39 39 42; /* #27272A */
+  --at-bg-raised: 24 24 27; /* #18181B */
+  --at-bg-inverse: 244 244 245;
+  --at-bg-brand-subtle: 58 29 4; /* #3A1D04 */
+
+  --at-fg: 250 250 250; /* #FAFAFA */
+  --at-fg-secondary: 212 212 216; /* #D4D4D8 */
+  --at-fg-muted: 161 161 170; /* #A1A1AA */
+  --at-fg-disabled: 82 82 91;
+  --at-fg-inverse: 9 9 11;
+  --at-fg-brand: 253 190 104; /* #FDBE68 */
+
+  --at-border: 39 39 42;
+  --at-border-strong: 63 63 70;
+
+  --at-brand: 251 169 67; /* #FBA943 */
+  --at-brand-hover: 251 169 67;
+  --at-brand-fg: 9 9 11;
+  --at-accent: 249 222 42; /* #F9DE2A */
+  --at-success: 54 201 125; /* #36C97D */
+  --at-success-subtle: 5 40 24;
+  --at-success-fg: 111 225 163;
+  --at-danger: 248 113 113; /* #F87171 */
+  --at-danger-subtle: 69 10 10;
+  --at-danger-fg: 252 165 165;
+  --at-warning: 251 191 36; /* #FBBF24 */
+  --at-warning-subtle: 69 26 3;
+  --at-warning-fg: 252 211 77;
+  --at-info: 96 165 250; /* #60A5FA */
+  --at-info-subtle: 23 37 84;
+  --at-info-fg: 147 197 253;
+}
