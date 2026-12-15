@@ -1,5 +1,7 @@
 import Header from "@/components/redesign/Header";
+import Footer from "@/components/redesign/Footer";
 import FAQ from "./FAQ";
+import FinalCta from "./FinalCta";
 import GetStarted from "./GetStarted";
 import HeroSlider from "./HeroSlider";
 import HowItWorks from "./HowItWorks";
@@ -21,6 +23,8 @@ export default function HomePage() {
       <Testimonials />
       <GetStarted />
       <FAQ />
+      <FinalCta />
+      <Footer />
     </div>
   );
 }

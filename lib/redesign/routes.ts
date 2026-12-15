@@ -21,6 +21,9 @@ export const ROUTES = {
   faq: "/faq",
   pdp: "/professional-development-programme",
   internship: "/internship",
+  watchlist: "/our-watchlist",
+  academy: "/academy",
+  privacy: "/privacy-policy",
 } as const;
 
 // Pages already rebuilt in the 2026 design. Legacy global widgets are hidden on these.

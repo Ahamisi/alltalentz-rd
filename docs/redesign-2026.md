@@ -91,3 +91,11 @@ Component-level loops (marquees, glass stacks, story roadmap) live on the Design
     matches what's on the page.
   - Figma counts 1px strokes in layout on some frames (brief card, FAQ guide frame, answer bubbles);
     those were added to match heights.
+- Home: Final CTA and Footer done; heights match Figma (809 / 856). Both are static in the prototype.
+  - Footer is a shared component (`components/redesign/Footer.tsx`) for every redesigned page.
+  - Footer links follow the prototype's targets, mapped to existing pages: Industries → hiring services,
+    How it works → find talent, Open roles / Careers → internship (as the prototype does),
+    Join the watchlist → /our-watchlist (the prototype points at Contact), Academy → /academy.
+    No pages exist yet for Terms, Cookie policy or Security; they point at /privacy-policy, as the old footer did.
+  - Newsletter submits to Substack (blog.alltalentz.com/subscribe) in a new tab, replacing the old footer's
+    plain link to the blog.
