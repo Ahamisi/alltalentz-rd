@@ -1,0 +1,54 @@
+# All Talentz 2026 redesign — build notes
+
+Figma file: `C8ty6jtMgnzYbXhBCCa0DC` (All Talentz 2026). Specs are pulled with the Figma REST API
+using `FIGMA_TOKEN` from the local `.env` (dev-only, never used by the app).
+
+## Foundations (done)
+- Tokens: `app/tokens.css` (light + `[data-theme="dark"]`), mapped in `tailwind.config.js`
+  as `surface-*`, `content-*`, `line`, `brand-*`, `success|danger|warning|info`.
+- Type: `text-display-lg … text-overline` match Figma text styles; fonts in `lib/fonts.ts`
+  (Geist, Geist Mono, Poppins for header nav, Montserrat).
+- Shadows: `shadow-raised|overflow|overlay|overlay-light`. Easing: `ease-out-back`, `ease-figma-out`, `ease-figma-in-out`.
+
+## Pages (Website page, node ids — desktop / mobile)
+| Page | Desktop | Mobile |
+|---|---|---|
+| Home | 39:2 | 1025:22851 |
+| Hire Talentz | 200:15757 | 1030:23264 |
+| Healthcare | 255:2420 | 1031:23445 |
+| Tech | 282:2 | 1031:24682 |
+| Finance | 288:16964 | 1031:25946 |
+| Construction & Restoration | 293:6 | 1032:23807 |
+| Legal | 293:2072 | 1032:25058 |
+| Pest Control | 293:3938 | 1032:26291 |
+| Our Solutions | 302:18779 | 1032:27535 |
+| Agency | 314:5623 | 1034:24498 |
+| Company | 345:6026 | 1034:25406 |
+| Our Global Talentz | 365:6441 | 1034:25781 |
+| Success Stories | 428:6716 | 1034:26848 |
+| Contact | 440:6909 | 1035:24993 |
+| Resources | 446:7095 | 1035:25219 |
+| Blog | 450:7238 | 1035:25461 |
+| FAQ | 452:7381 | 1035:25644 |
+| Get Talentz | 454:7637 | 1036:25440 |
+| PDP | 461:7760 | 1036:26087 |
+| Internship | 478:7938 | 1036:28304 |
+| Pricing Model | 632:21817 | 1036:30002 |
+
+Shared: Nav/Menu 682:22403, Company dropdown 484:8271, Resources dropdown 484:8281,
+Hire Talentz dropdown 484:8286, Popup · Lead form 726:22671, AI chatbot 988:23212 / 1037:26187,
+Mobile header 1021:22916, Final CTA 252:27 / 1024:22838, Footer 252:95 / 1024:22859, Certifications 334:6416.
+
+## Home · Desktop sections (top → bottom)
+Header (100) · Hero talent slider (800) · Trusted (1244) · Stats (906) · Industries (1120) ·
+How it works (912) · Testimonials (918) · Get started (1270) · FAQ (1040) · Final CTA (809) · Footer (856).
+Floating: Theme switch, AI chatbot launcher.
+
+## Prototype motion specs (from Figma interactions)
+- Hero talent slider: auto-advance (after timeout, 5s), smart animate 450ms `EASE_OUT_BACK`; dots switch on click, same transition.
+- Nav menu items: hover → smart animate 250ms ease-out (dropdown reveal).
+- Page navigation buttons: dissolve 300ms ease-out.
+- Home "How it works" tabs / prev / next: dissolve 600ms ease-in-out.
+- AI chatbot (launcher, quick asks, close, restart): dissolve 200ms ease-out.
+- Home lead popup: overlay after timeout, dissolve 350ms ease-out.
+Component-level loops (marquees, glass stacks, story roadmap) live on the Design Components page — play them in the prototype before building.
