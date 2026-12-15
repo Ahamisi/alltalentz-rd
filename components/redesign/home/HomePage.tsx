@@ -1,7 +1,6 @@
 import AskAi from "@/components/redesign/AskAi";
 import Header from "@/components/redesign/Header";
 import LeadPopup from "@/components/redesign/LeadPopup";
-import ThemeSwitch from "@/components/redesign/ThemeSwitch";
 import Footer from "@/components/redesign/Footer";
 import FAQ from "./FAQ";
 import FinalCta from "./FinalCta";
@@ -29,7 +28,7 @@ export default function HomePage() {
       <FinalCta />
       <Footer />
       <AskAi />
-      <ThemeSwitch />
+      {/* ThemeSwitch (components/redesign/ThemeSwitch.tsx) is hidden until dark designs exist. */}
       <LeadPopup />
     </div>
   );

@@ -105,7 +105,8 @@ Component-level loops (marquees, glass stacks, story roadmap) live on the Design
     connected to a model. Typed questions get a "talk to our team" hand-off (copy not in the design).
     Tawk live chat still loads site-wide; its bubble sits below these buttons and doesn't overlap.
   - Theme switch: the prototype wires neither option and no dark page designs exist, so the choice is
-    saved but pages stay light. Needs dark designs, or hide the switch, before launch.
+    saved but pages stay light. Hidden for now (not rendered in HomePage); the component is kept for when
+    dark designs arrive.
   - Lead popup (`components/redesign/LeadPopup.tsx`): opens 0.8s after load, 350ms fade, once per browser
     session. Posts to /api/quick-lead (same as the old welcome popup: email, Sheets, HubSpot). The
     success and error states aren't designed; they reuse the card's styles.
