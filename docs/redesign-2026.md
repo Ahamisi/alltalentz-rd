@@ -226,14 +226,15 @@ All six industry pages are now on the shared `IndustryPage`.
 Desktop 345:6026 (1440×5446.8), mobile 1034:25406 (390×4681.2). Built in `components/redesign/company/`.
 
 - Hero: five photo cards fan out from the middle one on load, then lift on hover.
-- Our Story roadmap (symbol 357:2…782; mobile 1058:26762…): the prototype's eleven Smart Animate
-  variants as one ~19s loop. Timings and easings match the prototype. In every variant the scooter
-  sits on the road's centre line, angled along it, so `Roadmap.tsx` places it on the real curve each
-  frame rather than tweening straight between frames. Reached stops turn orange and the current one
-  glows. The loop pauses off screen. With reduced motion the road is shown still, all stops reached,
-  and it scrolls sideways.
-- On wide screens the road runs out straight to the window's edges, and the scooter rides off past
-  them. The flags flutter (`co-flag`).
+- Our Story roadmap (symbol 357:2…782; mobile 1058:26762…) is scroll-driven. The section pins: 2400px
+  of extra scroll on desktop, 2000px on mobile, below the sticky header. Scrolling through it rides
+  the scooter from its entrance to 2026. The prototype's moves and easings become scroll distance, and
+  its 1.8s pauses are shortened, so the page is taller than the 5446.8 frame. In every variant the
+  scooter sits on the road's centre line, angled along it, so `Roadmap.tsx` places it on the real
+  curve each frame. A stop turns orange once the scooter is halfway to it, and the current one glows.
+  On screens shorter than the section, the pin shifts up so the road stays in view. With reduced
+  motion nothing pins: the road is shown still, all stops reached, and it scrolls sideways.
+- On wide screens the road runs out straight to the window's edges, The flags flutter (`co-flag`).
 - Our standard: the Agency medals (`Medal` from `agency/Certifications.tsx`) on the dark glass panel.
 - Leadership: the large photo plus four strips is an accordion. Click a strip or wait 5s, paused on
   hover or focus. Mobile is a snap row in step with the bio.

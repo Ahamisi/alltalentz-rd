@@ -4,10 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { Buildings, CupStar, GraphUp, ShieldCheck, UsersGroup } from "./solar";
 
 // Figma: "Story roadmap" (desktop symbol 357:2…782, 1440×600; mobile 1058:26762…27372, 390×500).
-// A 3220-wide road winds through five stops. The prototype steps through eleven variants with
-// Smart Animate: a scooter rides in, stops before each year while the track pans, then rides off.
-// In every variant the scooter sits on the road's centre line, angled along it, so here it is
-// placed on the real curve each frame instead of being tweened in a straight line between frames.
+// A 3220-wide road winds through five stops. The prototype steps through Smart Animate variants:
+// a scooter rides in and stops before each year while the track pans. On the site the ride is
+// driven by scroll: Our Story pins (a [data-pin] wrapper with a sticky child) and the scroll through
+// it moves the scooter from its entrance to 2026. The prototype's timings become scroll distance.
+// In every variant the scooter sits on the road's centre line, angled along it, so it is placed on
+// the real curve each frame instead of being tweened in a straight line between variants.
 
 const ROAD =
   "M0 0C160 0 160 130 320 130C640 130 640 10 960 10C1280 10 1280 140 1600 140C1920 140 1920 0 2240 0C2560 0 2560 120 2880 120C3050 120 3050 0 3220 0";
@@ -53,32 +55,32 @@ function onRoad(x: number): [number, number] {
   return [ay + k * (by - ay), (Math.atan2(by - ay, bx - ax) * 180) / Math.PI];
 }
 
-// The eleven variants: where the scooter's wheels touch the road (track x), the track's pan, and
-// which stop is reached. Pans differ per breakpoint; the scooter's road positions do not.
-// The exit runs further than the frame (3240) so the scooter also leaves wide windows.
-const S = [-60, 202, 579, 782, 1221, 1423, 1859, 2062, 2501, 2703, 3900];
+// The ten variants up to 2026: where the scooter's wheels touch the road (track x), the track's
+// pan, and which stop is reached. Pans differ per breakpoint; the scooter's road positions do not.
+const S = [-60, 202, 579, 782, 1221, 1423, 1859, 2062, 2501, 2703];
 const PAN = {
-  desktop: [0, 0, -60, -262.7, -700, -902.7, -1340, -1542.7, -1660, -1660, -1660],
-  mobile: [-80, -80, -374, -720, -1057, -1360, -1652, -2000, -2335, -2640, -2640],
+  desktop: [0, 0, -60, -262.7, -700, -902.7, -1340, -1542.7, -1660, -1660],
+  mobile: [-80, -80, -374, -720, -1057, -1360, -1652, -2000, -2335, -2640],
 };
-const REACHED = [-1, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4];
+const REACHED = [-1, 0, 0, 1, 1, 2, 2, 3, 3, 4];
 
 const outCubic = (t: number) => 1 - (1 - t) ** 3;
 const easeIn = (t: number) => t * t * t * 0.4 + t * t * 0.6; // Figma "Ease in" ≈ cubic-bezier(0.42, 0, 1, 1)
-// [wait in the variant before moving, duration, easing] for each step into variant i+1.
+// [pause at the variant before moving, duration, easing] for each step into variant i+1, as in the
+// prototype (pauses shortened from 1.8s so the scooter keeps moving as you scroll).
+const HOLD = 1;
 const STEPS: [number, number, (t: number) => number][] = [
-  [0.4, 1, outCubic],
-  [1.8, 0.85, easeIn],
-  [0.01, 0.85, outCubic],
-  [1.8, 0.85, easeIn],
-  [0.01, 0.85, outCubic],
-  [1.8, 0.85, easeIn],
-  [0.01, 0.85, outCubic],
-  [1.8, 0.85, easeIn],
-  [0.01, 0.85, outCubic],
-  [2, 1, easeIn],
+  [0, 1, outCubic],
+  [HOLD, 0.85, easeIn],
+  [0, 0.85, outCubic],
+  [HOLD, 0.85, easeIn],
+  [0, 0.85, outCubic],
+  [HOLD, 0.85, easeIn],
+  [0, 0.85, outCubic],
+  [HOLD, 0.85, easeIn],
+  [0, 0.85, outCubic],
 ];
-const EXIT_HOLD = 0.5;
+const END_HOLD = 0.6; // stay parked at 2026 for the last stretch of the pin
 
 const STOPS = [
   {
@@ -163,9 +165,7 @@ export default function Roadmap({ mobile }: { mobile?: boolean }) {
   const track = useRef<HTMLDivElement>(null);
   const scooter = useRef<HTMLDivElement>(null);
   const [reached, setReached] = useState(-1);
-  const [current, setCurrent] = useState(-1);
   const [still, setStill] = useState(false);
-  const [snap, setSnap] = useState(false); // back at the start: reset the stops without easing
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -175,6 +175,8 @@ export default function Roadmap({ mobile }: { mobile?: boolean }) {
     }
     const tr = track.current!;
     const sc = scooter.current!;
+    const pin = box.current!.closest<HTMLElement>("[data-pin]");
+    const sticky = pin?.firstElementChild as HTMLElement | null;
     const place = (T: number, s: number) => {
       tr.style.transform = `translate3d(${T}px, ${panY}px, 0)`;
       const [y, a] = onRoad(s);
@@ -185,64 +187,63 @@ export default function Roadmap({ mobile }: { mobile?: boolean }) {
       sc.style.transform = `translate3d(${x0}px, ${y0}px, 0) rotate(${a}deg)`;
     };
 
-    // Build the loop as a list of timed segments.
-    type Seg = {
-      start: number;
-      end: number;
-      from: number;
-      to: number;
-      ease: (t: number) => number;
-    };
-    const segs: Seg[] = [];
+    // The ride as timed segments; scroll progress picks the point in it.
+    const segs: { start: number; end: number; to: number; ease: (t: number) => number }[] = [];
     let t = 0;
     STEPS.forEach(([wait, dur, ease], i) => {
       t += wait;
-      segs.push({ start: t, end: t + dur, from: i, to: i + 1, ease });
+      segs.push({ start: t, end: t + dur, to: i + 1, ease });
       t += dur;
     });
-    const loop = t + EXIT_HOLD;
+    const total = t + END_HOLD;
+
+    const progress = () => {
+      if (!pin || !sticky) return 0;
+      const p = pin.getBoundingClientRect();
+      const st = sticky.getBoundingClientRect();
+      const room = p.height - st.height;
+      return room > 0 ? Math.min(1, Math.max(0, (st.top - p.top) / room)) : 0;
+    };
 
     let raf = 0;
-    let visible = false;
-    let clock = 0; // seconds into the loop
-    let last = 0;
+    let clock = progress() * total;
     let shown = -2;
-    const frame = (now: number) => {
-      clock = (clock + Math.min(0.1, (now - last) / 1000)) % loop;
-      last = now;
+    const render = () => {
+      // Ease towards the scroll position so wheel steps still glide.
+      const target = progress() * total;
+      clock += (target - clock) * 0.18;
+      if (Math.abs(target - clock) < 0.001) clock = target;
       let T = pan[0];
       let s = S[0];
       let at = 0;
       for (const g of segs) {
         if (clock < g.start) break;
         const k = clock >= g.end ? 1 : g.ease((clock - g.start) / (g.end - g.start));
-        T = pan[g.from] + (pan[g.to] - pan[g.from]) * k;
-        s = S[g.from] + (S[g.to] - S[g.from]) * k;
-        at = g.to;
+        T = pan[g.to - 1] + (pan[g.to] - pan[g.to - 1]) * k;
+        s = S[g.to - 1] + (S[g.to] - S[g.to - 1]) * k;
+        // A stop lights up once the scooter is halfway into the move towards it.
+        at = k >= 0.5 ? g.to : g.to - 1;
       }
       place(T, s);
       if (at !== shown) {
         shown = at;
         setReached(REACHED[at]);
-        setCurrent(REACHED[at]);
-        setSnap(at === 0);
       }
-      // Fade the track out and back in around the jump back to the start.
-      tr.style.opacity = clock > loop - 0.25 || clock < 0.25 ? "0" : "1";
-      raf = requestAnimationFrame(frame);
+      raf = requestAnimationFrame(render);
     };
-    place(pan[0], S[0]);
+    render();
+    cancelAnimationFrame(raf);
+    let running = false;
     const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !visible) {
-        visible = true;
-        last = performance.now();
-        raf = requestAnimationFrame(frame);
-      } else if (!e.isIntersecting && visible) {
-        visible = false;
+      if (e.isIntersecting && !running) {
+        running = true;
+        raf = requestAnimationFrame(render);
+      } else if (!e.isIntersecting && running) {
+        running = false;
         cancelAnimationFrame(raf);
       }
     });
-    io.observe(box.current!);
+    io.observe(pin ?? box.current!);
     return () => {
       io.disconnect();
       cancelAnimationFrame(raf);
@@ -264,7 +265,7 @@ export default function Roadmap({ mobile }: { mobile?: boolean }) {
       >
         <div
           ref={track}
-          className={`absolute left-0 top-0 h-[600px] w-[3100px] transition-opacity duration-200 ${snap ? "[&_*]:!transition-none" : ""}`}
+          className={`absolute left-0 top-0 h-[600px] w-[3100px]`}
           style={{ transform: `translate3d(${still ? 0 : pan[0]}px, ${panY}px, 0)` }}
         >
           <svg
@@ -308,12 +309,12 @@ export default function Roadmap({ mobile }: { mobile?: boolean }) {
           ))}
           {STOPS.map(({ year, x, y, Icon, text, below, above }, i) => {
             const on = i <= reached;
-            const here = i === current;
+            const here = i === reached;
             return (
               <div key={year}>
                 <span
                   aria-hidden
-                  className={`absolute flex h-[60px] w-[60px] items-center justify-center rounded-full border-[4px] transition-[background-color,border-color,box-shadow,color] duration-[850ms] ${
+                  className={`absolute flex h-[60px] w-[60px] items-center justify-center rounded-full border-[4px] transition-[background-color,border-color,box-shadow,color] duration-500 ${
                     on
                       ? "border-white bg-[#F99621] text-white"
                       : "border-[#2A2420] bg-white text-[#2A2420]"
@@ -323,7 +324,7 @@ export default function Roadmap({ mobile }: { mobile?: boolean }) {
                   <Icon className="h-[26px] w-[26px]" />
                 </span>
                 <div
-                  className={`absolute flex flex-col gap-[6px] transition-opacity duration-[850ms] ${on ? "opacity-100" : "opacity-50"}`}
+                  className={`absolute flex flex-col gap-[6px] transition-opacity duration-500 ${on ? "opacity-100" : "opacity-50"}`}
                   style={{
                     left: x - 10,
                     width: w,
@@ -333,16 +334,16 @@ export default function Roadmap({ mobile }: { mobile?: boolean }) {
                   <p className="flex items-center gap-[8px]">
                     <span
                       aria-hidden
-                      className={`h-[10px] w-[10px] rounded-full transition-colors duration-[850ms] ${on ? "bg-[#F99621]" : "bg-[#BDB6AE]"}`}
+                      className={`h-[10px] w-[10px] rounded-full transition-colors duration-500 ${on ? "bg-[#F99621]" : "bg-[#BDB6AE]"}`}
                     />
                     <span
-                      className={`text-[28px] font-semibold leading-[36px] tracking-[-0.28px] transition-colors duration-[850ms] ${on ? "text-[#18181B]" : "text-[#71717A]"}`}
+                      className={`text-[28px] font-semibold leading-[36px] tracking-[-0.28px] transition-colors duration-500 ${on ? "text-[#18181B]" : "text-[#71717A]"}`}
                     >
                       {year}
                     </span>
                   </p>
                   <p
-                    className={`text-[16px] leading-[24px] transition-colors duration-[850ms] ${on ? "text-[#52525B]" : "text-[#71717A]"}`}
+                    className={`text-[16px] leading-[24px] transition-colors duration-500 ${on ? "text-[#52525B]" : "text-[#71717A]"}`}
                   >
                     {text}
                   </p>
