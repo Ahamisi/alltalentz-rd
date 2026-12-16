@@ -115,3 +115,95 @@ export function UsersGroup(props: P) {
     </svg>
   );
 }
+
+export function Code(props: P) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden {...props}>
+      <path transform="translate(17 7.8296)" d="M0 0L1.696 1.527M1.696 7.473L0 9M1.696 1.527C3.239 2.915 4.01 3.609 4.01 4.5M1.696 7.473C3.239 6.085 4.01 5.391 4.01 4.5" {...S} />
+      <path transform="matrix(0.9659 0.2588 -0.2588 0.9659 13.9868 5)" d="M0 0L0 7.676L0 15.353" {...S} />
+      <path transform="translate(2.9897 7.8296)" d="M4.01 0L2.314 1.527M2.314 7.473L4.01 9M2.314 1.527C0.771 2.915 0 3.609 0 4.5M2.314 7.473C0.771 6.085 0 5.391 0 4.5" {...S} />
+    </svg>
+  );
+}
+
+export function Programming(props: P) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden {...props}>
+      <path transform="translate(2 2)" d="M10 20C5.286 20 2.929 20 1.464 18.536M0 10C0 14.714 0 17.071 1.464 18.536M20 10C20 14.714 20 17.071 18.536 18.536M10 20C14.714 20 17.071 20 18.536 18.536M10 0C14.714 0 17.071 0 18.536 1.464M20 10C20 5.286 20 2.929 18.536 1.464M10 0C5.286 0 2.929 0 1.464 1.464M0 10C0 5.286 0 2.929 1.464 1.464" {...S} />
+      <path transform="matrix(0 1 -1 0 17 15)" d="M0 0L0 2.5L0 5" {...S} />
+      <path transform="translate(7 10)" d="M0 0L0.234 0.195M0.234 4.805L0 5M0.234 0.195C1.516 1.263 2.157 1.797 2.157 2.5M0.234 4.805C1.516 3.737 2.157 3.203 2.157 2.5" {...S} />
+    </svg>
+  );
+}
+
+export function Cpu(props: P) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden {...props}>
+      <path transform="translate(7 7)" d="M3 0L7 0M10 3L10 7M7 10L3 10M0 7L0 3M3 10C1.586 10 0.879 10 0.439 9.561M0 7C0 8.414 0 9.121 0.439 9.561M10 7C10 8.414 10 9.121 9.561 9.561M7 10C8.414 10 9.121 10 9.561 9.561M7 0C8.414 0 9.121 0 9.561 0.439M10 3C10 1.586 10 0.879 9.561 0.439M3 0C1.586 0 0.879 0 0.439 0.439M0 3C0 1.586 0 0.879 0.439 0.439" {...S} />
+      <path transform="translate(4 4)" d="M8 16C4.229 16 2.343 16 1.172 14.828M0 8C0 11.771 0 13.657 1.172 14.828M16 8C16 11.771 16 13.657 14.828 14.828M8 16C11.771 16 13.657 16 14.828 14.828M8 0C11.771 0 13.657 0 14.828 1.172M16 8C16 4.229 16 2.343 14.828 1.172M8 0C4.229 0 2.343 0 1.172 1.172M0 8C0 4.229 0 2.343 1.172 1.172" {...S} />
+      <path transform="matrix(-1 0 0 -1 4 12)" d="M0 0L2 0" {...S} />
+      <path transform="matrix(-1 0 0 -1 22 12)" d="M0 0L2 0" {...S} />
+      <path transform="matrix(-1 0 0 -1 4 9)" d="M0 0L2 0" {...S} />
+      <path transform="matrix(-1 0 0 -1 22 9)" d="M0 0L2 0" {...S} />
+      <path transform="matrix(-1 0 0 -1 4 15)" d="M0 0L2 0" {...S} />
+      <path transform="matrix(-1 0 0 -1 22 15)" d="M0 0L2 0" {...S} />
+      <path transform="matrix(0 1 -1 0 12 20)" d="M0 0L2 0" {...S} />
+      <path transform="matrix(0 1 -1 0 12 2)" d="M0 0L2 0" {...S} />
+      <path transform="matrix(0 1 -1 0 9 20)" d="M0 0L2 0" {...S} />
+      <path transform="matrix(0 1 -1 0 9 2)" d="M0 0L2 0" {...S} />
+      <path transform="matrix(0 1 -1 0 15 20)" d="M0 0L2 0" {...S} />
+      <path transform="matrix(0 1 -1 0 15 2)" d="M0 0L2 0" {...S} />
+    </svg>
+  );
+}
+
+export function Server(props: P) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden {...props}>
+      <path transform="translate(2 13)" d="M4 0L16 0M16 8L4 8C2.114 8 1.172 8 0.586 7.414M0 4C0 5.886 0 6.828 0.586 7.414M20 4C20 5.886 20 6.828 19.414 7.414M16 8C17.886 8 18.828 8 19.414 7.414M16 0C17.886 0 18.828 0 19.414 0.586M20 4C20 2.114 20 1.172 19.414 0.586M4 0C2.114 0 1.172 0 0.586 0.586M0 4C0 2.114 0 1.172 0.586 0.586" {...S} />
+      <path transform="translate(2 2)" d="M4 0L16 0M16 8L4 8C2.114 8 1.172 8 0.586 7.414M0 4C0 5.886 0 6.828 0.586 7.414M20 4C20 5.886 20 6.828 19.414 7.414M16 8C17.886 8 18.828 8 19.414 7.414M16 0C17.886 0 18.828 0 19.414 0.586M20 4C20 2.114 20 1.172 19.414 0.586M4 0C2.114 0 1.172 0 0.586 0.586M0 4C0 2.114 0 1.172 0.586 0.586" {...S} />
+      <path transform="translate(11 6)" d="M0 0L7 0" {...S} />
+      <path transform="translate(6 6)" d="M0 0L2 0" {...S} />
+      <path transform="translate(11 17)" d="M0 0L7 0" {...S} />
+      <path transform="translate(6 17)" d="M0 0L2 0" {...S} />
+    </svg>
+  );
+}
+
+export function Database(props: P) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden {...props}>
+      <path transform="translate(4 6)" d="M0 12L0 0" {...S} />
+      <path transform="translate(20 6)" d="M0 0L0 12" {...S} />
+      <path transform="translate(4 2)" d="M16 4C16 6.209 12.418 8 8 8C3.582 8 0 6.209 0 4C0 1.791 3.582 0 8 0C12.418 0 16 1.791 16 4Z" {...S} />
+      <path transform="translate(4 12)" d="M16 0C16 2.209 12.418 4 8 4C3.582 4 0 2.209 0 0" {...S} />
+      <path transform="translate(4 18)" d="M16 0C16 2.209 12.418 4 8 4C3.582 4 0 2.209 0 0" {...S} />
+    </svg>
+  );
+}
+
+export function Cloud(props: P) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden {...props}>
+      <path transform="translate(2 4)" d="M20 10.353C20 13.472 17.442 16 14.286 16M4.762 5.647C4.762 2.528 7.32 0 10.476 0M4.286 16C1.919 16 0 14.104 0 11.765C0 9.426 1.919 7.529 4.286 7.529M12.381 5.027C12.977 4.819 13.618 4.706 14.286 4.706M4.286 7.529C4.57 7.529 4.847 7.557 5.116 7.609C4.887 6.998 4.762 6.337 4.762 5.647M5.116 7.609C5.681 7.718 6.205 7.937 6.667 8.243M10.476 0C13.416 0 15.837 2.194 16.155 5.015M14.286 4.706C14.94 4.706 15.569 4.815 16.155 5.015C18.393 5.78 20 7.881 20 10.353M4.286 16L14.286 16" {...S} />
+    </svg>
+  );
+}
+
+export function Bug(props: P) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden {...props}>
+      <path transform="translate(5 8)" d="M14 3.938L14 7M0 7L0 3.938M3.938 0L10.063 0M7 14C3.134 14 0 10.866 0 7M14 7C14 10.866 10.866 14 7 14M14 3.938C14 1.763 12.237 0 10.063 0M0 3.938C0 1.763 1.763 0 3.938 0" {...S} />
+      <path transform="translate(7.5 3)" d="M9 5.5L9 4.5M0 4.5L0 5.5M4.5 0C2.015 0 0 2.015 0 4.5M9 4.5C9 2.015 6.985 0 4.5 0" {...S} />
+      <path transform="translate(19 14)" d="M0 0L3 0" {...S} />
+      <path transform="matrix(-1 0 0 1 5 14)" d="M0 0L3 0" {...S} />
+      <path transform="translate(14.5 2)" d="M0 1.5L2.5 0" {...S} />
+      <path transform="matrix(-1 0 0 1 9.5 2)" d="M0 1.5L2.5 0" {...S} />
+      <path transform="translate(18.5 19.2002)" d="M0 0L2 0.8" {...S} />
+      <path transform="matrix(1 0 0 -1 18.5 8.7998)" d="M0 0L2 0.8" {...S} />
+      <path transform="matrix(-1 0 0 1 5.5 19.2002)" d="M0 0L2 0.8" {...S} />
+      <path transform="matrix(-1 0 0 -1 5.5 8.7998)" d="M0 0L2 0.8" {...S} />
+      <path transform="translate(12 15)" d="M0 6.5L0 0" {...S} />
+    </svg>
+  );
+}

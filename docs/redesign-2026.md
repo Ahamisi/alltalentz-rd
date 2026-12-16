@@ -173,3 +173,16 @@ Component-level loops (marquees, glass stacks, story roadmap) live on the Design
 - Review quotes and names are Figma placeholders ("[Client quote about …]"). The Figma frame has opacity 0.94; rendered at 1.
 - Heights match Figma: desktop 5745 (header 100, hero 700, bento 920, why 660, brings 720, testimonials 980, CTA 809, footer 856);
   mobile 7411 (Figma 7412; text rounding).
+
+### Tech (`/hire-tech-talents`)
+
+Figma: Desktop 282:2 (1440×5745), Mobile 1031:24682 (390×7475). Content in
+`components/redesign/industry/content/tech.ts` on the shared `IndustryPage`.
+- New per-page fields: `hero.art` (Figma's photo-and-cards group size; Tech 695.9×629.5, which sets the
+  mobile scale), `hero.mobileTweaks` (Healthcare only), `proof.mobileScale` (Healthcare only, its proof
+  row is wider than 342), and `testimonials.featured`.
+- Featured review card (284:1145): 400×252 at 870,3740, rotated 3°, above the bottom fade; it bobs gently.
+  On mobile it follows the review row at 342 wide. Same Robert Jordan review on Tech, Finance, Construction,
+  Legal and Pest Control.
+- Icons Code, Programming, Cpu, Server, Database, Cloud, Bug added to `solar.tsx`.
+- Review quotes are Figma placeholders.

@@ -35,6 +35,8 @@ export const healthcare: IndustryContent = {
       badge: ["HIPAA-compliant billing", "and RCM specialists"],
       pill: "Ready in 7 days",
     },
+    art: { width: 665, height: 632 },
+    mobileTweaks: { valuePx: 10, shortlistTop: 29.6 },
   },
   roles: {
     title: ["Roles We Play", "in Healthcare"],
@@ -87,7 +89,7 @@ export const healthcare: IndustryContent = {
   brings: { certified: "Verified · HIPAA-compliant", costLabel: "Cost Efficient" },
   testimonials: {
     heading: ["Healthcare teams that", "chose vetted talent."],
-    proof: { avatars: ["88d94bdc63", "6703fdde77", "2249672ede", "b279f7a4c0"], text: "Practices and billing teams across the U.S." },
+    proof: { avatars: ["88d94bdc63", "6703fdde77", "2249672ede", "b279f7a4c0"], text: "Practices and billing teams across the U.S.", mobileScale: 342 / 372 },
     video: { src: "/redesign/healthcare/video.webp", alt: "Healthcare client video testimonial" },
     rows: [
       [

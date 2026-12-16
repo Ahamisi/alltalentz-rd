@@ -24,20 +24,24 @@ export type HeroContent = {
     /** "Ready in 7 days" pill; not every page has it. */
     pill?: string;
   };
+  /** Size of Figma's photo-and-cards group (from 726, 80 on the page). Its width differs with the pill
+   *  text, and the mobile hero shows the group scaled to 342 wide. */
+  art: { width: number; height: number };
+  /** Healthcare's mobile copy breaks the scaling: its two big numbers are 10px and the shortlist
+   *  card sits higher. */
+  mobileTweaks?: { valuePx: number; shortlistTop: number };
 };
 
-const ART_W = 665;
-const ART_H = 632;
-const MOBILE_SCALE = 342 / ART_W;
+const mobileScale = (c: HeroContent) => 342 / c.art.width;
 
 const card = "absolute flex flex-col rounded-[18px] bg-white shadow-[inset_0_0_0_1px_#F4F4F5,0_16px_32px_rgba(77,38,0,0.16)]";
 
 // Coordinates are the desktop frame's, relative to the art origin (726, 80 on the page).
 function HeroArt({ c, mobile }: { c: HeroContent; mobile?: boolean }) {
-  // On mobile the designer set the two big numbers to 10px and nudged the shortlist card up.
-  const value = mobile ? 10 / MOBILE_SCALE : undefined;
+  const tweaks = mobile ? c.mobileTweaks : undefined;
+  const value = tweaks ? tweaks.valuePx / mobileScale(c) : undefined;
   return (
-    <div className="absolute left-0 top-0" style={{ width: ART_W, height: ART_H }}>
+    <div className="absolute left-0 top-0" style={{ width: c.art.width, height: c.art.height }}>
       <Image
         src={c.photos.topLeft}
         alt={c.photos.alt[0]}
@@ -68,7 +72,7 @@ function HeroArt({ c, mobile }: { c: HeroContent; mobile?: boolean }) {
 
       <div
         className={`${card} ind-float gap-[4px] px-[18px] py-[14px]`}
-        style={{ left: 4, top: mobile ? 29.6 : 38, transform: "rotate(-14deg)", transformOrigin: "0 0", ...float(6, 0) }}
+        style={{ left: 4, top: tweaks?.shortlistTop ?? 38, transform: "rotate(-14deg)", transformOrigin: "0 0", ...float(6, 0) }}
       >
         <span className="whitespace-nowrap text-[12px] font-medium leading-[16px] text-[#52525B]">{c.cards.shortlist.label}</span>
         <span
@@ -161,8 +165,8 @@ export default function IndustryHero({ c }: { c: HeroContent }) {
         <div>
           <Button href={c.cta.href}>{c.cta.label}</Button>
         </div>
-        <div className="relative mx-auto h-[325px] w-[342px]">
-          <div className="absolute left-0 top-0 origin-top-left" style={{ transform: `scale(${MOBILE_SCALE})` }}>
+        <div className="relative mx-auto w-[342px]" style={{ height: c.art.height * mobileScale(c) }}>
+          <div className="absolute left-0 top-0 origin-top-left" style={{ transform: `scale(${mobileScale(c)})` }}>
             <HeroArt c={c} mobile />
           </div>
         </div>
