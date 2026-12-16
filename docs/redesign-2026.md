@@ -220,3 +220,8 @@ Figma: Desktop 293:3938 (1440×5745), Mobile 1032:26291 (390×7499.5). Content i
 - Icons MapIcon (named so it doesn't shadow the built-in `Map`) and Phone added to `solar.tsx`.
 
 All six industry pages are now on the shared `IndustryPage`.
+
+**Deliberate deviation (all industry pages, mobile):** the "Why it matters" window card uses compact rows
+(label and detail stacked left, chip right, 54px each; title and filter chip share the header line) instead
+of Figma's ~120px stacked rows. Asked for on 2026-12-16 since the card is decorative. The section drops from
+1296 to about 950 tall, so mobile pages run about 346px shorter than their Figma frames.

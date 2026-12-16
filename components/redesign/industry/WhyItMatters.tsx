@@ -121,17 +121,25 @@ export default function WhyItMatters({ c }: { c: { window: WindowCardContent; ch
         <div className={`${card} flex flex-col gap-[12px] px-[21px] py-[25px]`}>
           <p className={statMobile}>{w.stat}</p>
           <div className="relative rounded-[18px] bg-[linear-gradient(135deg,#F7D90F,#F99621)] p-[3px] shadow-[0_18px_40px_rgba(77,38,0,0.18)]">
-            <div className="flex flex-col gap-[12px] rounded-[15px] bg-white px-[20px] py-[24px]">
-              <div>
-                <span className={`${outlineChip} inline-block px-[10px] py-[4px]`}>{w.filter}</span>
+            {/* Compact on purpose (Figma stacks each row ~120px tall): label and detail on the left,
+                chip on the right, like the desktop rows. */}
+            <div className="flex flex-col gap-[8px] rounded-[15px] bg-white px-[16px] py-[18px]">
+              <div className="mb-[4px] flex items-center justify-between gap-[8px]">
+                <span className="text-[15px] font-medium leading-[20px] text-[#18181B]">{w.title}</span>
+                <span className={`${outlineChip} shrink-0 px-[10px] py-[4px]`}>{w.filter}</span>
               </div>
-              <span className="text-[16px] font-medium leading-[20px] text-[#18181B]">{w.title}</span>
               {w.rows.map((r, i) => (
-                <div key={r.label} className={`ind-row relative flex flex-col gap-[12px] rounded-[8px] px-[20px] py-[24px] ${rowBg(r.flagged)}`} style={vars({ i })}>
+                <div
+                  key={r.label}
+                  className={`ind-row relative flex items-center justify-between gap-[8px] rounded-[8px] px-[12px] py-[10px] ${rowBg(r.flagged)}`}
+                  style={vars({ i })}
+                >
                   {r.flagged && <Flag />}
-                  <span className="text-[12px] font-medium leading-[15px] text-[#18181B]">{r.label}</span>
-                  <span className="text-[12px] leading-[15px] text-[#52525B]">{r.detail}</span>
-                  <span className="flex h-[24px]">
+                  <span className="flex min-w-0 flex-col gap-[2px]">
+                    <span className="text-[12px] font-medium leading-[16px] text-[#18181B]">{r.label}</span>
+                    <span className="text-[12px] leading-[16px] text-[#52525B]">{r.detail}</span>
+                  </span>
+                  <span className="flex shrink-0">
                     <Chip tone={r.tone} i={i}>
                       {r.chip}
                     </Chip>
