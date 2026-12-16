@@ -132,7 +132,7 @@ Component-level loops (marquees, glass stacks, story roadmap) live on the Design
 - Sticky needed `body { overflow: clip }` on redesigned pages: the legacy `overflow: hidden` made `<body>` a scroll container
   that never scrolls. This also makes the mobile header stick on Home. Scroll locks (mobile menu, lead popup) now lock `<html>`,
   which is the element that scrolls.
-- Custom request (desktop): the two ribbons draw with scroll (pathLength), and each tile springs in when its ribbon reaches it; the role pill and cursor follow the Executive Assistant tile. Reduced motion shows everything drawn.
+- Custom request (desktop): the two ribbons draw with scroll (pathLength, eased with a spring like GSAP scrub: 1), and each tile springs in when its ribbon reaches it; the role pill and cursor follow the Executive Assistant tile. Reduced motion shows everything drawn.
 - "Explore" buttons go to the industry pages; "Make a custom request" goes to Contact (prototype → 440:6909).
 - Final CTA moved to `components/redesign/FinalCta.tsx` (shared).
 - Heights match Figma: desktop 7511 (hero 898, intro 264 + 24 gap, cards 6×560, runway 360, custom request 940, CTA 809, footer 856);
