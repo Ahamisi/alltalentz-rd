@@ -202,3 +202,10 @@ Figma: Desktop 293:6 (1440×5745), Mobile 1032:23807 (390×7595.5). Content in `
 - Two flagged rows in the bid pipeline (Estimate late, Lost to delay).
 - Icons Buildings, Home, Ruler, Calendar, Clipboard, DocumentPlain added to `solar.tsx` (DocumentPlain so it
   doesn't shadow the DOM `Document` type).
+
+### Legal (`/hire-legal-talents`)
+
+Figma: Desktop 293:2072 (1440×5745), Mobile 1032:25058 (390×7528.5). Content in `content/legal.ts`.
+- Mobile hero art is 348 wide (`art.mobileWidth`, half size), 6px past the 342 column as in Figma.
+- Two role bodies wrap to two lines on desktop (as in Figma); the widgets keep their positions.
+- Icons DocumentText, Folder, Microphone, Notebook, Pen added to `solar.tsx`.
