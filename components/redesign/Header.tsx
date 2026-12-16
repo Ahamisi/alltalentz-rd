@@ -98,18 +98,20 @@ function MenuItem({
 }
 
 // transparent: the desktop bar sits over the page's hero image (Hire Talentz), as in Figma.
-export default function Header({ transparent = false }: { transparent?: boolean }) {
+// dark: light wordmark and white top-level links for dark heroes (Our Solutions). Figma keeps the
+// dark-on-dark header there, which is unreadable; dropdowns keep their light panels.
+export default function Header({ transparent = false, dark = false }: { transparent?: boolean; dark?: boolean }) {
   const [open, setOpen] = useState<MenuKey | null>(null);
 
   return (
     <>
     <MobileHeader />
     <header
-      className={`desk-zoom z-40 hidden lg:block ${transparent ? "absolute inset-x-0 top-0 bg-transparent" : "relative bg-white"}`}
+      className={`desk-zoom z-40 hidden lg:block ${transparent ? "absolute inset-x-0 top-0 bg-transparent" : "relative bg-white"} ${dark ? "[&_nav>a]:text-white [&_nav>div>a]:text-white [&_nav>div>a>img]:invert" : ""}`}
     >
       <div className="mx-auto flex h-[100px] max-w-[1440px] items-center justify-between gap-[24px] px-[116px]">
         <Link href={ROUTES.home} aria-label="All Talentz home" className="shrink-0">
-          <Image src="/redesign/icons/logo.svg" alt="All Talentz" width={149} height={39} priority unoptimized />
+          <Image src={dark ? "/redesign/icons/logo-light.svg" : "/redesign/icons/logo.svg"} alt="All Talentz" width={149} height={39} priority unoptimized />
         </Link>
 
         <nav aria-label="Main" className="flex items-center gap-[34px]">

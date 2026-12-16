@@ -221,6 +221,28 @@ Figma: Desktop 293:3938 (1440×5745), Mobile 1032:26291 (390×7499.5). Content i
 
 All six industry pages are now on the shared `IndustryPage`.
 
+## Our Solutions (`/find-talent`)
+
+Desktop 302:18779 (1440×5075), mobile 1032:27535 (390×7112.7). Built in `components/redesign/solutions/`.
+
+- Hero: dark (#17181C). The step slider (304:57) auto-advances every 3s with a 600ms in-out-cubic
+  move, pauses on hover, and a card click jumps to that step. The card row shifts 0/0/−130/−250 and is
+  clipped to the 800px frame. On mobile it's a swipeable snap row that still auto-steps until touched.
+- Header: new `dark` prop (white top-level links, `logo-light.svg`). Figma keeps the dark-on-dark header
+  here, which is unreadable.
+- Qualities: six frosted 400×400 cards with a UI vignette each, looping on `sol-*` keyframes. Mobile uses
+  the same cards at zoom 342/400.
+- Pricing: glass panel and mirrored ribbon (blend lighten, edges masked). The toggle is a real switch
+  (Figma has no action): "Hire in the US" dims the All Talentz card. On view the US price gets struck
+  through, the cost meter fills, and the cursor clicks "Get Talentz". On mobile the VS chip sits between
+  the cards (Figma leaves it below them).
+- FAQ: reuses the Home `FaqItem`. Figma only writes the first answer; the other three are adapted from
+  `data/faqData.ts`.
+- Gotchas: Tailwind 3 has no `/55` or `/65` opacity steps (use `/[0.55]`). A `bg-[…]` holding several
+  layers with a bare colour isn't generated, so those fills are inline. Gradient hairlines use
+  `.grad-border`. Turbopack caches the PostCSS output by content, so if new arbitrary classes are
+  missing in dev, edit `globals.css` (touching it isn't enough).
+
 **Deliberate deviation (all industry pages, mobile):** the "Why it matters" window card uses compact rows
 (label and detail stacked left, chip right, 54px each; title and filter chip share the header line) instead
 of Figma's ~120px stacked rows. Asked for on 2026-12-16 since the card is decorative. The section drops from
