@@ -1,32 +1,34 @@
+// Home FAQ: shown in the FAQ section and emitted as FAQPage schema by app/(home)/layout.tsx.
+// Answers follow the 2026 design (Figma › Home · Desktop › FAQ).
 export const homepageFAQs = [
   {
     question: "What industries does All Talentz serve?",
     answer:
-      "We place remote professionals across five core verticals: Healthcare, Technology, Finance, Construction & Restoration, and Legal. Each placement is industry-trained and role-specific. ",
+      "Healthcare, technology, construction and restoration, pest control, finance and legal.",
   },
   {
     question: "How quickly can I get a remote team member started?",
     answer:
-      "Most placements are live within 7 days of contract signing. Our talent is pre-vetted and role-trained, so onboarding is fast and structured.",
+      "You'll get a shortlist of vetted candidates within 48 hours, and your new team member can be working in your tools within 7 days.",
   },
   {
     question: "How much can I save compared to hiring locally?",
     answer:
-      "U.S. businesses typically save 50–75% on labour costs when working with All Talentz, accounting for salary, benefits, payroll taxes, and recruitment costs.",
+      "Up to 75% compared with the total cost of a local hire, with no commitment and no hidden fees.",
   },
   {
     question: "Is my data secure with remote staff?",
     answer:
-      "Yes. All Talentz is ISO 27001 certified and SOC-2 Type 2 certified. Data security and compliance are built into every engagement. ",
+      "Yes. All Talentz is ISO 27001 certified and SOC 2 Type 2 audited, and every professional is vetted and works under those controls.",
   },
   {
     question: "Do you offer outsourced medical billing services?",
     answer:
-      "Yes. Our HIPAA-compliant medical billing specialists handle claims processing, denial management, revenue cycle management, and coding support. ",
+      "Yes. We place medical billing and revenue cycle teams that know your payers and stay HIPAA compliant.",
   },
   {
     question: "Can I outsource software development or IT support?",
     answer:
-      "Absolutely. We place developers, AI engineers, data annotators, UI/UX designers, and IT support professionals for tech companies and startups.",
+      "Yes. We place engineers, designers and data teams, including AI/ML engineers, who ship in your stack and your sprint rhythm.",
   },
 ];

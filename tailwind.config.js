@@ -61,6 +61,7 @@ module.exports = {
         geist: ["var(--font-geist)", "system-ui", "sans-serif"],
         "geist-mono": ["var(--font-geist-mono)", "ui-monospace", "monospace"],
         poppins: ["var(--font-poppins)", "sans-serif"],
+        serif: ["var(--font-instrument-serif)", "Georgia", "serif"],
         montserrat: ["var(--font-montserrat)", "sans-serif"],
       },
       fontSize: {

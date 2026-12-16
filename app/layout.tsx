@@ -2,8 +2,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 import { fontVariables, montserrat } from "@/lib/fonts";
 import Script from "next/script";
-import SocialMedia from "@/components/SocialMedia";
-import WelcomeLeadModal from "@/components/shared/WelcomeLeadModal";
+import { LegacySocialMedia, LegacyWelcomeLeadModal } from "@/components/redesign/LegacyWidgets";
 import {
   OrganizationSchema,
   WebsiteSchema,
@@ -74,14 +73,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
       </head>
       <body className={montserrat.className} id="body" style={{ overflowY: "hidden" }}>
-        <SocialMedia />
+        <LegacySocialMedia />
 
         <main className="">
           {/* <Header/> */}
           {children}
         </main>
 
-        <WelcomeLeadModal />
+        <LegacyWelcomeLeadModal />
 
         {/* Meta Pixel Code */}
         <Script id="meta-pixel-global" strategy="afterInteractive">

@@ -52,3 +52,72 @@ Floating: Theme switch, AI chatbot launcher.
 - AI chatbot (launcher, quick asks, close, restart): dissolve 200ms ease-out.
 - Home lead popup: overlay after timeout, dissolve 350ms ease-out.
 Component-level loops (marquees, glass stacks, story roadmap) live on the Design Components page — play them in the prototype before building.
+
+## Build log
+- Home: Header (+ Hire Talentz / Company / Resources dropdowns) and Hero talent slider done; checked against
+  Figma renders at 1440px (layout within 1–4px; remaining diff is text anti-aliasing).
+- Routes for nav links live in `lib/redesign/routes.ts` (existing URLs kept). Pages listed in
+  `REDESIGNED_PATHS` hide the legacy SocialMedia bar and WelcomeLeadModal.
+- Assets: `public/redesign/{hero,icons,icons3d}`. Hero photos are Figma's 1024px originals (soft on 2x screens).
+- Home: Trusted, Stats and Industries done. Section heights match Figma exactly (1244 / 906 / 1120);
+  pixel diff vs Figma renders 2.0% / 7.2% / 1.3% (Stats remainder is the blurred office photo and text AA).
+  - Hovers from Figma variants: logo tiles 300ms ease-out (mono → colour logo, scale 1.06, brand ring);
+    stat cards 250ms ease-out (brand ring, deeper shadow, icon tile turns brand); fan cards 350ms
+    ease-out-back (lift 24px, stronger rim + shadow).
+  - Stat counters: the design stacks each value down to zero, so the column rolls up to the target
+    when the panel enters view (1.4s). Reduced motion shows the target straight away.
+  - Stat charts loop on a shared 4s cycle once in view: donut and line draw in, area wipes in, end
+    dot and "Day 7" pop, bars grow with a 70ms stagger; hold, retract, repeat. Static under reduced motion.
+  - Wax seals are Figma renders (2x WebP, shadow included), placed at the 198px instance scale.
+  - Serif display lines use Instrument Serif Italic (`font-serif italic`).
+  - Assets: `public/redesign/{seals,logos,industries,home}`.
+- Home: How it works and Testimonials done; both match Figma heights (912 / 918).
+  - How it works accordion: open step 600px, closed 260px; auto-advances every 4s while in view, click a
+    step to open it; 600ms ease-in-out (width, colours, body fade, window slide). No auto-advance under
+    reduced motion.
+  - Testimonials ring: 5 stories, centre card 784×440 with two spines each side; next story every 5s
+    while in view, arrows/spines change it; 600ms ease-in-out. Client name/role are still the design's
+    placeholders, and the play button is decorative until client videos exist.
+  - Figma API rate limit hit (see below); vectors for these sections were rendered from cached
+    geometry rather than the images endpoint. Assets: `public/redesign/{how,testimonials}`.
+- Home: Get started and FAQ done; heights match Figma (1270 / 1040) and FAQ item positions match to the pixel.
+  - Brief builder: looping drag-to-reorder demo as in the prototype — 4 moves (industry→2, email→3,
+    people→2, how soon→3) that return to the start order; each frame holds 1.6s then animates 450ms.
+    Runs only in view; static under reduced motion. The rows are illustrative, not form fields;
+    "Get my shortlist" goes to Get Talentz.
+  - FAQ: chat-style accordion, one answer open at a time (300ms), first one open by default. The
+    prototype lets several stay open; one-at-a-time was requested in review.
+    Answers come from `lib/homepage-faqs.ts`, now updated to the design's copy so the FAQPage schema
+    matches what's on the page.
+  - Figma counts 1px strokes in layout on some frames (brief card, FAQ guide frame, answer bubbles);
+    those were added to match heights.
+- Home: Final CTA and Footer done; heights match Figma (809 / 856). Both are static in the prototype.
+  - Footer is a shared component (`components/redesign/Footer.tsx`) for every redesigned page.
+  - Footer links follow the prototype's targets, mapped to existing pages: Industries → hiring services,
+    How it works → find talent, Open roles / Careers → internship (as the prototype does),
+    Join the watchlist → /our-watchlist (the prototype points at Contact), Academy → /academy.
+    No pages exist yet for Terms, Cookie policy or Security; they point at /privacy-policy, as the old footer did.
+  - Newsletter submits to Substack (blog.alltalentz.com/subscribe) in a new tab, replacing the old footer's
+    plain link to the blog.
+- Home: floating Ask AI, theme switch and lead popup done (positions and sizes match Figma).
+  - Ask AI (`components/redesign/AskAi.tsx`) is the prototype's scripted assistant: four quick questions,
+    1.2s typing indicator, canned answer + one action + two follow-ups, 200ms dissolves. It is not
+    connected to a model. Typed questions get a "talk to our team" hand-off (copy not in the design).
+    Tawk live chat still loads site-wide; its bubble sits below these buttons and doesn't overlap.
+  - Theme switch: the prototype wires neither option and no dark page designs exist, so the choice is
+    saved but pages stay light. Hidden for now (not rendered in HomePage); the component is kept for when
+    dark designs arrive.
+  - Lead popup (`components/redesign/LeadPopup.tsx`): opens 0.8s after load, 350ms fade, once per browser
+    session. Posts to /api/quick-lead (same as the old welcome popup: email, Sheets, HubSpot). The
+    success and error states aren't designed; they reuse the card's styles.
+  - Tailwind 3 only has opacity steps of 5/10 (and 0/100…); values like `/55` silently don't generate —
+    use `/[0.55]`.
+
+### Home · mobile layouts (2026-12-15)
+- Breakpoint: below 1024px the 390 mobile frame is used, stretched to the width; from 1024 to 1439px the 1440 desktop layout is scaled with `zoom` (`.desk-zoom` + `DesktopScale`, `--dz = width/1440`).
+- Each section renders a mobile block (`lg:hidden`) and a desktop block (`desk-zoom hidden lg:block`) in the same `<section>`, so timers and state (hero slides, How it works steps, testimonials) are shared.
+- Mobile heights match Figma at 390: hero 826, Trusted 1224, Stats 683, Industries 843, How it works 746, Testimonials 832, Get started 878, FAQ 1058, CTA 432, footer 1177.
+- Industries mobile: the frame uses light-theme greys on the dark background (fails contrast), so the desktop's light text colours are used.
+- Get started mobile is a real form. "Get my shortlist" saves the answers to sessionStorage (`lib/redesign/hiringBrief.ts`, no email in the URL) and opens /request-talent, which prefills industry, timeline, email and team size.
+- Ask AI on mobile: launcher right 16 / bottom 24; panel 358×560 (capped to the viewport height) 12px above it.
+- The theme ("Appearance") row in the mobile menu is left out while the theme switch is hidden.

@@ -269,3 +269,65 @@ li.dot.selected {
   display: block;
   text-align: center;
 }
+
+/* 2026 redesign: hero slide progress bar (components/redesign/home/HeroSlider.tsx) */
+@keyframes hero-progress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-progress-active {
+    animation: none !important;
+    width: 100% !important;
+  }
+}
+
+/* Home › Stats chart loops. One 4s cycle: draw in (0–30%), hold, retract (78–92%), rest.
+   Paused until the stats panel enters view ([data-run="true"]). */
+@keyframes chart-draw {
+  0% { stroke-dashoffset: var(--chart-from); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  30%, 78% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1); }
+  92%, 100% { stroke-dashoffset: var(--chart-from); }
+}
+@keyframes chart-reveal {
+  0% { clip-path: inset(0 100% 0 0); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  30%, 78% { clip-path: inset(0 0 0 0); animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1); }
+  92%, 100% { clip-path: inset(0 100% 0 0); }
+}
+@keyframes chart-pop {
+  0%, 24% { opacity: 0; transform: scale(0.4); }
+  32% { opacity: 1; transform: scale(1.15); animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
+  36%, 76% { opacity: 1; transform: scale(1); }
+  84%, 100% { opacity: 0; transform: scale(0.4); }
+}
+@keyframes chart-grow {
+  0% { transform: scaleY(0); animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1); }
+  22%, 78% { transform: scaleY(1); animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1); }
+  90%, 100% { transform: scaleY(0); }
+}
+.chart-draw { animation: chart-draw 4s infinite both; }
+.chart-reveal { animation: chart-reveal 4s infinite both; }
+.chart-pop { animation: chart-pop 4s infinite both; }
+.chart-grow { animation: chart-grow 4s infinite both; transform-origin: bottom; }
+.chart-draw, .chart-reveal, .chart-pop, .chart-grow { animation-play-state: paused; }
+[data-run="true"] .chart-draw, [data-run="true"] .chart-reveal,
+[data-run="true"] .chart-pop, [data-run="true"] .chart-grow { animation-play-state: running; }
+@media (prefers-reduced-motion: reduce) {
+  .chart-draw, .chart-reveal, .chart-pop, .chart-grow { animation: none !important; }
+}
+
+/* 2026 redesign: Figma "dissolve" transitions for floating UI (Ask AI panel, lead popup). */
+@keyframes ai-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 2026 redesign: the desktop design is 1440 wide. Between 1024 and 1439px it is scaled down
+   as a whole (--dz is set by DesktopScale); below 1024px the mobile layouts take over. */
+@media (min-width: 1024px) {
+  .desk-zoom { zoom: var(--dz, 1); }
+}
