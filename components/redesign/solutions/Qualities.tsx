@@ -239,8 +239,7 @@ const dots = {
 
 function Backdrop() {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-      <span className="absolute inset-0" style={dots} />
+    <div aria-hidden className="pointer-events-none absolute inset-0">
       {[
         [-120, 180, 620, 560, "#F99621", 0.55],
         [520, 80, 520, 420, "#F7D90F", 0.5],
@@ -270,6 +269,8 @@ export default function Qualities() {
       </div>
 
       <div className="desk-zoom relative hidden h-[1024px] lg:block">
+        {/* Dots run the full width so wide screens don't show an edge at the 1440 frame. */}
+        <span aria-hidden className="pointer-events-none absolute inset-0" style={{ ...dots, backgroundPosition: "calc(50% + 1px) 1px, calc(50% + 41px) 41px" }} />
         <div className="absolute inset-y-0 left-1/2 w-[1440px] -translate-x-1/2">
           <Backdrop />
           <div className="absolute left-[96px] top-[100px] grid grid-cols-[400px_400px_400px] gap-[24px]">

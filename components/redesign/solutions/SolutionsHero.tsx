@@ -159,10 +159,11 @@ export default function SolutionsHero() {
             <br />
             and what it costs.
           </p>
-          {/* The pill runs off the left edge, as in Figma (116px left padding). */}
+          {/* Figma bleeds this pill off the left edge (x 0, 116px left padding), which floats on
+              wide screens; it sits on the 116px content edge instead. */}
           <Link
             href={ROUTES.getTalentz}
-            className="absolute left-0 top-[564px] flex h-[68px] w-[278px] items-center gap-[12px] rounded-full bg-[#F99621] pl-[116px] shadow-[0_12px_32px_rgba(250,150,33,0.35)] transition-colors hover:bg-brand-600"
+            className="absolute left-[116px] top-[564px] flex h-[68px] items-center gap-[12px] rounded-full bg-[#F99621] px-[36px] shadow-[0_12px_32px_rgba(250,150,33,0.35)] transition-colors hover:bg-brand-600"
           >
             <Bolt width={20} height={20} className="text-[#09090B]" />
             <span className={ctaText}>Get Talentz</span>
