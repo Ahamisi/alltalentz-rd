@@ -331,3 +331,10 @@ li.dot.selected {
 @media (min-width: 1024px) {
   .desk-zoom { zoom: var(--dz, 1); }
 }
+
+/* 2026 redesign: the legacy body overflow:hidden makes <body> a scroll container that never
+   scrolls, which breaks position:sticky (Hire Talentz card stack). clip keeps the clipping
+   without creating a scroll container. Scoped to redesigned pages. */
+body:has([data-redesign]) {
+  overflow: clip !important;
+}
