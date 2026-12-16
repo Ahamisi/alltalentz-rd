@@ -97,6 +97,7 @@ module.exports = {
         "out-back": "cubic-bezier(0.34, 1.56, 0.64, 1)",
         "figma-out": "cubic-bezier(0, 0, 0.58, 1)",
         "figma-in-out": "cubic-bezier(0.42, 0, 0.58, 1)",
+        "in-out-cubic": "cubic-bezier(0.65, 0, 0.35, 1)",
       },
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",

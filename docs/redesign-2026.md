@@ -121,3 +121,25 @@ Component-level loops (marquees, glass stacks, story roadmap) live on the Design
 - Get started mobile is a real form. "Get my shortlist" saves the answers to sessionStorage (`lib/redesign/hiringBrief.ts`, no email in the URL) and opens /request-talent, which prefills industry, timeline, email and team size.
 - Ask AI on mobile: launcher right 16 / bottom 24; panel 358×560 (capped to the viewport height) 12px above it.
 - The theme ("Appearance") row in the mobile menu is left out while the theme switch is hidden.
+
+## Hire Talentz (2026-12-16)
+- Figma: Hire Talentz · Desktop (200:15757) 1440×7511, Mobile (1030:23264) 390×7933. Route stays `/hiring-services` (SEO).
+- Specs came from the Figma clipboard (the REST API is rate-limited until ~2026-12-20); see `scripts/figma/README.md`.
+- Hero: six-state industry stack (200:13617…), auto-advance 5s, smart animate 550ms ease-in-out-cubic; tabs and side cards jump.
+  The desktop header is transparent over the hero photo (`<Header transparent />`).
+- Industry cards: Figma STICKY_SCROLLS frames. Each card pins at 110 + 22i px (mobile 80 + 10i); the stack stays pinned while
+  Custom request, the CTA and footer scroll over it.
+- Sticky needed `body { overflow: clip }` on redesigned pages: the legacy `overflow: hidden` made `<body>` a scroll container
+  that never scrolls. This also makes the mobile header stick on Home. Scroll locks (mobile menu, lead popup) now lock `<html>`,
+  which is the element that scrolls.
+- Custom request (desktop): the two ribbons draw with scroll (pathLength), and each tile springs in when its ribbon reaches it; the role pill and cursor follow the Executive Assistant tile. Reduced motion shows everything drawn.
+- "Explore" buttons go to the industry pages; "Make a custom request" goes to Contact (prototype → 440:6909).
+- Final CTA moved to `components/redesign/FinalCta.tsx` (shared).
+- Heights match Figma: desktop 7511 (hero 898, intro 264 + 24 gap, cards 6×560, runway 360, custom request 940, CTA 809, footer 856);
+  mobile 7933 (hero 895, intro 257, cards 6×646, runway 200, custom request 1032, CTA 432, footer 1177).
+- Scroll performance (measured in Chrome, 1680 viewport, dpr 2): the pinned glass cards were the cost.
+  - The pin area now ends at the bottom of Custom request, so the cards leave once covered (CTA and footer went 48ms → 16.7ms a frame).
+  - `StackBlur` gives each card a state: blur only while a card slides in over the previous one; covered cards hide their content.
+    Card stack 35 → ~20ms, Custom request zone 55 → ~24ms.
+- Lenis smooth scroll on redesigned pages (`components/redesign/SmoothScroll.tsx`): fine pointers only, off for reduced motion,
+  `autoToggle` pauses it while `<html>` is overflow hidden (menu / popup locks), nested scrollers scroll natively. Its CSS is in globals.css.

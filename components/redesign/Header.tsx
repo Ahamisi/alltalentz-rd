@@ -97,13 +97,16 @@ function MenuItem({
   );
 }
 
-export default function Header() {
+// transparent: the desktop bar sits over the page's hero image (Hire Talentz), as in Figma.
+export default function Header({ transparent = false }: { transparent?: boolean }) {
   const [open, setOpen] = useState<MenuKey | null>(null);
 
   return (
     <>
     <MobileHeader />
-    <header className="desk-zoom relative z-40 hidden bg-white lg:block">
+    <header
+      className={`desk-zoom z-40 hidden lg:block ${transparent ? "absolute inset-x-0 top-0 bg-transparent" : "relative bg-white"}`}
+    >
       <div className="mx-auto flex h-[100px] max-w-[1440px] items-center justify-between gap-[24px] px-[116px]">
         <Link href={ROUTES.home} aria-label="All Talentz home" className="shrink-0">
           <Image src="/redesign/icons/logo.svg" alt="All Talentz" width={149} height={39} priority unoptimized />
@@ -226,12 +229,12 @@ function MobileHeader() {
     const onMq = () => mq.matches && setOpen(false);
     document.addEventListener("keydown", onKey);
     mq.addEventListener("change", onMq);
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const overflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKey);
       mq.removeEventListener("change", onMq);
-      document.body.style.overflow = overflow;
+      document.documentElement.style.overflow = overflow;
     };
   }, [open]);
 
