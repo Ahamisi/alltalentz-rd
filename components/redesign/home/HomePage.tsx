@@ -1,6 +1,7 @@
 import AskAi from "@/components/redesign/AskAi";
 import DesktopScale from "@/components/redesign/DesktopScale";
 import Header from "@/components/redesign/Header";
+import SmoothScroll from "@/components/redesign/SmoothScroll";
 import LeadPopup from "@/components/redesign/LeadPopup";
 import Footer from "@/components/redesign/Footer";
 import FAQ from "./FAQ";
@@ -18,6 +19,7 @@ export default function HomePage() {
   return (
     <div data-redesign data-theme="light" className="bg-white font-geist text-content antialiased">
       <DesktopScale />
+      <SmoothScroll />
       <Header />
       <HeroSlider />
       <Trusted />

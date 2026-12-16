@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { INDUSTRIES, type Industry } from "./data";
+import StackBlur from "./StackBlur";
 
 // Figma: Hire Talentz › Industries intro (222:15687) + Sticky card · <industry> (222:15691…).
 // Each card frame is STICKY_SCROLLS: it pins to the top of the viewport and the next one
@@ -40,7 +41,7 @@ const glass = (ind: Industry, first: boolean) => ({
 function DesktopCard({ ind, i }: { ind: Industry; i: number }) {
   return (
     <div
-      className="relative mx-auto h-[420px] w-[1160px] rounded-[40px] backdrop-blur-[20px]"
+      className="relative mx-auto h-[420px] w-[1160px] rounded-[40px] stack-glass"
       style={glass(ind, i === 0)}
     >
       <Image
@@ -65,7 +66,7 @@ function DesktopCard({ ind, i }: { ind: Industry; i: number }) {
 function MobileCard({ ind, i }: { ind: Industry; i: number }) {
   return (
     <div
-      className="mx-[24px] flex h-[486px] flex-col gap-[12px] rounded-[28px] px-[21.2px] py-[25.2px] backdrop-blur-[20px]"
+      className="mx-[24px] flex h-[486px] flex-col gap-[12px] rounded-[28px] px-[21.2px] py-[25.2px] stack-glass"
       style={glass(ind, i === 0)}
     >
       <Image
@@ -134,6 +135,7 @@ export function StickyIndustryCards() {
         <section
           key={ind.key}
           aria-label={ind.title}
+          data-stack-card
           className="desk-zoom sticky top-0 h-[646px] lg:h-[560px] lg:pt-[var(--pt-lg)]"
           style={{ ["--pt-lg" as string]: `${110 + 22 * i}px` }}
         >
@@ -145,6 +147,7 @@ export function StickyIndustryCards() {
           </div>
         </section>
       ))}
+      <StackBlur />
       {/* Scroll runway (222:15757 / 1044:26354): room for the last card to settle. */}
       <div aria-hidden className="desk-zoom h-[200px] lg:h-[360px]" />
     </>

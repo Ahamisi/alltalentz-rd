@@ -3,6 +3,7 @@ import DesktopScale from "@/components/redesign/DesktopScale";
 import FinalCta from "@/components/redesign/FinalCta";
 import Footer from "@/components/redesign/Footer";
 import Header from "@/components/redesign/Header";
+import SmoothScroll from "@/components/redesign/SmoothScroll";
 import LeadPopup from "@/components/redesign/LeadPopup";
 import CustomRequest from "./CustomRequest";
 import HireHero from "./HireHero";
@@ -13,19 +14,21 @@ export default function HireTalentzPage() {
   return (
     <div data-redesign data-theme="light" className="relative bg-[#FFF6EC] font-geist text-content antialiased">
       <DesktopScale />
+      <SmoothScroll />
       <Header transparent />
       <HireHero />
-      {/* The pinned cards stay pinned to the end of this block; everything after the stack
-          scrolls over them, as in the prototype. */}
+      {/* The cards pin until the end of this block. Custom request scrolls over them, and once it
+          fully covers them they leave with the block, so the browser stops re-blurring six hidden
+          glass cards on every frame for the rest of the page. */}
       <div className="relative">
         <IndustryGlows />
         <IndustriesIntro />
         <StickyIndustryCards />
         <CustomRequest />
-        <div className="relative z-10">
-          <FinalCta />
-          <Footer />
-        </div>
+      </div>
+      <div className="relative z-10">
+        <FinalCta />
+        <Footer />
       </div>
       <AskAi />
       <LeadPopup />

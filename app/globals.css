@@ -338,3 +338,36 @@ li.dot.selected {
 body:has([data-redesign]) {
   overflow: clip !important;
 }
+
+/* Hire Talentz pinned industry cards: frosted glass only while a card slides in (see StackBlur). */
+[data-stack="sliding"] .stack-glass {
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+[data-stack="covered"] .stack-glass > * {
+  visibility: hidden;
+}
+
+/* Lenis (components/redesign/SmoothScroll.tsx), from lenis/dist/lenis.css. Lenis animates the
+   scroll itself, so the native smooth scroll-behavior on <html> must be off while it runs. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+html.lenis {
+  scroll-behavior: auto !important;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+.lenis.lenis-autoToggle {
+  transition-property: overflow;
+  transition-duration: 1ms;
+  transition-behavior: allow-discrete;
+}

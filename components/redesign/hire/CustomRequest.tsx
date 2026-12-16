@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useMotionValue, useMotionValueEvent, useSpring, useTransform, type MotionValue } from "framer-motion";
+import { motion, useMotionValue, useMotionValueEvent, useTransform, type MotionValue } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import Button from "@/components/redesign/Button";
@@ -83,21 +83,17 @@ function Mobile() {
   );
 }
 
-// Scroll progress of an element: 0 when its top reaches `from` (fraction of the viewport height),
+// Scroll progress of an element (the scroll itself is smoothed by Lenis, see SmoothScroll): 0 when its top reaches `from` (fraction of the viewport height),
 // 1 when its bottom reaches `to`. Measured with getBoundingClientRect so it stays right under the
 // .desk-zoom CSS zoom on 1024–1439px screens.
 function useScrollDraw(from: number, to: number) {
   const ref = useRef<SVGSVGElement>(null);
   const progress = useMotionValue(0);
-  // The line eases toward the scroll position instead of jumping with each wheel step
-  // (like GSAP's scrub: 1), so it keeps gliding smoothly between scroll events.
-  const smooth = useSpring(progress, { stiffness: 90, damping: 26, mass: 0.6, restDelta: 0.0002 });
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       progress.set(1);
-      smooth.jump(1);
       return;
     }
     let raf = 0;
@@ -121,8 +117,8 @@ function useScrollDraw(from: number, to: number) {
       window.removeEventListener("resize", onScroll);
       cancelAnimationFrame(raf);
     };
-  }, [from, to, progress, smooth]);
-  return [ref, smooth] as const;
+  }, [from, to, progress]);
+  return [ref, progress] as const;
 }
 
 // Pops in once the ribbon has been drawn past `at`, and back out if the user scrolls back up.
