@@ -143,3 +143,85 @@ Component-level loops (marquees, glass stacks, story roadmap) live on the Design
     Card stack 35 → ~20ms, Custom request zone 55 → ~24ms.
 - Lenis smooth scroll on redesigned pages (`components/redesign/SmoothScroll.tsx`): fine pointers only, off for reduced motion,
   `autoToggle` pauses it while `<html>` is overflow hidden (menu / popup locks), nested scrollers scroll natively. Its CSS is in globals.css.
+
+## Healthcare (2026-12-16)
+- Figma: Healthcare · Desktop (255:2420) 1440×5745, Mobile (1031:23445) 390×7412. Route `/hire-healthcare-talents`
+  (its `layout.tsx` metadata and schema stay; note its canonical still points at `/healthcare-talents`, which redirects).
+- One page for all six industries. Their Figma pages (Healthcare 255:2420, Tech 282:2, Finance 288:16964,
+  Construction 293:6, Legal 293:2072, Pest Control 293:3938) share every section, size and widget; only copy, photos,
+  icons and widget data change. So each page is `IndustryPage` + a content file:
+  - `components/redesign/industry/content/<industry>.ts` — an `IndustryContent` (see `types.ts`).
+  - Sections: `IndustryHero`, `RolesBento` (CTA card, status panel, tracker, team collage), `WhyItMatters`
+    (rows window, rising chart), `Brings`, `IndustryTestimonials`. Helpers: `parts.tsx`, `solar.tsx` (Solar Linear icons).
+  - Differences found across the six: underline position/width, badge card width (Figma keeps its raised corner level,
+    done with a % top margin), the "Ready in 7 days" pill is only on some pages, the Certified pill and Cost card label,
+    and Tech/Finance/Construction/Legal/Pest have a "Featured review" card in Testimonials (not built yet).
+- Motion (not in the prototype; asked for on 2026-12-16), all CSS in globals.css under "Industry pages":
+  hero swoosh draws on load, hero cards / role icon / team photos / orbs float; the role icon row is a marquee;
+  the status panel rows resolve from a typing indicator to their pill; the tracker ticks its stages in order; the
+  window rows cascade in, the flagged row pulses and the cursor clicks it; the chart line draws, then dot and tag pop.
+  Brings cards (8s loops): Certified stamps its two seals, raises the verified pill and the cursor clicks it; Fast
+  ripples the orb, draws the timeline trunk → spine → branches and brings the steps in (Shortlist bounces, its dot
+  pings); Cost Efficient twinkles its stars, grows both bars, then shrinks All Talentz to a quarter and pops the pill.
+  `PlayWhenVisible` pauses a section's loops off screen. Reduced motion shows each widget's Figma state.
+- Mobile reuses the desktop art scaled, as Figma does: hero collage ×0.514, claims panel and cycle tracker ×0.795,
+  Brings cards ×0.855.
+- Review marquee: the prototype's AFTER_TIMEOUT swap as a CSS loop (`.ind-marquee`, 1700px per 30s, rows in opposite directions,
+  paused for reduced motion). Mobile is a swipeable row.
+- Images: people photos are 320px crops in `public/redesign/people/` (shared across industries); page photos in
+  `public/redesign/healthcare/`. The video is a still (Figma's placeholder) until a client video exists.
+- Review quotes and names are Figma placeholders ("[Client quote about …]"). The Figma frame has opacity 0.94; rendered at 1.
+- Heights match Figma: desktop 5745 (header 100, hero 700, bento 920, why 660, brings 720, testimonials 980, CTA 809, footer 856);
+  mobile 7411 (Figma 7412; text rounding).
+
+### Tech (`/hire-tech-talents`)
+
+Figma: Desktop 282:2 (1440×5745), Mobile 1031:24682 (390×7475). Content in
+`components/redesign/industry/content/tech.ts` on the shared `IndustryPage`.
+- New per-page fields: `hero.art` (Figma's photo-and-cards group size; Tech 695.9×629.5, which sets the
+  mobile scale), `hero.mobileTweaks` (Healthcare, Finance), `proof.mobileScale` (Healthcare only, its proof
+  row is wider than 342), and `testimonials.featured`.
+- Featured review card (284:1145): 400×252 at 870,3740, rotated 3°, above the bottom fade; it bobs gently.
+  On mobile it follows the review row at 342 wide. Same Robert Jordan review on Tech, Finance, Construction,
+  Legal and Pest Control.
+- Icons Code, Programming, Cpu, Server, Database, Cloud, Bug added to `solar.tsx`.
+- Review quotes are Figma placeholders.
+
+### Finance (`/hire-finance-talents`)
+
+Figma: Desktop 288:16964 (1440×5745), Mobile 1031:25946 (390×7512.5). Content in `content/finance.ts`.
+- Mobile hero art is 336.9 wide (`art.mobileWidth`) and its two big numbers are at three quarters size
+  (`mobileTweaks` 10.2 / 8.7 px); Healthcare's 10 / 10 moved to the same per-value fields.
+- Two flagged rows in the AR aging window (At risk, Write-off risk).
+- Icons Wallet, Calculator, Card, Dollar, PieChart, GraphUp added to `solar.tsx`.
+
+### Construction & Restoration (`/hire-remediation-talents`)
+
+Figma: Desktop 293:6 (1440×5745), Mobile 1032:23807 (390×7595.5). Content in `content/construction.ts`.
+- The mobile hero scales cleanly (342.5 wide), so no `mobileTweaks`. The longer heading wraps to four lines on mobile.
+- Two flagged rows in the bid pipeline (Estimate late, Lost to delay).
+- Icons Buildings, Home, Ruler, Calendar, Clipboard, DocumentPlain added to `solar.tsx` (DocumentPlain so it
+  doesn't shadow the DOM `Document` type).
+
+### Legal (`/hire-legal-talents`)
+
+Figma: Desktop 293:2072 (1440×5745), Mobile 1032:25058 (390×7528.5). Content in `content/legal.ts`.
+- Mobile hero art is 348 wide (`art.mobileWidth`, half size), 6px past the 342 column as in Figma.
+- Two role bodies wrap to two lines on desktop (as in Figma); the widgets keep their positions.
+- Icons DocumentText, Folder, Microphone, Notebook, Pen added to `solar.tsx`.
+
+### Pest Control (`/hire-pest-control-talents`)
+
+Figma: Desktop 293:3938 (1440×5745), Mobile 1032:26291 (390×7499.5). Content in `content/pest-control.ts`.
+- Figma's mobile hero has no "Get Pest Control Talent" button (all five others do). We keep the button, so
+  the mobile hero runs 72px taller than the frame (756.8 vs 684.7). Open question for design.
+- Mobile hero art at 348 wide with the two big numbers at three quarters size (10.5 / 9 px), as on Finance.
+- Two flagged rows (Paperwork, Scheduling calls).
+- Icons MapIcon (named so it doesn't shadow the built-in `Map`) and Phone added to `solar.tsx`.
+
+All six industry pages are now on the shared `IndustryPage`.
+
+**Deliberate deviation (all industry pages, mobile):** the "Why it matters" window card uses compact rows
+(label and detail stacked left, chip right, 54px each; title and filter chip share the header line) instead
+of Figma's ~120px stacked rows. Asked for on 2026-12-16 since the card is decorative. The section drops from
+1296 to about 950 tall, so mobile pages run about 346px shorter than their Figma frames.

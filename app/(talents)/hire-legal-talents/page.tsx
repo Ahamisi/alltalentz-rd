@@ -1,5 +1,6 @@
-import LegalTalentsPageFragment from "@/fragments/LegalTalentsPageFragment";
+import { legal } from "@/components/redesign/industry/content/legal";
+import IndustryPage from "@/components/redesign/industry/IndustryPage";
 
 export default function LegalTalentsPage() {
-  return <LegalTalentsPageFragment />;
+  return <IndustryPage c={legal} />;
 }
