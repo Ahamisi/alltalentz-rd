@@ -503,3 +503,35 @@ html.lenis {
   .ind-stamp, .ind-b-pill, .ind-b-check, .ind-b-cursor, .ind-ripple, .ind-b-seg, .ind-b-step, .ind-ping,
   .ind-twinkle, .ind-bar-local, .ind-bar-us, .ind-b-save { animation: none !important; }
 }
+
+/* Our Solutions · qualities: one gentle loop per vignette (8s). Rows cascade in, chips pop, the
+   security highlight walks down the list, the live dots pulse, the selection box drags wider. */
+@keyframes sol-row { 0% { opacity: 0; translate: 0 8px; } 8%, 88% { opacity: 1; translate: 0 0; } 95%, 100% { opacity: 0; translate: 0 0; } }
+@keyframes sol-tag { 0%, 8% { opacity: 0; scale: 0.6; } 13% { opacity: 1; scale: 1.1; } 16%, 88% { opacity: 1; scale: 1; } 95%, 100% { opacity: 0; scale: 1; } }
+@keyframes sol-hl { 0%, 2% { opacity: 0; } 6%, 22% { opacity: 1; } 26%, 100% { opacity: 0; } }
+@keyframes sol-day { 0%, 10% { opacity: 0; scale: 0.9; } 18%, 88% { opacity: 1; scale: 1; } 95%, 100% { opacity: 0; scale: 1; } }
+@keyframes sol-live { 0%, 100% { box-shadow: 0 0 0 0 rgba(11, 127, 72, 0.45); } 60% { box-shadow: 0 0 0 7px rgba(11, 127, 72, 0); } }
+@keyframes sol-select { 0%, 12% { scale: 0.5 1; } 40%, 70% { scale: 1 1; } 90%, 100% { scale: 0.5 1; } }
+@keyframes sol-drag { 0%, 12% { translate: -120px 0; } 40%, 70% { translate: 0 0; } 90%, 100% { translate: -120px 0; } }
+.sol-row { animation: sol-row 8s ease-out calc(var(--i) * 0.3s) infinite both; }
+.sol-tag { display: inline-flex; animation: sol-tag 8s ease-out calc(var(--i) * 0.3s + 0.4s) infinite both; }
+.sol-hl { animation: sol-hl 8s ease-in-out calc(var(--i) * 2s) infinite both; }
+.sol-day { animation: sol-day 8s cubic-bezier(0.34, 1.56, 0.64, 1) infinite both; }
+.sol-live { animation: sol-live 2s ease-out calc(var(--i) * 0.6s) infinite both; }
+.sol-select { animation: sol-select 6s cubic-bezier(0.65, 0, 0.35, 1) infinite both; }
+.sol-drag { animation: sol-drag 6s cubic-bezier(0.65, 0, 0.35, 1) infinite both; }
+@media (prefers-reduced-motion: reduce) {
+  .sol-row, .sol-tag, .sol-day, .sol-live, .sol-select, .sol-drag { animation: none !important; }
+  .sol-hl { animation: none !important; opacity: 0; }
+  .sol-hl[data-first] { opacity: 1; }
+}
+
+/* Gradient hairline: an overlay painted only in its padding ring (no border box needed). Set --gb (the gradient) and
+   --gw (the width). */
+.grad-border {
+  position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  padding: var(--gw, 1.5px); background: var(--gb);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}

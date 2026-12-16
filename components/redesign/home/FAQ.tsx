@@ -22,7 +22,7 @@ function Plus() {
   );
 }
 
-function Item({
+export function FaqItem({
   q,
   a,
   open,
@@ -106,7 +106,7 @@ export default function FAQ() {
           </div>
           <div className="flex min-h-[670px] flex-col gap-[12px] px-[11px] py-[28px]">
             {homepageFAQs.map((f, i) => (
-              <Item key={f.question} q={f.question} a={f.answer} open={open === i} onToggle={() => toggle(i)} mobile />
+              <FaqItem key={f.question} q={f.question} a={f.answer} open={open === i} onToggle={() => toggle(i)} mobile />
             ))}
           </div>
           <div className="flex justify-center pb-[25px] pt-[24px]">
@@ -140,7 +140,7 @@ export default function FAQ() {
             <span aria-hidden className="absolute inset-y-0 left-0 w-px" style={vLine} />
             <span aria-hidden className="absolute inset-y-0 right-0 w-px" style={vLine} />
             {homepageFAQs.map((f, i) => (
-              <Item
+              <FaqItem
                 key={f.question}
                 q={f.question}
                 a={f.answer}

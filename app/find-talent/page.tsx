@@ -1,5 +1,5 @@
-import FindTalentPageFragment from "@/fragments/FindTalentPageFragment";
+import SolutionsPage from "@/components/redesign/solutions/SolutionsPage";
 
 export default function FindTalentPage() {
-  return <FindTalentPageFragment />;
+  return <SolutionsPage />;
 }
