@@ -1,5 +1,8 @@
 import { GradientPill, Star, Tick, WaxSeal } from "./parts";
 
+// The two labels that differ between industries (e.g. "Verified · HIPAA-compliant", "Cost-efficient").
+type BringsContent = { certified: string; costLabel: string };
+
 // Figma: What All Talentz brings — Desktop (274:2534) 1440×720, Mobile (1031:23878) 390×1289.
 // Three 400×400 cards; on mobile they are the same cards at 342 (0.855).
 
@@ -71,7 +74,7 @@ const SPARKS = [
   [320, 200],
 ] as const;
 
-function CostEfficient() {
+function CostEfficient({ label: text }: { label: string }) {
   return (
     <div className={cardBase}>
       <span aria-hidden className="absolute inset-x-0 top-0 h-[300px]" style={{ background: wash("#FFD9A8", "rgba(255,233,207,0.85)") }} />
@@ -93,16 +96,16 @@ function CostEfficient() {
       <GradientPill className="absolute left-[116.3px] top-[236px] h-[36.4px] pl-[12px] pr-[14px]">
         <span className="text-[14px] font-medium leading-[20px] text-[#18181B]">Up to 75% lower cost</span>
       </GradientPill>
-      <h3 className={label}>Cost Efficient</h3>
+      <h3 className={label}>{text}</h3>
     </div>
   );
 }
 
-function Cards({ pill }: { pill: string }) {
-  return [<Certified key="c" pill={pill} />, <Fast key="f" />, <CostEfficient key="e" />];
+function Cards({ certified, costLabel }: BringsContent) {
+  return [<Certified key="c" pill={certified} />, <Fast key="f" />, <CostEfficient key="e" label={costLabel} />];
 }
 
-export default function Brings({ pill }: { pill: string }) {
+export default function Brings({ c }: { c: BringsContent }) {
   const eyebrow = "bg-[linear-gradient(90deg,#E8B400,#F2701E)] bg-clip-text text-[12px] font-semibold uppercase leading-[16px] tracking-[0.48px] text-transparent";
   return (
     <section aria-labelledby="brings-title" className="relative bg-white">
@@ -111,7 +114,7 @@ export default function Brings({ pill }: { pill: string }) {
         <h2 id="brings-title" className="text-center text-[35px] font-bold leading-[44px] tracking-[-0.35px] text-[#18181B]">
           What All Talentz Brings
         </h2>
-        {Cards({ pill }).map((c) => (
+        {Cards(c).map((c) => (
           <div key={c.key} className="relative mx-auto h-[342px] w-[342px]">
             <div className="absolute left-0 top-0 origin-top-left" style={{ transform: `scale(${MOBILE_SCALE})` }}>
               {c}
@@ -126,7 +129,7 @@ export default function Brings({ pill }: { pill: string }) {
           <h2 className="absolute inset-x-0 top-[112px] text-center text-[48px] font-bold leading-[56px] tracking-[-0.48px] text-[#18181B]">
             What All Talentz Brings
           </h2>
-          {Cards({ pill }).map((c, i) => (
+          {Cards(c).map((c, i) => (
             <div key={c.key} className="absolute top-[220px]" style={{ left: 96 + 424 * i }}>
               {c}
             </div>

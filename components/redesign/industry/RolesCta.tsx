@@ -29,16 +29,22 @@ export function RolesCtaDesktop({ title, icons, cta }: { title: readonly [string
         aria-hidden
         className="absolute inset-0 [background-image:linear-gradient(90deg,rgba(255,255,255,0.12)_1px,transparent_1px),linear-gradient(180deg,rgba(255,255,255,0.12)_1px,transparent_1px)] [background-size:40px_40px]"
       />
-      {icons.map((I, i) => (
-        <span
-          key={i}
-          aria-hidden
-          className="absolute top-[32px] flex h-[64px] w-[64px] items-center justify-center rounded-[14px] bg-white text-[#E07E0B] shadow-[0_8px_16px_rgba(102,38,0,0.2)]"
-          style={{ left: -26 + 86 * i, opacity: i === 0 || i === icons.length - 1 ? 0.45 : 1 }}
-        >
-          <I width={30} height={30} />
-        </span>
-      ))}
+      {/* Figma's row of seven, now drifting left forever; the mask keeps the faded ends (0.45). */}
+      <div
+        aria-hidden
+        className="absolute inset-x-0 top-[24px] h-[100px] overflow-hidden [mask-image:linear-gradient(90deg,rgba(0,0,0,0.45)_40px,#000_120px,#000_500px,rgba(0,0,0,0.45)_580px)]"
+      >
+        <div className="ind-icons absolute left-[-26px] top-[8px] flex gap-[22px]">
+          {[...icons, ...icons, ...icons].map((I, i) => (
+            <span
+              key={i}
+              className="flex h-[64px] w-[64px] shrink-0 items-center justify-center rounded-[14px] bg-white text-[#E07E0B] shadow-[0_8px_16px_rgba(102,38,0,0.2)]"
+            >
+              <I width={30} height={30} />
+            </span>
+          ))}
+        </div>
+      </div>
       <h2 className="absolute left-[40px] top-[128px] text-[32px] font-semibold leading-[40px] tracking-[-0.32px] text-[#09090B]">
         {title[0]}
         <br />

@@ -1,6 +1,8 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import Button from "@/components/redesign/Button";
 import { AvatarStack, Tick } from "./parts";
+import PlayWhenVisible from "./PlayWhenVisible";
 
 // Figma: Healthcare · Desktop (255:2420) hero, y 100–800 under the header; Mobile hero (1031:23446) 390×767.
 // The photo collage with its floating cards is one piece of art: drawn at desktop size and scaled
@@ -8,7 +10,7 @@ import { AvatarStack, Tick } from "./parts";
 
 export type HeroContent = {
   heading: readonly [string, string, string];
-  /** Hand-drawn underline under the second line, in hero coordinates. */
+  /** Hand-drawn underline under one word group, in hero coordinates (page y − 100). */
   underline: { left: number; top: number; width: number };
   sub: string;
   cta: { label: string; href: string };
@@ -19,7 +21,8 @@ export type HeroContent = {
     shortlist: { label: string; value: string };
     savings: { title: string; value: string; note: string };
     badge: readonly [string, string];
-    pill: string;
+    /** "Ready in 7 days" pill; not every page has it. */
+    pill?: string;
   };
 };
 
@@ -64,8 +67,8 @@ function HeroArt({ c, mobile }: { c: HeroContent; mobile?: boolean }) {
       />
 
       <div
-        className={`${card} gap-[4px] px-[18px] py-[14px]`}
-        style={{ left: 4, top: mobile ? 29.6 : 38, transform: "rotate(-14deg)", transformOrigin: "0 0" }}
+        className={`${card} ind-float gap-[4px] px-[18px] py-[14px]`}
+        style={{ left: 4, top: mobile ? 29.6 : 38, transform: "rotate(-14deg)", transformOrigin: "0 0", ...float(6, 0) }}
       >
         <span className="whitespace-nowrap text-[12px] font-medium leading-[16px] text-[#52525B]">{c.cards.shortlist.label}</span>
         <span
@@ -75,48 +78,76 @@ function HeroArt({ c, mobile }: { c: HeroContent; mobile?: boolean }) {
           {c.cards.shortlist.value}
         </span>
       </div>
-      <div className={`${card} gap-[4px] px-[18px] py-[14px]`} style={{ left: 542, top: 48, transform: "rotate(8deg)", transformOrigin: "0 0" }}>
+      <div
+        className={`${card} ind-float gap-[4px] px-[18px] py-[14px]`}
+        style={{ left: 542, top: 48, transform: "rotate(8deg)", transformOrigin: "0 0", ...float(7, -2.2) }}
+      >
         <span className="whitespace-nowrap text-[14px] font-medium leading-[20px] text-[#18181B]">{c.cards.savings.title}</span>
         <span className="whitespace-nowrap font-semibold leading-[32px] text-[#A65A08]" style={{ fontSize: value ?? 24 }}>
           {c.cards.savings.value}
         </span>
         <span className="whitespace-nowrap text-[12px] leading-[16px] text-[#52525B]">{c.cards.savings.note}</span>
       </div>
-      <div
-        className={`${card} w-[194px] items-center gap-[4px] px-[18px] py-[14px]`}
-        style={{ left: 0, top: 380, transform: "rotate(-16deg)", transformOrigin: "0 0" }}
-      >
-        <span className="flex h-[28px] w-[28px] items-center justify-center rounded-full bg-[#EDFDF4]">
-          <Tick w={12} h={9} color="#0B7F48" stroke={2} />
-        </span>
-        <span className="whitespace-nowrap text-center text-[14px] font-medium leading-[20px] text-[#18181B]">
-          {c.cards.badge[0]}
-          <br />
-          {c.cards.badge[1]}
-        </span>
+      {/* The badge hugs its text. Figma keeps its raised corner level across the pages, so its top
+          drops by width × sin 16°: a top margin in % of the shrink-wrapped width does exactly that. */}
+      <div className="absolute left-0 top-[326.5px] w-max">
+        <div
+          className={`${card.replace("absolute ", "relative ")} ind-float items-center gap-[4px] px-[18px] py-[14px]`}
+          style={{ marginTop: "27.56%", transform: "rotate(-16deg)", transformOrigin: "0 0", ...float(6.5, -1.1) }}
+        >
+          <span className="flex h-[28px] w-[28px] items-center justify-center rounded-full bg-[#EDFDF4]">
+            <Tick w={12} h={9} color="#0B7F48" stroke={2} />
+          </span>
+          <span className="whitespace-nowrap text-center text-[14px] font-medium leading-[20px] text-[#18181B]">
+            {c.cards.badge[0]}
+            <br />
+            {c.cards.badge[1]}
+          </span>
+        </div>
       </div>
-      <div
-        className="absolute flex h-[40px] items-center gap-[8px] rounded-full bg-white py-[8px] pl-[8px] pr-[14px] shadow-[0_10px_24px_rgba(77,38,0,0.16)]"
-        style={{ left: 484, top: 560, transform: "rotate(8deg)", transformOrigin: "0 0" }}
-      >
-        <span className="h-[24px] w-[24px] rounded-full bg-[#F99621]" />
-        <span className="whitespace-nowrap text-[14px] font-medium leading-[20px] text-[#18181B]">{c.cards.pill}</span>
-      </div>
+      {c.cards.pill && (
+        <div
+          className="ind-float absolute flex h-[40px] items-center gap-[8px] rounded-full bg-white py-[8px] pl-[8px] pr-[14px] shadow-[0_10px_24px_rgba(77,38,0,0.16)]"
+          style={{ left: 484, top: 560, transform: "rotate(8deg)", transformOrigin: "0 0", ...float(5.5, -3.3) }}
+        >
+          <span className="h-[24px] w-[24px] rounded-full bg-[#F99621]" />
+          <span className="whitespace-nowrap text-[14px] font-medium leading-[20px] text-[#18181B]">{c.cards.pill}</span>
+        </div>
+      )}
     </div>
   );
 }
 
+// The double swoosh (Figma: Underline swoosh, a 363-wide vector stretched to each page's word).
+// Each stroke is its own layer so they draw one after the other (.ind-wipe, left to right).
+const SWOOSH = ["M0 7.49C104.1 -0.51 242.9 -2.51 363 3.49", "M52.05 11.49C173.5 5.49 277.6 5.49 353 9.49"];
 function Underline({ width }: { width: number }) {
   return (
-    <svg width={width} height="11.5" viewBox="0 0 363 11.5" preserveAspectRatio="none" fill="none" aria-hidden className="overflow-visible">
-      <path d="M0 7.49C104.1 -0.51 242.9 -2.51 363 3.49M52.05 11.49C173.5 5.49 277.6 5.49 353 9.49" stroke="#F99621" strokeWidth="3" strokeLinecap="round" />
-    </svg>
+    <span className="relative block h-[11.5px]" style={{ width }}>
+      {SWOOSH.map((d) => (
+        <svg
+          key={d}
+          width={width}
+          height="11.5"
+          viewBox="0 0 363 11.5"
+          preserveAspectRatio="none"
+          fill="none"
+          aria-hidden
+          className="ind-wipe absolute inset-0 overflow-visible"
+        >
+          <path d={d} stroke="#F99621" strokeWidth="3" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+        </svg>
+      ))}
+    </span>
   );
 }
+
+const float = (dur: number, delay: number) => ({ "--float-dur": `${dur}s`, "--float-delay": `${delay}s` }) as CSSProperties;
 
 export default function IndustryHero({ c }: { c: HeroContent }) {
   return (
     <section aria-label="Overview" className="relative overflow-x-clip">
+      <PlayWhenVisible />
       {/* Mobile (1031:23446): stack p48/24 gap16 */}
       <div className="flex flex-col gap-[16px] px-[24px] py-[48px] lg:hidden">
         <h1 className="text-[39px] font-medium leading-[49px] tracking-[-0.975px] text-[#18181B]">

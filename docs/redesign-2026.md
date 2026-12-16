@@ -147,12 +147,20 @@ Component-level loops (marquees, glass stacks, story roadmap) live on the Design
 ## Healthcare (2026-12-16)
 - Figma: Healthcare · Desktop (255:2420) 1440×5745, Mobile (1031:23445) 390×7412. Route `/hire-healthcare-talents`
   (its `layout.tsx` metadata and schema stay; note its canonical still points at `/healthcare-talents`, which redirects).
-- Template for the other industry pages, in `components/redesign/industry/`:
-  - Shared: `IndustryHero` (copy, photos and floating cards as props), `RolesCta`, `Brings` (pill text prop),
-    `IndustryTestimonials` (heading, proof, video still, two review rows), `parts.tsx` (stars, ticks, pills, seals, avatars),
-    `solar.tsx` (Solar Linear icons exported from the file).
-  - Per industry: the bespoke role cards and "Why it matters" visuals (`healthcare/Roles.tsx`, `healthcare/WhyItMatters.tsx`)
-    and the page with its content (`healthcare/HealthcarePage.tsx`).
+- One page for all six industries. Their Figma pages (Healthcare 255:2420, Tech 282:2, Finance 288:16964,
+  Construction 293:6, Legal 293:2072, Pest Control 293:3938) share every section, size and widget; only copy, photos,
+  icons and widget data change. So each page is `IndustryPage` + a content file:
+  - `components/redesign/industry/content/<industry>.ts` — an `IndustryContent` (see `types.ts`).
+  - Sections: `IndustryHero`, `RolesBento` (CTA card, status panel, tracker, team collage), `WhyItMatters`
+    (rows window, rising chart), `Brings`, `IndustryTestimonials`. Helpers: `parts.tsx`, `solar.tsx` (Solar Linear icons).
+  - Differences found across the six: underline position/width, badge card width (Figma keeps its raised corner level,
+    done with a % top margin), the "Ready in 7 days" pill is only on some pages, the Certified pill and Cost card label,
+    and Tech/Finance/Construction/Legal/Pest have a "Featured review" card in Testimonials (not built yet).
+- Motion (not in the prototype; asked for on 2026-12-16), all CSS in globals.css under "Industry pages":
+  hero swoosh draws on load, hero cards / role icon / team photos / orbs float; the role icon row is a marquee;
+  the status panel rows resolve from a typing indicator to their pill; the tracker ticks its stages in order; the
+  window rows cascade in, the flagged row pulses and the cursor clicks it; the chart line draws, then dot and tag pop.
+  `PlayWhenVisible` pauses a section's loops off screen. Reduced motion shows each widget's Figma state.
 - Mobile reuses the desktop art scaled, as Figma does: hero collage ×0.514, claims panel and cycle tracker ×0.795,
   Brings cards ×0.855.
 - Review marquee: the prototype's AFTER_TIMEOUT swap as a CSS loop (`.ind-marquee`, 1700px per 30s, rows in opposite directions,

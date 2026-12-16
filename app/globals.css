@@ -393,3 +393,73 @@ html.lenis {
 @media (prefers-reduced-motion: reduce) {
   .ind-marquee { animation-play-state: paused; }
 }
+
+/* ── Industry pages: looping widget animations ───────────────────────────────────────────────
+   PlayWhenVisible pauses every animation in a section while it is off screen.
+   With reduced motion nothing moves and each widget shows its Figma state. */
+[data-inview="false"] * { animation-play-state: paused !important; }
+
+/* Hero: the swoosh draws left to right, then the floating cards bob (translate composes with
+   their rotate). */
+@keyframes ind-wipe { from { clip-path: inset(-4px 100% -4px -4px); } to { clip-path: inset(-4px -4px -4px -4px); } }
+.ind-wipe { animation: ind-wipe 0.7s cubic-bezier(0.65, 0, 0.35, 1) 0.45s both; }
+.ind-wipe + .ind-wipe { animation-delay: 0.95s; }
+@keyframes ind-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+.ind-float { animation: ind-float var(--float-dur, 6s) ease-in-out var(--float-delay, 0s) infinite both; }
+
+/* Roles card: the icon strip drifts left forever (one period = 7 icons × 86px; the strip holds three). */
+@keyframes ind-icons { to { transform: translateX(-602px); } }
+.ind-icons { animation: ind-icons 24s linear infinite both; }
+
+/* Status panel: each row waits on a typing indicator, then its status pops in (7s loop). */
+@keyframes ind-wait { 0%, 20% { opacity: 1; } 24%, 92% { opacity: 0; } 98%, 100% { opacity: 1; } }
+@keyframes ind-pill { 0%, 20% { opacity: 0; scale: 0.6; } 26% { opacity: 1; scale: 1.08; } 30%, 88% { opacity: 1; scale: 1; } 94%, 100% { opacity: 0; scale: 0.9; } }
+@keyframes ind-dot { 0%, 60%, 100% { opacity: 0.35; translate: 0 0; } 30% { opacity: 1; translate: 0 -2px; } }
+.ind-wait { animation: ind-wait 7s linear calc(var(--i) * 0.7s) infinite both; }
+.ind-pill { animation: ind-pill 7s ease-out calc(var(--i) * 0.7s) infinite both; transform-origin: right center; }
+.ind-dot { animation: ind-dot 1s ease-in-out calc(var(--d) * 0.15s) infinite both; }
+
+/* Tracker: stages tick off in order, the active row warms up, then the list resets (8s loop).
+   Separate keyframes per row keep the resets in step. */
+.ind-tick:not(.is-done) { opacity: 0; }
+.ind-tick { animation-duration: 8s; animation-timing-function: linear; animation-iteration-count: infinite; }
+.ind-stage { animation-duration: 8s; animation-timing-function: ease-out; animation-iteration-count: infinite; }
+@keyframes ind-tick-0 { 0%, 10% { opacity: 1; clip-path: inset(-2px 100% -2px -2px); } 15%, 86% { opacity: 1; clip-path: inset(-2px); } 94%, 100% { opacity: 0; clip-path: inset(-2px); } }
+@keyframes ind-tick-1 { 0%, 26% { opacity: 1; clip-path: inset(-2px 100% -2px -2px); } 31%, 86% { opacity: 1; clip-path: inset(-2px); } 94%, 100% { opacity: 0; clip-path: inset(-2px); } }
+@keyframes ind-tick-2 { 0%, 42% { opacity: 1; clip-path: inset(-2px 100% -2px -2px); } 47%, 86% { opacity: 1; clip-path: inset(-2px); } 94%, 100% { opacity: 0; clip-path: inset(-2px); } }
+@keyframes ind-tick-3 { 0%, 58% { opacity: 1; clip-path: inset(-2px 100% -2px -2px); } 63%, 86% { opacity: 1; clip-path: inset(-2px); } 94%, 100% { opacity: 0; clip-path: inset(-2px); } }
+@keyframes ind-stage-0 { 0%, 8% { background: #FAFAFA; } 12% { background: #FFF1DE; } 24%, 100% { background: #FAFAFA; } }
+@keyframes ind-stage-1 { 0%, 24% { background: #FAFAFA; } 28% { background: #FFF1DE; } 40%, 100% { background: #FAFAFA; } }
+@keyframes ind-stage-2 { 0%, 40% { background: #FAFAFA; } 44% { background: #FFF1DE; } 56%, 100% { background: #FAFAFA; } }
+@keyframes ind-stage-3 { 0%, 56% { background: #FAFAFA; } 60% { background: #FFF1DE; } 72%, 100% { background: #FAFAFA; } }
+.ind-tick[data-i="0"] { animation-name: ind-tick-0; } .ind-stage[data-i="0"] { animation-name: ind-stage-0; }
+.ind-tick[data-i="1"] { animation-name: ind-tick-1; } .ind-stage[data-i="1"] { animation-name: ind-stage-1; }
+.ind-tick[data-i="2"] { animation-name: ind-tick-2; } .ind-stage[data-i="2"] { animation-name: ind-stage-2; }
+.ind-tick[data-i="3"] { animation-name: ind-tick-3; } .ind-stage[data-i="3"] { animation-name: ind-stage-3; }
+
+/* Why it matters · window: rows cascade in with their chips, the flagged row pulses, the cursor
+   comes in and clicks it (7s loop). */
+@keyframes ind-row { 0% { opacity: 0; translate: 0 10px; } 8%, 86% { opacity: 1; translate: 0 0; } 94%, 100% { opacity: 0; translate: 0 0; } }
+@keyframes ind-chip { 0%, 6% { opacity: 0; scale: 0.6; } 11% { opacity: 1; scale: 1.1; } 14%, 86% { opacity: 1; scale: 1; } 94%, 100% { opacity: 0; scale: 1; } }
+@keyframes ind-flag { 0%, 40% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); } 46% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.35); } 60%, 100% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); } }
+@keyframes ind-cursor { 0%, 18% { opacity: 0; translate: 70px 60px; } 26% { opacity: 1; } 38% { translate: 0 0; scale: 1; } 41% { scale: 0.82; } 45%, 84% { translate: 0 0; scale: 1; opacity: 1; } 94%, 100% { opacity: 0; translate: 40px 30px; } }
+.ind-row { animation: ind-row 7s ease-out calc(var(--i) * 0.25s) infinite both; }
+.ind-chip { animation: ind-chip 7s ease-out calc(var(--i) * 0.25s + 0.2s) infinite both; }
+.ind-flag { animation: ind-flag 7s ease-out infinite both; }
+.ind-cursor { animation: ind-cursor 7s cubic-bezier(0.4, 0, 0.2, 1) infinite both; }
+
+/* Why it matters · chart: the line draws, the area fills, the end dot and tag pop (7s loop). */
+@keyframes ind-line { 0% { stroke-dashoffset: 1; opacity: 1; } 32% { stroke-dashoffset: 0; } 88% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes ind-area { 0%, 16% { opacity: 0; } 38%, 88% { opacity: 1; } 96%, 100% { opacity: 0; } }
+@keyframes ind-pop { 0%, 32% { opacity: 0; scale: 0.4; } 37% { opacity: 1; scale: 1.25; } 41%, 88% { opacity: 1; scale: 1; } 96%, 100% { opacity: 0; scale: 1; } }
+@keyframes ind-tag { 0%, 36% { opacity: 0; translate: 0 6px; } 44%, 88% { opacity: 1; translate: 0 0; } 96%, 100% { opacity: 0; translate: 0 0; } }
+.ind-line { stroke-dasharray: 1; animation: ind-line 7s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+.ind-area { animation: ind-area 7s ease-out infinite both; }
+.ind-pop { animation: ind-pop 7s ease-out infinite both; }
+.ind-tag { animation: ind-tag 7s ease-out infinite both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ind-wipe, .ind-float, .ind-icons, .ind-wait, .ind-pill, .ind-dot, .ind-tick, .ind-stage,
+  .ind-row, .ind-chip, .ind-flag, .ind-cursor, .ind-line, .ind-area, .ind-pop, .ind-tag { animation: none !important; }
+  .ind-wait { opacity: 0; }
+}

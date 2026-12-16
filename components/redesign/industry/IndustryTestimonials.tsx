@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { AvatarStack, Stars } from "./parts";
+import PlayWhenVisible from "./PlayWhenVisible";
 
 // Figma: Testimonials · Healthcare — Desktop (275:2596) 1440×980, Mobile (1031:23938) 390×943.9.
 // Desktop: two rows of review cards drift in opposite directions behind the soft-masked video
@@ -47,6 +48,7 @@ const pill = "inline-block rounded-full bg-white px-[14px] py-[6px] text-[12px] 
 export default function IndustryTestimonials({ c }: { c: TestimonialsContent }) {
   return (
     <section aria-labelledby="ind-testimonials" className="relative overflow-hidden bg-[#FAFAFA]">
+      <PlayWhenVisible />
       <div className="flex flex-col gap-[16px] px-[24px] py-[48px] lg:hidden">
         <div>
           <span className={pill}>Testimonials</span>
