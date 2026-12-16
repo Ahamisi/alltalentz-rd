@@ -209,3 +209,14 @@ Figma: Desktop 293:2072 (1440×5745), Mobile 1032:25058 (390×7528.5). Content i
 - Mobile hero art is 348 wide (`art.mobileWidth`, half size), 6px past the 342 column as in Figma.
 - Two role bodies wrap to two lines on desktop (as in Figma); the widgets keep their positions.
 - Icons DocumentText, Folder, Microphone, Notebook, Pen added to `solar.tsx`.
+
+### Pest Control (`/hire-pest-control-talents`)
+
+Figma: Desktop 293:3938 (1440×5745), Mobile 1032:26291 (390×7499.5). Content in `content/pest-control.ts`.
+- Figma's mobile hero has no "Get Pest Control Talent" button (all five others do). We keep the button, so
+  the mobile hero runs 72px taller than the frame (756.8 vs 684.7). Open question for design.
+- Mobile hero art at 348 wide with the two big numbers at three quarters size (10.5 / 9 px), as on Finance.
+- Two flagged rows (Paperwork, Scheduling calls).
+- Icons MapIcon (named so it doesn't shadow the built-in `Map`) and Phone added to `solar.tsx`.
+
+All six industry pages are now on the shared `IndustryPage`.
