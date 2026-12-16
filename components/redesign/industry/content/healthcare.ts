@@ -36,7 +36,7 @@ export const healthcare: IndustryContent = {
       pill: "Ready in 7 days",
     },
     art: { width: 665, height: 632 },
-    mobileTweaks: { valuePx: 10, shortlistTop: 29.6 },
+    mobileTweaks: { shortlistPx: 10, savingsPx: 10, shortlistTop: 29.6 },
   },
   roles: {
     title: ["Roles We Play", "in Healthcare"],

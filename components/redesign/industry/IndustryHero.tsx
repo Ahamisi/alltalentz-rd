@@ -25,21 +25,22 @@ export type HeroContent = {
     pill?: string;
   };
   /** Size of Figma's photo-and-cards group (from 726, 80 on the page). Its width differs with the pill
-   *  text, and the mobile hero shows the group scaled to 342 wide. */
-  art: { width: number; height: number };
-  /** Healthcare's mobile copy breaks the scaling: its two big numbers are 10px and the shortlist
-   *  card sits higher. */
-  mobileTweaks?: { valuePx: number; shortlistTop: number };
+   *  text; the mobile hero shows the group scaled to `mobileWidth` (default 342). */
+  art: { width: number; height: number; mobileWidth?: number };
+  /** Where a mobile frame breaks the plain scaling: the two big numbers set in mobile px, and the
+   *  shortlist card moved up (in desktop px). */
+  mobileTweaks?: { shortlistPx: number; savingsPx: number; shortlistTop: number };
 };
 
-const mobileScale = (c: HeroContent) => 342 / c.art.width;
+const mobileScale = (c: HeroContent) => (c.art.mobileWidth ?? 342) / c.art.width;
 
 const card = "absolute flex flex-col rounded-[18px] bg-white shadow-[inset_0_0_0_1px_#F4F4F5,0_16px_32px_rgba(77,38,0,0.16)]";
 
 // Coordinates are the desktop frame's, relative to the art origin (726, 80 on the page).
 function HeroArt({ c, mobile }: { c: HeroContent; mobile?: boolean }) {
   const tweaks = mobile ? c.mobileTweaks : undefined;
-  const value = tweaks ? tweaks.valuePx / mobileScale(c) : undefined;
+  const shortlistPx = tweaks ? tweaks.shortlistPx / mobileScale(c) : 28;
+  const savingsPx = tweaks ? tweaks.savingsPx / mobileScale(c) : 24;
   return (
     <div className="absolute left-0 top-0" style={{ width: c.art.width, height: c.art.height }}>
       <Image
@@ -77,7 +78,7 @@ function HeroArt({ c, mobile }: { c: HeroContent; mobile?: boolean }) {
         <span className="whitespace-nowrap text-[12px] font-medium leading-[16px] text-[#52525B]">{c.cards.shortlist.label}</span>
         <span
           className="whitespace-nowrap font-semibold leading-[36px] text-[#18181B]"
-          style={{ fontSize: value ?? 28, letterSpacing: -0.01 * (value ?? 28) }}
+          style={{ fontSize: shortlistPx, letterSpacing: -0.01 * shortlistPx }}
         >
           {c.cards.shortlist.value}
         </span>
@@ -87,7 +88,7 @@ function HeroArt({ c, mobile }: { c: HeroContent; mobile?: boolean }) {
         style={{ left: 542, top: 48, transform: "rotate(8deg)", transformOrigin: "0 0", ...float(7, -2.2) }}
       >
         <span className="whitespace-nowrap text-[14px] font-medium leading-[20px] text-[#18181B]">{c.cards.savings.title}</span>
-        <span className="whitespace-nowrap font-semibold leading-[32px] text-[#A65A08]" style={{ fontSize: value ?? 24 }}>
+        <span className="whitespace-nowrap font-semibold leading-[32px] text-[#A65A08]" style={{ fontSize: savingsPx }}>
           {c.cards.savings.value}
         </span>
         <span className="whitespace-nowrap text-[12px] leading-[16px] text-[#52525B]">{c.cards.savings.note}</span>
@@ -165,7 +166,7 @@ export default function IndustryHero({ c }: { c: HeroContent }) {
         <div>
           <Button href={c.cta.href}>{c.cta.label}</Button>
         </div>
-        <div className="relative mx-auto w-[342px]" style={{ height: c.art.height * mobileScale(c) }}>
+        <div className="relative" style={{ width: c.art.mobileWidth ?? 342, height: c.art.height * mobileScale(c) }}>
           <div className="absolute left-0 top-0 origin-top-left" style={{ transform: `scale(${mobileScale(c)})` }}>
             <HeroArt c={c} mobile />
           </div>

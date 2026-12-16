@@ -207,3 +207,68 @@ export function Bug(props: P) {
     </svg>
   );
 }
+
+export function Wallet(props: P) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden {...props}>
+      <path transform="translate(6 8)" d="M0 0L4 0" {...S} />
+      <path transform="translate(15 9)" d="M3.231 0L5.833 0M5.833 6L3.231 6M7 1.083L7 4.917M3.231 6C1.446 6 0 4.657 0 3M5.833 6C5.917 6 5.958 6 5.994 5.998M7 4.917C7 4.994 7 5.033 6.998 5.065M5.994 5.998C6.533 5.965 6.962 5.566 6.998 5.065M5.833 0C5.917 0 5.958 0 5.994 0.002M7 1.083C7 1.006 7 0.967 6.998 0.935M5.994 0.002C6.533 0.035 6.962 0.434 6.998 0.935M3.231 0C1.446 0 0 1.343 0 3" {...S} />
+      <ellipse transform="translate(17 11)" cx="1" cy="1" rx="1" ry="1" fill="currentColor"  />
+      <path transform="translate(2 4)" d="M8 0L11 0M11 16L8 16M11 16C14.771 16 16.657 16 17.828 14.828M11 0C14.771 0 16.657 0 17.828 1.172M0 8C0 4.229 0 2.343 1.172 1.172M8 0C4.229 0 2.343 0 1.172 1.172M0 8C0 11.771 0 13.657 1.172 14.828M8 16C4.229 16 2.343 16 1.172 14.828M18.965 5C18.887 3.128 18.637 1.98 17.828 1.172M18.965 11C18.887 12.872 18.637 14.02 17.828 14.828" {...S} />
+    </svg>
+  );
+}
+
+export function Calculator(props: P) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden {...props}>
+      <path transform="translate(3 2)" d="M9 20C4.757 20 2.636 20 1.318 18.536M0 10C0 14.714 0 17.071 1.318 18.536M18 10C18 14.714 18 17.071 16.682 18.536M9 20C13.243 20 15.364 20 16.682 18.536M9 0C13.243 0 15.364 0 16.682 1.464M18 10C18 5.286 18 2.929 16.682 1.464M9 0C4.757 0 2.636 0 1.318 1.464M0 10C0 5.286 0 2.929 1.318 1.464" {...S} />
+      <path transform="translate(7 6)" d="M2 0L8 0M8 4L2 4C1.535 4 1.303 4 1.112 3.949M0 2C0 2.465 0 2.697 0.051 2.888M1.112 3.949C0.594 3.81 0.19 3.406 0.051 2.888M10 2C10 2.465 10 2.697 9.949 2.888M8 4C8.465 4 8.697 4 8.888 3.949M9.949 2.888C9.81 3.406 9.406 3.81 8.888 3.949M8 0C8.465 0 8.697 0 8.888 0.051M10 2C10 1.535 10 1.303 9.949 1.112M8.888 0.051C9.406 0.19 9.81 0.594 9.949 1.112M2 0C1.535 0 1.303 0 1.112 0.051M0 2C0 1.535 0 1.303 0.051 1.112M1.112 0.051C0.594 0.19 0.19 0.594 0.051 1.112" {...S} />
+      <ellipse transform="translate(7 12)" cx="1" cy="1" rx="1" ry="1" fill="currentColor"  />
+      <ellipse transform="translate(7 16)" cx="1" cy="1" rx="1" ry="1" fill="currentColor"  />
+      <ellipse transform="translate(11 12)" cx="1" cy="1" rx="1" ry="1" fill="currentColor"  />
+      <ellipse transform="translate(11 16)" cx="1" cy="1" rx="1" ry="1" fill="currentColor"  />
+      <ellipse transform="translate(15 12)" cx="1" cy="1" rx="1" ry="1" fill="currentColor"  />
+      <ellipse transform="translate(15 16)" cx="1" cy="1" rx="1" ry="1" fill="currentColor"  />
+    </svg>
+  );
+}
+
+export function Card(props: P) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden {...props}>
+      <path transform="translate(2 4)" d="M8 0L12 0M12 16L8 16C4.229 16 2.343 16 1.172 14.828M0 8C0 11.771 0 13.657 1.172 14.828M20 8C20 11.771 20 13.657 18.828 14.828M12 16C15.771 16 17.657 16 18.828 14.828M12 0C15.771 0 17.657 0 18.828 1.172M20 8C20 4.229 20 2.343 18.828 1.172M8 0C4.229 0 2.343 0 1.172 1.172M0 8C0 4.229 0 2.343 1.172 1.172" {...S} />
+      <path transform="translate(6 16)" d="M4 0L0 0" {...S} />
+      <path transform="translate(12.5 16)" d="M1.5 0L0 0" {...S} />
+      <path transform="translate(2 10)" d="M0 0L20 0" {...S} />
+    </svg>
+  );
+}
+
+export function Dollar(props: P) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden {...props}>
+      <ellipse transform="translate(2 2)" cx="10" cy="10" rx="10" ry="10" {...S} />
+      <path transform="translate(12 6)" d="M0 0L0 12" {...S} />
+      <path transform="translate(9 7)" d="M3 5C1.343 5 0 3.881 0 2.5C0 1.119 1.343 0 3 0C4.657 0 6 1.119 6 2.5M3 5C4.657 5 6 6.119 6 7.5C6 8.881 4.657 10 3 10C1.343 10 0 8.881 0 7.5" {...S} />
+    </svg>
+  );
+}
+
+export function PieChart(props: P) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden {...props}>
+      <path transform="translate(2 4)" d="M9.211 18C4.124 18 0 13.876 0 8.789M18 11.552C16.826 15.289 13.335 18 9.211 18M0 8.789C0 4.665 2.711 1.174 6.448 0" {...S} />
+      <path transform="translate(11 2)" d="M3.053 0.087C6.856 1.148 9.852 4.144 10.913 7.947M0 2.761L0 9.455M1.545 11L8.239 11M0 9.455C0 10.308 0.692 11 1.545 11M3.053 0.087C1.409 -0.372 0 1.054 0 2.761M10.913 7.947C11.372 9.591 9.946 11 8.239 11" {...S} />
+    </svg>
+  );
+}
+
+export function GraphUp(props: P) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden {...props}>
+      <path transform="translate(2 2)" d="M10 20C5.286 20 2.929 20 1.464 18.536M0 10C0 14.714 0 17.071 1.464 18.536M20 10C20 14.714 20 17.071 18.536 18.536M10 20C14.714 20 17.071 20 18.536 18.536M10 0C14.714 0 17.071 0 18.536 1.464M20 10C20 5.286 20 2.929 18.536 1.464M10 0C5.286 0 2.929 0 1.464 1.464M0 10C0 5.286 0 2.929 1.464 1.464" {...S} />
+      <path transform="translate(7 10)" d="M0 4L2.293 1.707M3.707 1.707L5.293 3.293M6.707 3.293L10 0L10 2.5M10 0L7.5 0M5.293 3.293C5.683 3.683 6.317 3.683 6.707 3.293M2.293 1.707C2.683 1.317 3.317 1.317 3.707 1.707" {...S} />
+    </svg>
+  );
+}

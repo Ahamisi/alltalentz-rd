@@ -179,10 +179,18 @@ Component-level loops (marquees, glass stacks, story roadmap) live on the Design
 Figma: Desktop 282:2 (1440×5745), Mobile 1031:24682 (390×7475). Content in
 `components/redesign/industry/content/tech.ts` on the shared `IndustryPage`.
 - New per-page fields: `hero.art` (Figma's photo-and-cards group size; Tech 695.9×629.5, which sets the
-  mobile scale), `hero.mobileTweaks` (Healthcare only), `proof.mobileScale` (Healthcare only, its proof
+  mobile scale), `hero.mobileTweaks` (Healthcare, Finance), `proof.mobileScale` (Healthcare only, its proof
   row is wider than 342), and `testimonials.featured`.
 - Featured review card (284:1145): 400×252 at 870,3740, rotated 3°, above the bottom fade; it bobs gently.
   On mobile it follows the review row at 342 wide. Same Robert Jordan review on Tech, Finance, Construction,
   Legal and Pest Control.
 - Icons Code, Programming, Cpu, Server, Database, Cloud, Bug added to `solar.tsx`.
 - Review quotes are Figma placeholders.
+
+### Finance (`/hire-finance-talents`)
+
+Figma: Desktop 288:16964 (1440×5745), Mobile 1031:25946 (390×7512.5). Content in `content/finance.ts`.
+- Mobile hero art is 336.9 wide (`art.mobileWidth`) and its two big numbers are at three quarters size
+  (`mobileTweaks` 10.2 / 8.7 px); Healthcare's 10 / 10 moved to the same per-value fields.
+- Two flagged rows in the AR aging window (At risk, Write-off risk).
+- Icons Wallet, Calculator, Card, Dollar, PieChart, GraphUp added to `solar.tsx`.
