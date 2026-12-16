@@ -234,7 +234,7 @@ Desktop 345:6026 (1440×5446.8), mobile 1034:25406 (390×4681.2). Built in `comp
   curve each frame. A stop turns orange once the scooter is halfway to it, and the current one glows.
   On screens shorter than the section, the pin shifts up so the road stays in view. With reduced
   motion nothing pins: the road is shown still, all stops reached, and it scrolls sideways.
-- On wide screens the road runs out straight to the window's edges, The flags flutter (`co-flag`).
+- On wide screens the road runs out straight to the window's edges. The flags flutter (`co-flag`).
 - Our standard: the Agency medals (`Medal` from `agency/Certifications.tsx`) on the dark glass panel.
 - Leadership: the large photo plus four strips is an accordion. Click a strip or wait 5s, paused on
   hover or focus. Mobile is a snap row in step with the bio.
