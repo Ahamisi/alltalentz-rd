@@ -194,3 +194,11 @@ Figma: Desktop 288:16964 (1440×5745), Mobile 1031:25946 (390×7512.5). Content 
   (`mobileTweaks` 10.2 / 8.7 px); Healthcare's 10 / 10 moved to the same per-value fields.
 - Two flagged rows in the AR aging window (At risk, Write-off risk).
 - Icons Wallet, Calculator, Card, Dollar, PieChart, GraphUp added to `solar.tsx`.
+
+### Construction & Restoration (`/hire-remediation-talents`)
+
+Figma: Desktop 293:6 (1440×5745), Mobile 1032:23807 (390×7595.5). Content in `content/construction.ts`.
+- The mobile hero scales cleanly (342.5 wide), so no `mobileTweaks`. The longer heading wraps to four lines on mobile.
+- Two flagged rows in the bid pipeline (Estimate late, Lost to delay).
+- Icons Buildings, Home, Ruler, Calendar, Clipboard, DocumentPlain added to `solar.tsx` (DocumentPlain so it
+  doesn't shadow the DOM `Document` type).
