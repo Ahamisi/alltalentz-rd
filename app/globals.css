@@ -463,3 +463,43 @@ html.lenis {
   .ind-row, .ind-chip, .ind-flag, .ind-cursor, .ind-line, .ind-area, .ind-pop, .ind-tag { animation: none !important; }
   .ind-wait { opacity: 0; }
 }
+
+/* Brings: an 8s loop per card. Build up (0–55%), hold, fade out (88–95%), short rest. */
+/* Certified: the seals stamp down one after the other, the verified pill rises, the cursor clicks it. */
+@keyframes ind-stamp { 0%, 4% { opacity: 0; scale: 1.5; } 11% { opacity: 1; scale: 0.94; } 14% { scale: 1.03; } 17%, 88% { opacity: 1; scale: 1; } 95%, 100% { opacity: 0; scale: 1; } }
+@keyframes ind-b-pill { 0%, 24% { opacity: 0; translate: 0 10px; scale: 0.92; } 31% { opacity: 1; translate: 0 0; scale: 1; } 50% { scale: 1; } 52% { scale: 0.95; } 56%, 88% { opacity: 1; scale: 1; } 95%, 100% { opacity: 0; translate: 0 0; scale: 1; } }
+@keyframes ind-b-check { 0%, 30% { scale: 0; } 35% { scale: 1.25; } 39%, 100% { scale: 1; } }
+@keyframes ind-b-cursor { 0%, 34% { opacity: 0; translate: 60px 46px; scale: 1; } 40% { opacity: 1; } 49% { translate: 0 0; scale: 1; } 52% { scale: 0.8; } 56%, 86% { opacity: 1; translate: 0 0; scale: 1; } 95%, 100% { opacity: 0; translate: 30px 26px; } }
+.ind-stamp { animation: ind-stamp 8s cubic-bezier(0.3, 0, 0.2, 1) calc(var(--i) * 0.45s) infinite both; }
+.ind-b-pill { animation: ind-b-pill 8s ease-out infinite both; }
+.ind-b-check { animation: ind-b-check 8s ease-out infinite both; }
+.ind-b-cursor { animation: ind-b-cursor 8s cubic-bezier(0.4, 0, 0.2, 1) infinite both; }
+
+/* Fast: the orb sends out ripples; the timeline draws trunk → spine → branches and the steps arrive
+   in order, the highlighted one (Shortlist) with a bounce and a pinging dot. */
+@keyframes ind-ripple { 0% { opacity: 0.8; scale: 1; } 100% { opacity: 0; scale: 1.55; } }
+@keyframes ind-b-seg { 0%, 4% { stroke-dashoffset: 1; opacity: 1; } 10%, 88% { stroke-dashoffset: 0; opacity: 1; } 95%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes ind-b-step { 0%, 14% { opacity: 0; translate: -12px 0; } 20%, 88% { opacity: var(--o, 1); translate: 0 0; } 95%, 100% { opacity: 0; translate: 0 0; } }
+@keyframes ind-b-step-hl { 0%, 14% { opacity: 0; translate: -12px 0; scale: 0.9; } 20% { opacity: 1; translate: 0 0; scale: 1.08; } 24%, 88% { opacity: 1; scale: 1; } 95%, 100% { opacity: 0; scale: 1; } }
+@keyframes ind-ping { 0% { box-shadow: 0 0 0 0 rgba(11, 127, 72, 0.5); } 70%, 100% { box-shadow: 0 0 0 7px rgba(11, 127, 72, 0); } }
+.ind-ripple { opacity: 0; animation: ind-ripple 2.8s ease-out calc(var(--i) * 1.4s) infinite both; }
+.ind-b-seg { stroke-dasharray: 1; animation: ind-b-seg 8s ease-in-out calc(var(--i) * 0.35s) infinite both; }
+.ind-b-step { animation: ind-b-step 8s ease-out calc(var(--i) * 0.3s) infinite both; }
+.ind-b-step-hl { animation-name: ind-b-step-hl; }
+.ind-ping { animation: ind-ping 1.6s ease-out infinite both; }
+
+/* Cost Efficient: stars twinkle; both bars grow to the local-hire length, then All Talentz shrinks
+   to a quarter and the "Up to 75% lower cost" pill pops. */
+@keyframes ind-twinkle { 0%, 100% { opacity: 0.45; scale: 0.7; rotate: 0deg; } 50% { opacity: 1; scale: 1.15; rotate: 36deg; } }
+@keyframes ind-bar-local { 0%, 6% { width: 0; opacity: 1; } 22%, 88% { width: 144px; opacity: 1; } 95%, 100% { width: 144px; opacity: 0; } }
+@keyframes ind-bar-us { 0%, 8% { width: 0; opacity: 1; } 24%, 30% { width: 144px; } 42%, 88% { width: 36px; opacity: 1; } 95%, 100% { width: 36px; opacity: 0; } }
+@keyframes ind-b-save { 0%, 42% { opacity: 0; scale: 0.8; } 47% { opacity: 1; scale: 1.06; } 51%, 88% { opacity: 1; scale: 1; } 95%, 100% { opacity: 0; scale: 1; } }
+.ind-twinkle { animation: ind-twinkle 2.6s ease-in-out calc(var(--i) * -0.65s) infinite both; }
+.ind-bar-local { animation: ind-bar-local 8s cubic-bezier(0.3, 0, 0.2, 1) infinite both; }
+.ind-bar-us { animation: ind-bar-us 8s cubic-bezier(0.3, 0, 0.2, 1) infinite both; }
+.ind-b-save { animation: ind-b-save 8s ease-out infinite both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ind-stamp, .ind-b-pill, .ind-b-check, .ind-b-cursor, .ind-ripple, .ind-b-seg, .ind-b-step, .ind-ping,
+  .ind-twinkle, .ind-bar-local, .ind-bar-us, .ind-b-save { animation: none !important; }
+}

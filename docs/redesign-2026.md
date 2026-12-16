@@ -160,6 +160,9 @@ Component-level loops (marquees, glass stacks, story roadmap) live on the Design
   hero swoosh draws on load, hero cards / role icon / team photos / orbs float; the role icon row is a marquee;
   the status panel rows resolve from a typing indicator to their pill; the tracker ticks its stages in order; the
   window rows cascade in, the flagged row pulses and the cursor clicks it; the chart line draws, then dot and tag pop.
+  Brings cards (8s loops): Certified stamps its two seals, raises the verified pill and the cursor clicks it; Fast
+  ripples the orb, draws the timeline trunk → spine → branches and brings the steps in (Shortlist bounces, its dot
+  pings); Cost Efficient twinkles its stars, grows both bars, then shrinks All Talentz to a quarter and pops the pill.
   `PlayWhenVisible` pauses a section's loops off screen. Reduced motion shows each widget's Figma state.
 - Mobile reuses the desktop art scaled, as Figma does: hero collage ×0.514, claims panel and cycle tracker ×0.795,
   Brings cards ×0.855.
