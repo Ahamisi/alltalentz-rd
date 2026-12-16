@@ -143,3 +143,22 @@ Component-level loops (marquees, glass stacks, story roadmap) live on the Design
     Card stack 35 → ~20ms, Custom request zone 55 → ~24ms.
 - Lenis smooth scroll on redesigned pages (`components/redesign/SmoothScroll.tsx`): fine pointers only, off for reduced motion,
   `autoToggle` pauses it while `<html>` is overflow hidden (menu / popup locks), nested scrollers scroll natively. Its CSS is in globals.css.
+
+## Healthcare (2026-12-16)
+- Figma: Healthcare · Desktop (255:2420) 1440×5745, Mobile (1031:23445) 390×7412. Route `/hire-healthcare-talents`
+  (its `layout.tsx` metadata and schema stay; note its canonical still points at `/healthcare-talents`, which redirects).
+- Template for the other industry pages, in `components/redesign/industry/`:
+  - Shared: `IndustryHero` (copy, photos and floating cards as props), `RolesCta`, `Brings` (pill text prop),
+    `IndustryTestimonials` (heading, proof, video still, two review rows), `parts.tsx` (stars, ticks, pills, seals, avatars),
+    `solar.tsx` (Solar Linear icons exported from the file).
+  - Per industry: the bespoke role cards and "Why it matters" visuals (`healthcare/Roles.tsx`, `healthcare/WhyItMatters.tsx`)
+    and the page with its content (`healthcare/HealthcarePage.tsx`).
+- Mobile reuses the desktop art scaled, as Figma does: hero collage ×0.514, claims panel and cycle tracker ×0.795,
+  Brings cards ×0.855.
+- Review marquee: the prototype's AFTER_TIMEOUT swap as a CSS loop (`.ind-marquee`, 1700px per 30s, rows in opposite directions,
+  paused for reduced motion). Mobile is a swipeable row.
+- Images: people photos are 320px crops in `public/redesign/people/` (shared across industries); page photos in
+  `public/redesign/healthcare/`. The video is a still (Figma's placeholder) until a client video exists.
+- Review quotes and names are Figma placeholders ("[Client quote about …]"). The Figma frame has opacity 0.94; rendered at 1.
+- Heights match Figma: desktop 5745 (header 100, hero 700, bento 920, why 660, brings 720, testimonials 980, CTA 809, footer 856);
+  mobile 7411 (Figma 7412; text rounding).

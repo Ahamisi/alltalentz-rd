@@ -371,3 +371,25 @@ html.lenis {
   transition-duration: 1ms;
   transition-behavior: allow-discrete;
 }
+
+/* Industry testimonials: two rows of review cards drifting in opposite directions.
+   Each row holds its reviews twice; one period (5 cards × 340px) per 30s. */
+@keyframes ind-marquee-l {
+  to { transform: translateX(-1700px); }
+}
+@keyframes ind-marquee-r {
+  from { transform: translateX(-1700px); }
+  to { transform: translateX(0); }
+}
+.ind-marquee {
+  animation-duration: 30s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+.ind-marquee-l { animation-name: ind-marquee-l; }
+/* Figma starts the lower row at x −1530: one tenth into its period. */
+.ind-marquee-r { animation-name: ind-marquee-r; animation-delay: -3s; }
+@media (prefers-reduced-motion: reduce) {
+  .ind-marquee { animation-play-state: paused; }
+}
