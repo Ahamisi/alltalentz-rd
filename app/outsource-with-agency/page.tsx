@@ -1,5 +1,5 @@
-import OutsourcingPageFragment from "@/fragments/OutsourcingPageFragment";
+import AgencyPage from "@/components/redesign/agency/AgencyPage";
 
 export default function OutsourcingPage() {
-  return <OutsourcingPageFragment />;
+  return <AgencyPage />;
 }

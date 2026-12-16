@@ -221,6 +221,23 @@ Figma: Desktop 293:3938 (1440×5745), Mobile 1032:26291 (390×7499.5). Content i
 
 All six industry pages are now on the shared `IndustryPage`.
 
+## Agency (`/outsource-with-agency`)
+
+Desktop 314:5623 (1440×6197), mobile 1034:24498 (390×7299.3). Built in `components/redesign/agency/`.
+
+- Hero: photo with a cream top veil, glass copy card, "Build your team" card. Loops (`ag-*`): the team
+  slots fill, "+" breathes, the size chips step 1 hire → Team → Agency → Enterprise, and the hotspot
+  pings. The logo strip reuses `logos/*-mono` and runs to the window's right edge on wide screens.
+- On mobile the "Dedicated account manager" hotspot sits in its own row (+20px). Figma's absolute pill
+  lands on top of the team card.
+- Compare: ticks spring in on view. Who this is for: hover state 321:8 (photo 110%, deeper shade,
+  headline +10px up, orange border and glow), 450ms.
+- Process: four vignettes loop while on screen (bubbles and typing dots, lens sweep with "Match" pulse,
+  deployment frame snaps in and goes live, performance line draws).
+- Certifications: CSS gold medals (symbol 326:2) holding the real certificate logos, which are in
+  `public/redesign/certs/`. The `seals/` images are the orange wax-stamp versions used on Home. The
+  medals stamp in on view and lift on hover.
+
 ## Our Solutions (`/find-talent`)
 
 Desktop 302:18779 (1440×5075), mobile 1032:27535 (390×7112.7). Built in `components/redesign/solutions/`.

@@ -535,3 +535,36 @@ html.lenis {
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
+
+/* Agency: hero team builder (8s): slots fill one by one, "+" breathes, the size chips step
+   1 hire → Team → Agency → Enterprise. Process vignettes loop while on screen. */
+@keyframes ag-slot { 0%, 4% { opacity: 0; scale: 0.6; } 10% { opacity: 1; scale: 1.06; } 13%, 90% { opacity: 1; scale: 1; } 96%, 100% { opacity: 0; scale: 0.9; } }
+@keyframes ag-add { 0%, 30% { box-shadow: 0 0 0 0 rgba(249, 150, 33, 0); } 40% { box-shadow: 0 0 0 4px rgba(249, 150, 33, 0.18); } 55%, 100% { box-shadow: 0 0 0 0 rgba(249, 150, 33, 0); } }
+@keyframes ag-size { 0%, 24% { background: #18181B; color: #fff; } 26%, 100% { background: #F4F4F5; color: #18181B; } }
+@keyframes ag-ping { 0% { scale: 1; opacity: 0.8; } 80%, 100% { scale: 2.4; opacity: 0; } }
+.ag-slot { animation: ag-slot 8s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--i) * 0.35s) infinite both; }
+.ag-add { animation: ag-add 2.4s ease-out infinite both; }
+.ag-size { background: #F4F4F5; color: #18181B; animation: ag-size 8s steps(1, end) infinite both; }
+.ag-size[data-i="0"] { animation-delay: -6s; }
+.ag-size[data-i="1"] { animation-delay: -4s; }
+.ag-size[data-i="2"] { animation-delay: -2s; }
+.ag-size[data-i="3"] { animation-delay: 0s; }
+.ag-ping { animation: ag-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite; }
+
+@keyframes ag-pop { 0%, 6% { opacity: 0; scale: 0.7; translate: 0 8px; } 14% { opacity: 1; scale: 1.04; translate: 0 0; } 18%, 86% { opacity: 1; scale: 1; } 94%, 100% { opacity: 0; scale: 0.95; } }
+@keyframes ag-glow { 0%, 100% { box-shadow: 0 0 30px rgba(249, 150, 33, 0.55); } 50% { box-shadow: 0 0 46px rgba(249, 150, 33, 0.85); } }
+@keyframes ag-lens { 0%, 8% { translate: 0 0; } 40%, 60% { translate: 120px 0; } 92%, 100% { translate: 0 0; } }
+@keyframes ag-match { 0%, 38% { scale: 1; box-shadow: 0 0 20px rgba(249, 150, 33, 0.5); } 44% { scale: 1.12; box-shadow: 0 0 34px rgba(249, 150, 33, 0.9); } 50%, 100% { scale: 1; box-shadow: 0 0 20px rgba(249, 150, 33, 0.5); } }
+@keyframes ag-frame { 0%, 6% { opacity: 0; scale: 1.3; } 20%, 86% { opacity: 1; scale: 1; } 94%, 100% { opacity: 0; scale: 1; } }
+@keyframes ag-live { 0%, 24% { opacity: 0; translate: 0 8px; } 32%, 86% { opacity: 1; translate: 0 0; } 94%, 100% { opacity: 0; translate: 0 0; } }
+.ag-pop { animation: ag-pop 7s ease-out calc(var(--i) * 0.45s) infinite both; }
+.ag-glow { animation: ag-glow 3s ease-in-out infinite; }
+.ag-lens { animation: ag-lens 5s cubic-bezier(0.65, 0, 0.35, 1) infinite both; }
+.ag-match { animation: ag-match 5s ease-out infinite both; }
+.ag-frame { animation: ag-frame 7s cubic-bezier(0.65, 0, 0.35, 1) infinite both; }
+.ag-live { animation: ag-live 7s ease-out infinite both; }
+@media (prefers-reduced-motion: reduce) {
+  .ag-slot, .ag-add, .ag-ping, .ag-pop, .ag-glow, .ag-lens, .ag-match, .ag-frame, .ag-live { animation: none !important; }
+  .ag-size { animation: none !important; }
+  .ag-size[data-i="3"] { background: #18181B; color: #fff; }
+}
