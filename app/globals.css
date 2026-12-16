@@ -568,3 +568,8 @@ html.lenis {
   .ag-size { animation: none !important; }
   .ag-size[data-i="3"] { background: #18181B; color: #fff; }
 }
+
+/* Company: the roadmap flags flutter. */
+@keyframes co-flag { 0%, 100% { transform: skewY(0deg) scaleX(1); } 50% { transform: skewY(-4deg) scaleX(0.94); } }
+.co-flag { animation: co-flag 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .co-flag { animation: none; } }
