@@ -12,10 +12,10 @@ import { TOPICS } from "./data";
 const DASH = "#3F3F46 0 4px, transparent 4px 8px";
 const hLine = { backgroundImage: `repeating-linear-gradient(90deg, ${DASH})` };
 const vLine = { backgroundImage: `repeating-linear-gradient(180deg, ${DASH})` };
-const H = ({ className }: { className: string }) => (
+export const H = ({ className }: { className: string }) => (
   <span aria-hidden className={`absolute h-px ${className}`} style={hLine} />
 );
-const V = ({ className }: { className: string }) => (
+export const V = ({ className }: { className: string }) => (
   <span aria-hidden className={`absolute w-px ${className}`} style={vLine} />
 );
 
