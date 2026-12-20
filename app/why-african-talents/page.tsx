@@ -1,5 +1,5 @@
-import WhyAfricaPageFragment from "@/fragments/WhyAfricaPageFragment";
+import GlobalPage from "@/components/redesign/global/GlobalPage";
 
 export default function WhyAfricaPage() {
-  return <WhyAfricaPageFragment />;
+  return <GlobalPage />;
 }
