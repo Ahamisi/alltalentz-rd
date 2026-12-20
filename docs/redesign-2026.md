@@ -221,6 +221,29 @@ Figma: Desktop 293:3938 (1440×5745), Mobile 1032:26291 (390×7499.5). Content i
 
 All six industry pages are now on the shared `IndustryPage`.
 
+## Company (`/about-us`)
+
+Desktop 345:6026 (1440×5446.8), mobile 1034:25406 (390×4681.2). Built in `components/redesign/company/`.
+
+- Hero: five photo cards fan out from the middle one on load, then lift on hover.
+- Our Story roadmap (symbol 357:2…782; mobile 1058:26762…) is scroll-driven. The section pins: 2400px
+  of extra scroll on desktop, 2000px on mobile, below the sticky header. Scrolling through it rides
+  the scooter from its entrance to 2026. The prototype's moves and easings become scroll distance, and
+  its 1.8s pauses are shortened, so the page is taller than the 5446.8 frame. In every variant the
+  scooter sits on the road's centre line, angled along it, so `Roadmap.tsx` places it on the real
+  curve each frame. A stop turns orange once the scooter is halfway to it, and the current one glows.
+  On screens shorter than the section, the pin shifts up so the road stays in view. With reduced
+  motion nothing pins: the road is shown still, all stops reached, and it scrolls sideways.
+- On wide screens the road runs out straight to the window's edges. The flags flutter (`co-flag`).
+- Our standard: the Agency medals (`Medal` from `agency/Certifications.tsx`) on the dark glass panel.
+- Leadership: the large photo plus four strips is an accordion. Click a strip or wait 5s, paused on
+  hover or focus. Mobile is a snap row in step with the bio.
+  - The Figma photos are stock placeholders, so the real team photos (`/redesign-25/teams/`) are used:
+    Sadiq Isu, Abdul Isu, Thompson Opurum, Gina Isu, Michael Nwoseh. Only Sadiq's bio is in Figma; the
+    other short bios are condensed from the old About page.
+  - The social icons are left out (no profile links exist), and the bio moves up into their place.
+  - #B6B6B6 text on white fails contrast (2:1), so the subtitle, roles and bios use #71717A.
+
 ## Agency (`/outsource-with-agency`)
 
 Desktop 314:5623 (1440×6197), mobile 1034:24498 (390×7299.3). Built in `components/redesign/agency/`.
