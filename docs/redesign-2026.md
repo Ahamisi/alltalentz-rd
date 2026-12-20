@@ -334,3 +334,16 @@ Desktop 440:6909 (1440×3117), mobile 1035:24993 (390×3099). Built in `componen
   It adds 48px on mobile.
 - No lead popup on this page.
 - Testing: submitting on localhost fires real GA4/Ads events. Block those hosts as well as the form endpoints.
+
+## Resources (`/resources`)
+
+Desktop 446:7095 (1440×4195), mobile 1035:25219 (390×4695.7). Built in `components/redesign/resources/`.
+New route: the nav's "Resources" used to open `/blog`, which is kept for the Blog design (450:7238).
+
+- Articles are real posts from Sanity (`feed.ts`, 60s revalidate); Figma has placeholders. "All" leads with the
+  newest post marked featured, then the latest three. Each pill shows the newest four posts of its blog category
+  (mapping in `data.ts`), so a quiet category shows fewer. Reading time is estimated from the post's length.
+- Long headlines drop a size to fit Figma's card heights; phones let the cards grow instead.
+- Posts whose slug has a space or slash are skipped because their pages 404.
+- Hero cards: Figma has no motion or links. They deal out on load, lift on hover, and set the industry filter.
+- Newsletter form goes to blog.alltalentz.com/subscribe, like the footer form.
