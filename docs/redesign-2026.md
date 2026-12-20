@@ -221,6 +221,21 @@ Figma: Desktop 293:3938 (1440×5745), Mobile 1032:26291 (390×7499.5). Content i
 
 All six industry pages are now on the shared `IndustryPage`.
 
+## Success Stories (`/success-stories`)
+
+Desktop 428:6716 (1440×3873), mobile 1034:26848 (390×5432.2). Built in `components/redesign/stories/`; all
+copy is in `data.ts`.
+
+- Story feed (431:270…634): pills filter and arrows page by three, 450ms. Industries end in Figma's dashed
+  "coming soon" card. Search works (Figma has no action for it).
+- **Content:** Figma writes one story (Healthcare) and leaves five "[Story title]" cards. Those hold the five
+  client videos and quotes from the old page, opening in a dialog (youtube-nocookie). Johnson and Hennings
+  have no `industry` yet, so they only show under "All". The "3min" chip says "Video".
+- Showcase (431:726…966): 5s auto-advance, 600ms, pauses on hover. Apart from Healthcare, slides use the
+  headline of their industry page rather than a made-up result. Each links to that page.
+- The Healthcare card links to the Healthcare page: there are no story pages to read yet.
+- Playwright shows YouTube embeds at 2x on a Retina Mac. Check them in real Chrome.
+
 ## Our Global Talentz (`/why-african-talents`)
 
 Desktop 365:6441 (1440×5269), mobile 1034:25781 (390×6541.2). Built in `components/redesign/global/`.
