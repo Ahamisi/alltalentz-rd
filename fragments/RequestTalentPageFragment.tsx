@@ -154,7 +154,6 @@ export default function RequestTalent() {
       industry: brief.industry && INDUSTRIES.includes(brief.industry) ? brief.industry : prev.industry,
       timeline: brief.timeline && TIMELINES.includes(brief.timeline) ? brief.timeline : prev.timeline,
       email: brief.email ?? prev.email,
-      roles: brief.roles ?? prev.roles,
     }));
   }, []);
 

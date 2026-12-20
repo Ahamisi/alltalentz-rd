@@ -1,7 +1,6 @@
 "use client";
 
-import Script from "next/script";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useFormPersist } from "@/hooks/useFormPersist";
 import {
   trackFormStart,
@@ -9,21 +8,14 @@ import {
   trackFormValidationError,
   trackLeadSubmitted,
 } from "@/utils/analytics";
-import IndustrySelect from "./IndustrySelect";
+import Captcha, { CAPTCHA, useCaptcha } from "../form/Captcha";
+import { BOX, Field } from "../form/Field";
+import Select, { INDUSTRIES } from "../form/Select";
 
 // Figma: Contact › "Form" (440:6983, 520×642; Mobile 1035:25037, 342×669). Posts to /api/enquiry, which
 // needs a reCAPTCHA token in production, so the widget (not in Figma) sits above the button there.
 
-const CAPTCHA = process.env.NODE_ENV === "production";
-const SITE_KEY = "6LcsqxIsAAAAAJqcWPOgXKPKDjB1hNVpb_sNEacQ"; // public key, tied to the live domain
 const FORM = "contact_us_enquiry";
-
-type Captcha = {
-  ready: (cb: () => void) => void;
-  render: (el: HTMLElement, o: Record<string, unknown>) => number;
-  reset: (id: number) => void;
-};
-const captchaApi = () => (window as unknown as { grecaptcha?: Captcha }).grecaptcha;
 
 // `name`, `email`, `phone`, `industry` and `message` are also the keys /api/capture-partial reads.
 const EMPTY = { name: "", email: "", phone: "", industry: "", message: "" };
@@ -31,66 +23,19 @@ type Key = keyof typeof EMPTY;
 type Errors = Partial<Record<Key | "captcha", string>>;
 const ORDER: (Key | "captcha")[] = ["name", "email", "phone", "industry", "captcha"];
 
-const BOX =
-  "w-full rounded-[10px] bg-white px-[21px] text-[16px] leading-[20px] text-[#18181B] shadow-[inset_0_0_0_1px_#E4E4E7] outline-none transition-shadow duration-200 placeholder:text-[14px] placeholder:text-[#71717A] hover:shadow-[inset_0_0_0_1px_#A1A1AA] focus:shadow-[inset_0_0_0_1.5px_#A65A08] aria-[invalid=true]:shadow-[inset_0_0_0_1.5px_#DC2626] lg:px-[15px] lg:text-[14px]";
-const LABEL = "block text-[14px] font-medium leading-[18px] text-[#18181B] lg:leading-[20px]";
-
-function Field({
-  id,
-  label,
-  error,
-  children,
-}: {
-  id: string;
-  label: string;
-  error?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="flex flex-col gap-[12px] lg:gap-[8px]">
-      <label id={`${id}-label`} htmlFor={id} className={LABEL}>
-        {label}
-      </label>
-      {children}
-      {error && (
-        <p id={`${id}-error`} className="text-[12px] leading-[16px] text-[#DC2626]">
-          {error}
-        </p>
-      )}
-    </div>
-  );
-}
-
 export default function ContactForm() {
   const [form, setForm] = useState(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const [token, setToken] = useState<string | null>(null);
+  const captcha = useCaptcha(() => setErrors((e) => ({ ...e, captcha: undefined })));
   const started = useRef(false);
   const formRef = useRef<HTMLFormElement>(null);
   const thanks = useRef<HTMLHeadingElement>(null);
-  const captchaBox = useRef<HTMLDivElement>(null);
-  const captchaId = useRef<number | null>(null);
   const { clearPersisted, onEmailBlur } = useFormPersist("contact-us", form);
 
   useEffect(() => {
     if (status === "sent") thanks.current?.focus();
   }, [status]);
-
-  // Rendered by hand: the script's own scan only runs once, so it misses client-side navigations.
-  const mountCaptcha = useCallback(() => {
-    captchaApi()?.ready(() => {
-      if (!captchaBox.current || captchaId.current !== null) return;
-      captchaId.current = captchaApi()!.render(captchaBox.current, {
-        sitekey: SITE_KEY,
-        callback: (t: string) => {
-          setToken(t);
-          setErrors((e) => ({ ...e, captcha: undefined }));
-        },
-        "expired-callback": () => setToken(null),
-      });
-    });
-  }, []);
 
   const set = (k: Key, v: string) => {
     if (!started.current) {
@@ -110,7 +55,7 @@ export default function ContactForm() {
       bad.email = "Please add a valid email address.";
     if (!form.phone.trim()) bad.phone = "Please add a phone number.";
     if (!form.industry) bad.industry = "Please choose your industry.";
-    if (CAPTCHA && !token) bad.captcha = "Please tick the box to show you’re not a robot.";
+    if (CAPTCHA && !captcha.token) bad.captcha = "Please tick the box to show you’re not a robot.";
     setErrors(bad);
     const first = ORDER.find((k) => bad[k]);
     if (first) {
@@ -123,16 +68,14 @@ export default function ContactForm() {
     const failed = (reason: string) => {
       trackFormSubmitError(FORM, reason);
       setStatus("error");
-      // A token only works once.
-      if (captchaId.current !== null) captchaApi()?.reset(captchaId.current);
-      setToken(null);
+      captcha.reset();
     };
     try {
       const { name, ...rest } = form;
       const res = await fetch("/api/enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...rest, fullName: name, recaptchaToken: token }),
+        body: JSON.stringify({ ...rest, fullName: name, recaptchaToken: captcha.token }),
       });
       if (!res.ok) return failed(`http_${res.status}`);
       trackLeadSubmitted(FORM);
@@ -228,8 +171,10 @@ export default function ContactForm() {
         />
       </Field>
       <Field id="contact-industry" label="Industry" error={errors.industry}>
-        <IndustrySelect
+        <Select
           id="contact-industry"
+          options={INDUSTRIES}
+          placeholder="Select your industry"
           value={form.industry}
           onChange={(v) => set("industry", v)}
           invalid={!!errors.industry}
@@ -244,20 +189,7 @@ export default function ContactForm() {
           className={`${BOX} block min-h-[68px] resize-none py-[24px] [field-sizing:content] lg:h-[110px] lg:resize-y lg:py-[15px] lg:[field-sizing:fixed]`}
         />
       </Field>
-      {CAPTCHA && (
-        <div id="contact-captcha" tabIndex={-1} className="outline-none">
-          <Script
-            src="https://www.google.com/recaptcha/api.js?render=explicit"
-            strategy="afterInteractive"
-            onReady={mountCaptcha}
-          />
-          {/* 304px wide; scaled to fit the narrowest phones. */}
-          <div ref={captchaBox} className="h-[78px] max-[389px]:[zoom:0.8]" />
-          {errors.captcha && (
-            <p className="mt-[6px] text-[12px] leading-[16px] text-[#DC2626]">{errors.captcha}</p>
-          )}
-        </div>
-      )}
+      <Captcha id="contact-captcha" captcha={captcha} error={errors.captcha} />
       <button
         type="submit"
         disabled={status === "sending"}

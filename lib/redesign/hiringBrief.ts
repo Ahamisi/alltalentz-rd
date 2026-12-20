@@ -2,7 +2,7 @@
 // Kept in sessionStorage so nothing personal (the email) goes into the URL.
 export const HIRING_BRIEF_KEY = "at-hiring-brief";
 
-export type HiringBrief = { industry?: string; timeline?: string; email?: string; roles?: string };
+export type HiringBrief = { industry?: string; timeline?: string; email?: string; size?: string };
 
 export function saveHiringBrief(brief: HiringBrief) {
   try {

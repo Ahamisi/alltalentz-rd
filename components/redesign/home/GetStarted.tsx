@@ -165,7 +165,7 @@ function MobileBrief() {
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    saveHiringBrief({ industry, timeline, email: email.trim() || undefined, roles: `Team size: ${size}` });
+    saveHiringBrief({ industry, timeline, email: email.trim() || undefined, size });
     router.push(ROUTES.getTalentz);
   };
 
