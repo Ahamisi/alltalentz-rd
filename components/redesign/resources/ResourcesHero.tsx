@@ -165,7 +165,7 @@ export default function ResourcesHero({ pick }: { pick: (i: Industry) => void })
           </p>
           <Link
             href={ROUTES.blog}
-            className="inline-flex h-[44px] items-center self-start rounded-full bg-white px-[24px] text-[14px] font-medium leading-[20px] text-[#17110C] transition-colors duration-200 hover:bg-[#FFE3C2] lg:mt-[32px] lg:self-center"
+            className="inline-flex h-[44px] items-center rounded-full bg-white px-[24px] text-[14px] font-medium leading-[20px] text-[#17110C] transition-colors duration-200 hover:bg-[#FFE3C2] lg:mt-[32px]"
           >
             Browse articles
           </Link>
