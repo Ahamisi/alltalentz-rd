@@ -3,12 +3,13 @@
 const cspHeader = [
   "default-src 'self'",
   // 'unsafe-inline' required for Next.js hydration scripts and inline JSON-LD; 'unsafe-eval' required by Tawk.to
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://snap.licdn.com https://embed.tawk.to https://va.tawk.to https://static.tawk.to",
+  // The /recaptcha/ paths are needed by the contact and request-talent forms, which can't submit without it
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://snap.licdn.com https://embed.tawk.to https://va.tawk.to https://static.tawk.to https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' data: https://fonts.gstatic.com",
   "img-src 'self' data: blob: https:",
-  "connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://region1.google-analytics.com https://snap.licdn.com https://www.linkedin.com https://px.ads.linkedin.com https://va.tawk.to https://embed.tawk.to wss://ws.tawk.to https://*.sanity.io wss://*.sanity.io",
-  "frame-src 'self' https://embed.tawk.to https://www.youtube.com https://www.youtube-nocookie.com",
+  "connect-src 'self' https://www.google.com/recaptcha/ https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://region1.google-analytics.com https://snap.licdn.com https://www.linkedin.com https://px.ads.linkedin.com https://va.tawk.to https://embed.tawk.to wss://ws.tawk.to https://*.sanity.io wss://*.sanity.io",
+  "frame-src 'self' https://embed.tawk.to https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/",
   "media-src 'self'",
   "worker-src blob:",
   "object-src 'none'",
