@@ -12,16 +12,17 @@ interface EnquiryBody {
   fullName: string;
   email: string;
   phone: string;
-  message: string;
+  industry?: string;
+  message?: string;
   recaptchaToken?: string | null;
 }
 
 export async function POST(req: NextRequest): Promise<NextResponse> {
   const body = (await req.json()) as EnquiryBody;
-  const { fullName, email, phone, message, recaptchaToken } = body;
+  const { fullName, email, phone, industry, message, recaptchaToken } = body;
 
-  if (!fullName?.trim() || !email?.trim() || !phone?.trim() || !message?.trim()) {
-    return NextResponse.json({ error: "All fields are required" }, { status: 400 });
+  if (!fullName?.trim() || !email?.trim() || !phone?.trim()) {
+    return NextResponse.json({ error: "Name, email and phone are required" }, { status: 400 });
   }
 
   if (RECAPTCHA_REQUIRED) {
@@ -48,7 +49,8 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     fullName: fullName.trim(),
     email: email.trim(),
     phone: phone.trim(),
-    message: message.trim(),
+    industry: industry?.trim(),
+    message: message?.trim() || "No message left.",
   });
 
   try {
