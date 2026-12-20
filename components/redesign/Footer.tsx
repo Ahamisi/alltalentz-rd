@@ -52,7 +52,7 @@ const COLUMNS: { heading: string; links: FooterLink[] }[] = [
 const tileCls =
   "flex h-[36px] w-[36px] items-center justify-center rounded-[8px] bg-white/60 text-[#18181B] shadow-[inset_0_0_0_1px_#E4E4E7] transition-colors duration-200 hover:bg-white";
 
-const SOCIAL = [
+export const SOCIAL = [
   {
     label: "All Talentz on X",
     href: "https://twitter.com/AllTalentz",
