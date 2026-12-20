@@ -1,5 +1,5 @@
-import PdpPageFragment from "@/fragments/PdpPageFragment";
+import PdpPage from "@/components/redesign/pdp/PdpPage";
 
-export default function PdpPage() {
-  return <PdpPageFragment />;
+export default function Page() {
+  return <PdpPage />;
 }

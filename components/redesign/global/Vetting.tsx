@@ -1,8 +1,8 @@
 "use client";
 
-import { useInView } from "framer-motion";
 import Image from "next/image";
-import { useRef, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
+import Play from "../Play";
 import { WaxSeal } from "../industry/parts";
 
 // Figma: Our Global Talentz › "How we vet" (1440×982; Mobile 390×1672, the same cards at 0.9).
@@ -225,17 +225,6 @@ function Card({ i }: { i: number }) {
         <s.Art />
       </div>
     </article>
-  );
-}
-
-// Starts its animations in view and pauses them off screen.
-function Play({ amount, children, ...p }: { amount: number } & React.ComponentProps<"div">) {
-  const ref = useRef<HTMLDivElement>(null);
-  const on = useInView(ref, { amount });
-  return (
-    <div ref={ref} data-play={on} {...p}>
-      {children}
-    </div>
   );
 }
 

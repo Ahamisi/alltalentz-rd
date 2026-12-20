@@ -397,4 +397,22 @@ Desktop 454:7637 (1440×4691), mobile 1036:25440 (390×5608.5). Built in `compon
 
 **Figma timelines.** Clipboard captures include them: `KEYFRAME_TRACK` / `KEYFRAME` nodes, linked from each layer's
 `parameterConsumptionMap`, times in microseconds. Keyframes at time 0 have no `timelinePosition`. Only Get
-Talentz and Global Talentz have one so far. The pages built from the REST API (Home to Company) haven't been checked for timelines.
+Talentz, Global Talentz and PDP have one so far. The pages built from the REST API (Home to Company) haven't been checked for timelines.
+
+## PDP (`/professional-development-programme`)
+
+Desktop 461:7760 (1440×6323, exact), mobile 1036:26087 (390×8983; ours is 8886, mostly because the Highlights heading
+takes three lines, not four). Built in `components/redesign/pdp/`.
+
+- "4 easy steps" runs Figma's timeline: keyframes `pd-*` in globals.css, values in `Steps.tsx`. Each card has its own
+  `Play` (`components/redesign/Play.tsx`, shared with Global Talentz), so it also starts on short landscape screens.
+- Figma has no hero motion: the cards rise in and lift on hover.
+- **Applications are closed**, as on the previous page, so every Apply button opens that message (`Dialogs.tsx`). In
+  Figma they go to Contact. To reopen, change `Open which="apply"` to a link.
+- "What is PDP" and the round play button show the previous page's five participant interviews.
+- FAQ answers 2, 3 and 5 are placeholders in Figma; ours come from the previous page (`data.ts`). To be confirmed.
+- "Words from past participants" has client quotes in Figma, not participant ones. To be decided.
+- Moved from Figma: the hero's left column is 20px higher (it was cut off), the group photo shows the faces, the
+  recording bars clear the timer, and all four mobile photos fill the width.
+- White text on the pale end of the orange background is hard to read (as in Figma). To be decided.
+- No lead popup: it asks for hiring enquiries.
