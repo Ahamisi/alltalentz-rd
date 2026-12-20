@@ -221,6 +221,23 @@ Figma: Desktop 293:3938 (1440×5745), Mobile 1032:26291 (390×7499.5). Content i
 
 All six industry pages are now on the shared `IndustryPage`.
 
+## Our Global Talentz (`/why-african-talents`)
+
+Desktop 365:6441 (1440×5269), mobile 1034:25781 (390×6541.2). Built in `components/redesign/global/`.
+
+- Hero: the prints drop in one by one and straighten on hover (Figma has no motion here). Four repeats
+  outside the 1440 frame carry the back row to the edges of wide windows.
+- How we vet: the cards fan out from behind the middle one, then each plays once ("Screened" pops, the test
+  bars count up, the seal stamps, the tick draws). Mobile reuses them at zoom 0.9, smaller below 390px.
+- Meet the talent: "Talent profile stack" (369:2…172), 4s auto-advance and 0.6s in-out-cubic as in Figma.
+  Pauses on hover and focus. **Figma only has Louis Plaine; the other three are "[Talent name]"
+  placeholders.** They show in dev, and `draft` keeps them out of production. Fill them in at the top of
+  `Talent.tsx`. With one profile the arrows, dots and auto-advance are hidden.
+- Trained on: scrolling draws the arc in orange and lights each topic (Figma is static, 01 lit).
+- The mobile "How we vet" eyebrow is centred; Figma left-aligns it over a centred heading.
+- Reduced motion uses `<MotionConfig reducedMotion="user">`. Branching `initial` on `useReducedMotion()`
+  causes a hydration mismatch.
+
 ## Company (`/about-us`)
 
 Desktop 345:6026 (1440×5446.8), mobile 1034:25406 (390×4681.2). Built in `components/redesign/company/`.
