@@ -347,3 +347,17 @@ New route: the nav's "Resources" used to open `/blog`, which is kept for the Blo
 - Posts whose slug has a space or slash are skipped because their pages 404.
 - Hero cards: Figma has no motion or links. They deal out on load, lift on hover, and set the industry filter.
 - Newsletter form goes to blog.alltalentz.com/subscribe, like the footer form.
+
+## Blog (`/blog`)
+
+Desktop 450:7238 (1440×3509), mobile 1035:25461 (390×5210.2). Built in `components/redesign/blog/`.
+
+- Real posts from Sanity (`posts.ts`, sharing helpers with `resources/feed.ts`). The lead is the newest post marked
+  featured; cards are the newest six. Row heights follow the longest headline, so the page height varies.
+- "Load more" is a link to `?page=n`, which shows the first n × 6 cards. It works without JavaScript, keeps old
+  `?page=` links alive and lets search engines reach older posts.
+- `?category=` (used by the tags on article pages) and `?search=` still work, with a line showing the filter and a
+  "Show all" link. The old page's search box, category pills and sort menu aren't in Figma, so they're gone.
+- Mobile: the "Blog" chip sits above the heading and "Load more" below the posts, as on desktop.
+- The lead's second chip is the date (Figma has a second category; most posts only have one).
+- Article pages (`/blog/[slug]`) have no Figma design and still use the old look.

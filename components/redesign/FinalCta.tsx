@@ -7,9 +7,10 @@ import { ROUTES } from "@/lib/redesign/routes";
 
 const AVATARS = [1, 2, 3, 4].map((i) => `/redesign/cta/avatar-${i}.webp`);
 
-export default function FinalCta() {
+// white: Blog has the section on white on desktop.
+export default function FinalCta({ white = false }: { white?: boolean }) {
   return (
-    <section className="bg-[#FAFAFA]">
+    <section className={`bg-[#FAFAFA] ${white ? "lg:bg-white" : ""}`}>
       {/* Figma: Home · Mobile › Final CTA (1027:23226). 390×432. */}
       <div className="px-[16px] py-[40px] lg:hidden">
         <div className="relative flex flex-col items-center gap-[20px] overflow-hidden rounded-[28px] bg-[#FFFCF8] px-[24px] py-[48px] text-center">
