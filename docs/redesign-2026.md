@@ -361,3 +361,18 @@ Desktop 450:7238 (1440×3509), mobile 1035:25461 (390×5210.2). Built in `compon
 - Mobile: the "Blog" chip sits above the heading and "Load more" below the posts, as on desktop.
 - The lead's second chip is the date (Figma has a second category; most posts only have one).
 - Article pages (`/blog/[slug]`) have no Figma design and still use the old look.
+
+## FAQ (`/faq`)
+
+Desktop 452:7381 (1440×3260), mobile 1035:25644 (390×3656.2). Built in `components/redesign/faq/`; questions are in
+`data.ts`, which also feeds the FAQPage schema in `app/faq/layout.tsx`.
+
+- Figma has 11 questions. The 13 others from the previous page are marked `more`: they show after "Read all FAQ", in
+  a topic, or in a search. Where the two overlapped, Figma's answer is used.
+- Figma's hybrid answer is a "[Answer to confirm]" placeholder; the Our Solutions answer is used instead.
+- The sidebar stays in view while scrolling on desktop if the window is at least 780px tall.
+- The lines between topics reach the frame edge (in Figma they stop 60px short).
+
+Mobile text sizes: clipboard captures report the desktop type size even where Figma's Mobile mode overrides it.
+If a text box's height isn't a multiple of its line height, use the smaller step (40/48 → 28/36, 32/40 → 24/32,
+20/28 → 16/24).

@@ -110,7 +110,7 @@ function Card({ p }: { p: Post }) {
         </span>
       </span>
       <span className="flex flex-col gap-[8px] px-[8px] pt-[18px]">
-        <h3 className="text-[20px] font-semibold leading-[28px] text-white">{p.title}</h3>
+        <h3 className="text-[16px] font-semibold leading-[24px] text-white lg:text-[20px] lg:leading-[28px]">{p.title}</h3>
         <span className="line-clamp-3 text-[14px] leading-[20px] text-white/[0.55]">
           {p.summary}
         </span>

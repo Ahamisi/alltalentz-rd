@@ -56,7 +56,7 @@ export default function SolutionsFaq() {
   return (
     <section aria-labelledby="sol-faq" className="bg-white">
       <div className="flex flex-col gap-[24px] px-[24px] py-[48px] lg:hidden">
-        <h2 className="text-[40px] font-semibold leading-[48px] tracking-[-0.4px] text-[#18181B]">Frequently asked questions</h2>
+        <h2 className="text-[28px] font-semibold leading-[36px] tracking-[-0.28px] text-[#18181B]">Frequently asked questions</h2>
         <div className="flex min-h-[414px] flex-col gap-[12px]">{list(true)}</div>
         <SeeAll />
       </div>

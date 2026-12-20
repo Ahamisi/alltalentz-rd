@@ -1,5 +1,5 @@
-import FaqPageFragment from "@/fragments/FaqPageFragment";
+import FaqPage from "@/components/redesign/faq/FaqPage";
 
-export default function FaqPage() {
-  return <FaqPageFragment />;
+export default function Page() {
+  return <FaqPage />;
 }
