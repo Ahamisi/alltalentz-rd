@@ -1,5 +1,5 @@
-import SuccessStoriesPageFragment from "@/fragments/SuccessStoriesPageFragment";
+import StoriesPage from "@/components/redesign/stories/StoriesPage";
 
 export default function SuccessStoriesPage() {
-  return <SuccessStoriesPageFragment />;
+  return <StoriesPage />;
 }
