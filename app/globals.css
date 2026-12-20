@@ -573,3 +573,15 @@ html.lenis {
 @keyframes co-flag { 0%, 100% { transform: skewY(0deg) scaleX(1); } 50% { transform: skewY(-4deg) scaleX(0.94); } }
 .co-flag { animation: co-flag 1.6s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .co-flag { animation: none; } }
+
+/* Get Talentz hero: Figma's motion timeline (454:7637). Text and cards fade and rise in, then each card
+   floats on its own period and the "+" pulses every 3s. --d delay, --y rise, --r rise time, --f float,
+   --p half period, --fd float delay. */
+@keyframes gt-fade { from { opacity: 0; } }
+@keyframes gt-rise { from { translate: 0 var(--y, 24px); } }
+@keyframes gt-float { to { translate: 0 var(--f); } }
+@keyframes gt-pulse { 0%, 33.33%, 100% { scale: 1; } 13.33% { scale: 1.12; } }
+.gt-in { animation: gt-fade 0.6s cubic-bezier(0, 0, 0.58, 1) var(--d) both, gt-rise var(--r, 0.7s) cubic-bezier(0, 0, 0.58, 1) var(--d) both; }
+.gt-float { animation: gt-float var(--p) cubic-bezier(0.42, 0, 0.58, 1) var(--fd) infinite alternate; }
+.gt-pulse { animation: gt-pulse 3s cubic-bezier(0.42, 0, 0.58, 1) 2s infinite; }
+@media (prefers-reduced-motion: reduce) { .gt-in, .gt-float, .gt-pulse { animation: none; } }

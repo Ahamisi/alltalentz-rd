@@ -376,3 +376,23 @@ Desktop 452:7381 (1440×3260), mobile 1035:25644 (390×3656.2). Built in `compon
 Mobile text sizes: clipboard captures report the desktop type size even where Figma's Mobile mode overrides it.
 If a text box's height isn't a multiple of its line height, use the smaller step (40/48 → 28/36, 32/40 → 24/32,
 20/28 → 16/24).
+
+## Get Talentz (`/request-talent`)
+
+Desktop 454:7637 (1440×4691), mobile 1036:25440 (390×5608.5). Built in `components/redesign/get-talentz/`.
+
+- Hero motion is Figma's own timeline (keyframes on the frame, not prototype links): text and cards rise in, each card
+  floats on its own period, the "+" pulses every 3s. Values are in `Hero.tsx`, keyframes `gt-*` in globals.css. The
+  mobile frame has no timeline, so the row only fades in.
+- The form posts to `/api/contact` as before and now also sends company, number of professionals and notes. Unlike the
+  previous page it shows an error when sending fails, not a thank-you. The selects start empty (Figma shows them
+  filled in), optional fields are labelled, and "Other" asks for the industry.
+- `components/redesign/form/` (Field, Select, Captcha) is shared with Contact.
+- The home page's short form hands over industry, team size, timeline and email (`lib/redesign/hiringBrief.ts`).
+- "Call us" and "Book a call" keep the previous page's phone and Calendly links (Contact in the prototype).
+- The "Prefer to talk first" band is centred in its section; Figma has it on the top edge on desktop.
+- The previous page's "What happens next" steps aren't in Figma. No lead popup here, as on Contact.
+
+**Figma timelines.** Clipboard captures include them: `KEYFRAME_TRACK` / `KEYFRAME` nodes, linked from each layer's
+`parameterConsumptionMap`, times in microseconds. Global Talentz (365:6441) has one on "How we vet" that the current
+build doesn't follow. The pages built from the REST API (Home to Company) haven't been checked for timelines.

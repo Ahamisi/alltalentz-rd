@@ -15,8 +15,10 @@ export const INDUSTRIES = [
   "Other",
 ];
 
-export default function IndustrySelect({
+export default function Select({
   id,
+  options,
+  placeholder,
   value,
   onChange,
   className,
@@ -24,6 +26,8 @@ export default function IndustrySelect({
   describedBy,
 }: {
   id: string;
+  options: string[];
+  placeholder: string;
   value: string;
   onChange: (v: string) => void;
   className: string;
@@ -44,16 +48,16 @@ export default function IndustrySelect({
   }, [open]);
 
   const show = () => {
-    setAt(Math.max(0, INDUSTRIES.indexOf(value)));
+    setAt(Math.max(0, options.indexOf(value)));
     setOpen(true);
   };
   const pick = (i: number) => {
-    onChange(INDUSTRIES[i]);
+    onChange(options[i]);
     setOpen(false);
   };
 
   const onKeyDown = (e: React.KeyboardEvent) => {
-    const last = INDUSTRIES.length - 1;
+    const last = options.length - 1;
     if (e.key === "Tab") {
       if (open) pick(at);
       return;
@@ -77,7 +81,7 @@ export default function IndustrySelect({
       const t = typed.current;
       t.text = Date.now() - t.time > 600 ? e.key : t.text + e.key;
       t.time = Date.now();
-      const i = INDUSTRIES.findIndex((o) => o.toLowerCase().startsWith(t.text.toLowerCase()));
+      const i = options.findIndex((o) => o.toLowerCase().startsWith(t.text.toLowerCase()));
       if (i < 0) return;
       setOpen(true);
       setAt(i);
@@ -102,7 +106,7 @@ export default function IndustrySelect({
         onBlur={() => setOpen(false)}
         className={`flex items-center justify-between text-left ${open ? "shadow-[inset_0_0_0_1.5px_#A65A08]" : ""} ${className}`}
       >
-        <span className={value ? "" : "text-[14px] text-[#71717A]"}>{value || "Select your industry"}</span>
+        <span className={value ? "" : "text-[14px] text-[#71717A]"}>{value || placeholder}</span>
         <svg
           width="14"
           height="8"
@@ -124,7 +128,7 @@ export default function IndustrySelect({
         aria-labelledby={`${id}-label`}
         className={`absolute inset-x-0 top-full z-20 mt-[8px] flex origin-top flex-col gap-[2px] rounded-[12px] border border-[#F4F4F5] bg-white p-[6px] shadow-[0_12px_28px_rgba(77,38,0,0.12)] transition-[opacity,transform,visibility] duration-200 ease-figma-in-out motion-reduce:transition-none ${open ? "" : "invisible -translate-y-[6px] opacity-0"}`}
       >
-        {INDUSTRIES.map((o, i) => (
+        {options.map((o, i) => (
           <li
             key={o}
             id={`${list}-${i}`}
