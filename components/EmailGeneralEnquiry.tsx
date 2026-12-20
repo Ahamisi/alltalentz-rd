@@ -5,10 +5,17 @@ interface EmailGeneralEnquiryProps {
   name: string;
   email: string;
   phone: string;
+  industry?: string;
   message: string;
 }
 
-export const EmailGeneralEnquiry = ({ name, email, phone, message }: EmailGeneralEnquiryProps) => {
+export const EmailGeneralEnquiry = ({
+  name,
+  email,
+  phone,
+  industry,
+  message,
+}: EmailGeneralEnquiryProps) => {
   return (
     <Html>
       <Head />
@@ -26,6 +33,12 @@ export const EmailGeneralEnquiry = ({ name, email, phone, message }: EmailGenera
               <span className="font-bold">Email:</span> {email}
               <br />
               <span className="font-bold">Phone:</span> {phone}
+              {industry && (
+                <>
+                  <br />
+                  <span className="font-bold">Industry:</span> {industry}
+                </>
+              )}
             </Text>
             <Text className="text-[14px] leading-[24px] text-black">
               <span className="font-bold">Message:</span>

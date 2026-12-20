@@ -45,6 +45,7 @@ interface GeneralEnquiryEmailProps {
   fullName: string;
   email: string;
   phone: string;
+  industry?: string;
   message: string;
 }
 
@@ -54,6 +55,7 @@ export async function renderGeneralEnquiryEmail(props: GeneralEnquiryEmailProps)
       name={props.fullName}
       email={props.email}
       phone={props.phone}
+      industry={props.industry}
       message={props.message}
     />
   );

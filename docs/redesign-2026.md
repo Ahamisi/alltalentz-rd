@@ -319,3 +319,18 @@ Desktop 302:18779 (1440×5075), mobile 1032:27535 (390×7112.7). Built in `compo
 (label and detail stacked left, chip right, 54px each; title and filter chip share the header line) instead
 of Figma's ~120px stacked rows. Asked for on 2026-12-16 since the card is decorative. The section drops from
 1296 to about 950 tall, so mobile pages run about 346px shorter than their Figma frames.
+
+## Contact (`/contact-us`)
+
+Desktop 440:6909 (1440×3117), mobile 1035:24993 (390×3099). Built in `components/redesign/contact/`.
+
+- One responsive block rather than separate mobile and desktop markup, so the form exists only once.
+- Form posts to `/api/enquiry` (email to the BD team). Industry is new and required; message is now optional.
+  Errors, sending, failed and thank-you states aren't in Figma.
+- Industry select (442:2 and states): keyboard-usable combobox, 200ms.
+- reCAPTCHA: production only, above the button, not in Figma. The form grows 96px there. The CSP has to allow
+  `google.com/recaptcha/` and `gstatic.com/recaptcha/`; without it the widget never loads and nothing can be sent.
+- Kept from the old page: the line saying we may save progress (`useFormPersist` sends partial details to HubSpot).
+  It adds 48px on mobile.
+- No lead popup on this page.
+- Testing: submitting on localhost fires real GA4/Ads events. Block those hosts as well as the form endpoints.
