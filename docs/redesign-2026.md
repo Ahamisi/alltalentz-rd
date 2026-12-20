@@ -242,15 +242,17 @@ Desktop 365:6441 (1440×5269), mobile 1034:25781 (390×6541.2). Built in `compon
 
 - Hero: the prints drop in one by one and straighten on hover (Figma has no motion here). Four repeats
   outside the 1440 frame carry the back row to the edges of wide windows.
-- How we vet: the cards fan out from behind the middle one, then each plays once ("Screened" pops, the test
-  bars count up, the seal stamps, the tick draws). Mobile reuses them at zoom 0.9, smaller below 390px.
+- How we vet: follows the frame's timeline. The cards rise in, then a 4s loop: "Screened" pulses, the test bars
+  fill and empty, the seal stamps, the "Ready to place" card slides in with its tick. `gv-*` keyframes in
+  globals.css, paused off screen (`data-play`). Mobile reuses the cards at zoom 0.9, smaller below 390px.
 - Meet the talent: "Talent profile stack" (369:2…172), 4s auto-advance and 0.6s in-out-cubic as in Figma.
   Pauses on hover and focus. **Figma only has Louis Plaine; the other three are "[Talent name]"
   placeholders.** They show in dev, and `draft` keeps them out of production. Fill them in at the top of
   `Talent.tsx`. With one profile the arrows, dots and auto-advance are hidden.
-- Trained on: scrolling draws the arc in orange and lights each topic (Figma is static, 01 lit).
+- Trained on: also on the timeline. Topics slide in, the illustration floats, the orange highlight moves 01 to 04
+  every 10s. The circle's border changes with it (Figma leaves 01 without one, so it would vanish when white).
 - The mobile "How we vet" eyebrow is centred; Figma left-aligns it over a centred heading.
-- Reduced motion uses `<MotionConfig reducedMotion="user">`. Branching `initial` on `useReducedMotion()`
+- The hero's reduced motion uses `<MotionConfig reducedMotion="user">`. Branching `initial` on `useReducedMotion()`
   causes a hydration mismatch.
 
 ## Company (`/about-us`)
@@ -394,5 +396,5 @@ Desktop 454:7637 (1440×4691), mobile 1036:25440 (390×5608.5). Built in `compon
 - The previous page's "What happens next" steps aren't in Figma. No lead popup here, as on Contact.
 
 **Figma timelines.** Clipboard captures include them: `KEYFRAME_TRACK` / `KEYFRAME` nodes, linked from each layer's
-`parameterConsumptionMap`, times in microseconds. Global Talentz (365:6441) has one on "How we vet" that the current
-build doesn't follow. The pages built from the REST API (Home to Company) haven't been checked for timelines.
+`parameterConsumptionMap`, times in microseconds. Keyframes at time 0 have no `timelinePosition`. Only Get
+Talentz and Global Talentz have one so far. The pages built from the REST API (Home to Company) haven't been checked for timelines.

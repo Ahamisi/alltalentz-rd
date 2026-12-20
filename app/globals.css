@@ -585,3 +585,29 @@ html.lenis {
 .gt-float { animation: gt-float var(--p) cubic-bezier(0.42, 0, 0.58, 1) var(--fd) infinite alternate; }
 .gt-pulse { animation: gt-pulse 3s cubic-bezier(0.42, 0, 0.58, 1) 2s infinite; }
 @media (prefers-reduced-motion: reduce) { .gt-in, .gt-float, .gt-pulse { animation: none; } }
+
+/* Our Global Talentz: Figma's motion timeline (365:6441), "How we vet" (4s loop) and "Trained on" (10s loop).
+   [data-play="false"] holds everything, at the start before it is first seen and wherever it is off screen. */
+@keyframes gv-pulse { 0%, 15%, 100% { scale: 1; } 6.25% { scale: 1.12; animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1); } }
+@keyframes gv-bar { 0%, 95%, 100% { translate: -99.5% 0; } 30%, 85% { translate: 0 0; } }
+@keyframes gv-pct { 0%, 22.5%, 90%, 100% { opacity: 0; } 30%, 85% { opacity: 1; } }
+@keyframes gv-seal-in { to { scale: 0.6; } }
+@keyframes gv-seal { 0% { scale: 0.6; animation-timing-function: cubic-bezier(0.45, 1.45, 0.8, 1); } 12.5% { scale: 1; } 100% { scale: 0.6; } }
+@keyframes gv-talent-fade { 0%, 85%, 100% { opacity: 0; } 12.5% { opacity: 1; } 75% { opacity: 1; animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1); } }
+@keyframes gv-talent-x { 0%, 100% { translate: 30px 0; } 15% { translate: 0 0; } 75% { translate: 0 0; animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1); } 85% { translate: 20px 0; } }
+@keyframes gv-tick { 0%, 65%, 100% { stroke-dashoffset: 1.2; } 10%, 62.5% { stroke-dashoffset: 0; } }
+@keyframes gv-slide { from { translate: 30px 0; } }
+@keyframes gv-lit { 0%, 50%, 100% { background-color: #fff; border-color: rgba(90, 42, 26, 0.6); } 25% { background-color: #f99621; border-color: #f99621; } }
+@keyframes gv-lit-first { 0%, 100% { background-color: #f99621; border-color: #f99621; } 25%, 75% { background-color: #fff; border-color: rgba(90, 42, 26, 0.6); } }
+.gv-tick { stroke-dasharray: 1 2; }
+.gv-pulse { animation: gv-pulse 4s cubic-bezier(0, 0, 0.58, 1) 1.6s infinite; }
+.gv-bar { animation: gv-bar 4s cubic-bezier(0.42, 0, 0.58, 1) 1s infinite backwards; }
+.gv-pct { animation: gv-pct 4s cubic-bezier(0, 0, 0.58, 1) 1s infinite backwards; }
+.gv-seal { animation: gv-seal-in 1.2s cubic-bezier(0.5, 0, 0.5, 1), gv-seal 4s cubic-bezier(0.5, 0, 0.5, 1) 1.2s infinite; }
+.gv-talent { animation: gv-talent-fade 4s cubic-bezier(0, 0, 0.58, 1) 1.7s infinite backwards, gv-talent-x 4s cubic-bezier(0, 0, 0.58, 1) 1.7s infinite backwards; }
+.gv-tick { animation: gv-tick 4s cubic-bezier(0, 0, 0.58, 1) 2.2s infinite backwards; }
+.gv-slide { animation: gt-fade 0.6s cubic-bezier(0, 0, 0.58, 1) var(--d) both, gv-slide 0.7s cubic-bezier(0, 0, 0.58, 1) var(--d) both; }
+.gv-lit { animation: gv-lit 10s cubic-bezier(0.42, 0, 0.58, 1) var(--d) infinite; }
+.gv-lit-first { animation: gv-lit-first 10s cubic-bezier(0.42, 0, 0.58, 1) var(--d) infinite; }
+[data-play="false"] :is([class*="gt-"], [class*="gv-"]) { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { :is(.gv-pulse, .gv-bar, .gv-pct, .gv-seal, .gv-talent, .gv-tick, .gv-slide, .gv-lit, .gv-lit-first) { animation: none; } }

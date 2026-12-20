@@ -1,11 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useRef, type CSSProperties } from "react";
+import { useInView } from "framer-motion";
 
 // Figma: Our Global Talentz › "Trained on" (1440×860; Mobile 390×1252). Four topics sit on a 900px
-// radius arc. Figma shows the first one lit; scrolling through the section draws the arc in orange
-// and lights each topic as it passes the middle of the screen.
+// radius arc. On Figma's timeline the topics slide in, the photo floats and the orange highlight moves from
+// 01 to 04 every 10s ("gv-" keyframes in globals.css). Paused off screen.
 
 const TOPICS = [
   {
@@ -35,14 +36,15 @@ const TOPICS = [
 ];
 // The visible part of the circle centred at (-220, 440).
 const ARC = "M565.1 0A900 900 0 0 1 576 860";
-const LINE = 0.6; // share of the viewport height where a topic lights up
 
-function Num({ i, on }: { i: number; on: boolean }) {
+const vars = (v: Record<string, string>) => v as CSSProperties;
+
+function Num({ i }: { i: number }) {
   return (
     <span
-      data-topic
       aria-hidden
-      className={`flex h-[56px] w-[56px] shrink-0 items-center justify-center rounded-full border-[1.2px] text-[20px] leading-[26px] text-[#18181B] transition-colors duration-500 ${on ? "border-[#F99621] bg-[#F99621]" : "border-[#5A2A1A]/60 bg-white"}`}
+      style={vars({ "--d": `${i ? 1.6 + (i - 1) * 2.5 : 1.6}s` })}
+      className={`flex h-[56px] w-[56px] shrink-0 items-center justify-center rounded-full border-[1.2px] text-[20px] leading-[26px] text-[#18181B] ${i ? "gv-lit border-[#5A2A1A]/60 bg-white" : "gv-lit-first border-[#F99621] bg-[#F99621]"}`}
     >
       0{i + 1}
     </span>
@@ -56,47 +58,9 @@ const Title = ({ t }: { t: string[] }) => (
   </>
 );
 
-// The last topic whose number has passed the line; the arc is drawn up to the line itself.
-function useScrolledTopic() {
-  const box = useRef<HTMLDivElement>(null);
-  const arc = useRef<SVGPathElement>(null);
-  const [at, setAt] = useState(0);
-  useEffect(() => {
-    let raf = 0;
-    const read = () => {
-      raf = 0;
-      const el = box.current;
-      if (!el || !el.offsetParent) return; // the hidden breakpoint
-      const line = innerHeight * LINE;
-      let now = 0;
-      el.querySelectorAll("[data-topic]").forEach((n, i) => {
-        const r = n.getBoundingClientRect();
-        if (r.top + r.height / 2 <= line) now = i;
-      });
-      setAt(now);
-      const r = el.getBoundingClientRect();
-      const k = Math.min(1, Math.max(0, (line - r.top) / r.height));
-      arc.current?.style.setProperty("stroke-dashoffset", String(1 - k));
-    };
-    const queue = () => {
-      raf ||= requestAnimationFrame(read);
-    };
-    read();
-    addEventListener("scroll", queue, { passive: true });
-    addEventListener("resize", queue);
-    return () => {
-      cancelAnimationFrame(raf);
-      removeEventListener("scroll", queue);
-      removeEventListener("resize", queue);
-    };
-  }, []);
-  return { box, arc, at };
-}
-
 function Mobile() {
-  const { box, at } = useScrolledTopic();
   return (
-    <div ref={box} className="relative flex flex-col gap-[16px] px-[24px] py-[48px]">
+    <div className="relative flex flex-col gap-[16px] px-[24px] py-[48px]">
       <span
         aria-hidden
         className="pointer-events-none absolute inset-0 border-x border-[#5A2A1A]/[0.12]"
@@ -120,7 +84,7 @@ function Mobile() {
       <ol className="flex flex-col gap-[16px]">
         {TOPICS.map((s, i) => (
           <li key={s.d} className="flex flex-col gap-[16px]">
-            <Num i={i} on={i === at} />
+            <Num i={i} />
             <h3 className="text-[22px] leading-[29px] text-[#18181B]">
               <Title t={s.t} />
             </h3>
@@ -133,9 +97,8 @@ function Mobile() {
 }
 
 function Desktop() {
-  const { box, arc, at } = useScrolledTopic();
   return (
-    <div ref={box} className="absolute inset-y-0 left-1/2 w-[1440px] -translate-x-1/2">
+    <div className="absolute inset-y-0 left-1/2 w-[1440px] -translate-x-1/2">
       <span
         aria-hidden
         className="absolute inset-y-0 left-[64px] w-[1312px] border-x border-[#5A2A1A]/[0.12]"
@@ -156,7 +119,8 @@ function Desktop() {
         width={840}
         height={840}
         sizes="420px"
-        className="absolute left-[180px] top-[380px] h-[420px] w-[420px] object-contain"
+        className="gt-float absolute left-[180px] top-[380px] h-[420px] w-[420px] object-contain"
+        style={vars({ "--f": "-10px", "--p": "2.5s", "--fd": "1s" })}
       />
       <svg
         width="720"
@@ -167,20 +131,15 @@ function Desktop() {
         aria-hidden
       >
         <path d={ARC} stroke="#5A2A1A" strokeOpacity="0.35" strokeWidth="1.2" />
-        <path
-          ref={arc}
-          d={ARC}
-          stroke="#F99621"
-          strokeWidth="2"
-          pathLength={1}
-          strokeDasharray="1 1"
-          strokeDashoffset={1}
-        />
       </svg>
       <ol>
         {TOPICS.map((s, i) => (
-          <li key={s.d} className="absolute" style={{ left: s.x, top: s.y }}>
-            <Num i={i} on={i === at} />
+          <li
+            key={s.d}
+            className="gv-slide absolute"
+            style={{ left: s.x, top: s.y, ...vars({ "--d": `${0.2 + i * 0.15}s` }) }}
+          >
+            <Num i={i} />
             <h3 className="absolute left-[84px] top-[-2px] whitespace-nowrap text-[24px] leading-[31px] text-[#18181B]">
               {s.t.join("")}
             </h3>
@@ -195,8 +154,15 @@ function Desktop() {
 }
 
 export default function TrainedOn() {
+  const ref = useRef<HTMLElement>(null);
+  const on = useInView(ref, { amount: 0.2 });
   return (
-    <section aria-labelledby="gt-trained" className="relative overflow-hidden bg-white">
+    <section
+      ref={ref}
+      data-play={on}
+      aria-labelledby="gt-trained"
+      className="relative overflow-hidden bg-white"
+    >
       <div className="lg:hidden">
         <Mobile />
       </div>
