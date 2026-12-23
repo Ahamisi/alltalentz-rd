@@ -2,19 +2,52 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import Play from "@/components/redesign/Play";
 
-// Figma: Company › "Leadership Team" (1440×1049.8; Mobile 390×649). One leader is shown large and
-// the others as narrow strips beside them. Here the strips are buttons: the row steps to the next
-// leader every few seconds while on screen (paused on hover or focus), or on click.
-// The Figma photos are stock placeholders, so the team's real photos and roles are used.
+// Figma: Company › "Leadership Team" (1440×1049.8; Mobile 390×649). One leader is shown large with the
+// next four as narrow grey strips. As in Figma's motion timeline the slots stay put and rise in once, and
+// the people crossfade through them (0.6s) every few seconds while on screen, paused on hover or focus.
+// Clicking a strip brings that person to the front. Figma holds 2.6s, but its text never changes; ours
+// does, so STEP_MS leaves time to read it. Figma's photos are stock, so the team's real ones are used.
 
+// `face` is the x of the face in the 326px photo, so the 93px strips centre on it.
 const LEADERS = [
-  { name: "Sadiq Isu", role: "Founder/CEO", img: "sadiq-isu.webp", bio: "Restoration industry veteran turned outsourcing leader, built on 20+ years of experience." },
-  { name: "Abdul Isu", role: "Chairman/Co-Founder", img: "abdul.jpg", bio: "Global business leader with roots in corporate America, venture capital and the sciences." },
-  { name: "Thompson Opurum", role: "Director, Operations", img: "tommy.webp", bio: "PMP-certified operator with 15+ years across projects, logistics and supply chain." },
-  { name: "Gina Isu", role: "Director of Marketing", img: "gina-isu.webp", bio: "Lifelong entrepreneur shaping how All Talentz shows up for the businesses it serves." },
-  { name: "Michael Nwoseh", role: "Business and Digital Solutions Director", img: "michael.webp", bio: "Growth strategist with over a decade of moving businesses to their next stage." },
+  {
+    name: "Sadiq Isu",
+    role: "Founder/CEO",
+    img: "sadiq-isu.webp",
+    face: 150,
+    bio: "Restoration industry veteran turned outsourcing leader, built on 20+ years of experience.",
+  },
+  {
+    name: "Abdul Isu",
+    role: "Chairman/Co-Founder",
+    img: "abdul.jpg",
+    face: 170,
+    bio: "Global business leader with roots in corporate America, venture capital and the sciences.",
+  },
+  {
+    name: "Thompson Opurum",
+    role: "Director, Operations",
+    img: "tommy.webp",
+    face: 174,
+    bio: "PMP-certified operator with 15+ years across projects, logistics and supply chain.",
+  },
+  {
+    name: "Gina Isu",
+    role: "Director of Marketing",
+    img: "gina-isu.webp",
+    face: 163,
+    bio: "Lifelong entrepreneur shaping how All Talentz shows up for the businesses it serves.",
+  },
+  {
+    name: "Michael Nwoseh",
+    role: "Business and Digital Solutions Director",
+    img: "michael.webp",
+    face: 163,
+    bio: "Growth strategist with over a decade of moving businesses to their next stage.",
+  },
 ];
 const src = (f: string) => `/redesign-25/teams/${f}`;
 const STEP_MS = 5000;
@@ -29,7 +62,8 @@ function useRotation(box: React.RefObject<HTMLElement | null>) {
     let id = 0;
     const io = new IntersectionObserver(([e]) => {
       window.clearInterval(id);
-      if (e.isIntersecting) id = window.setInterval(() => setActive((a) => (a + 1) % LEADERS.length), STEP_MS);
+      if (e.isIntersecting)
+        id = window.setInterval(() => setActive((a) => (a + 1) % LEADERS.length), STEP_MS);
     });
     io.observe(box.current!);
     return () => {
@@ -55,13 +89,23 @@ function Bio({ i, mobile }: { i: number; mobile?: boolean }) {
       >
         <h3
           className={`font-medium text-[#18181B] ${
-            mobile ? "text-[31px] leading-[39px] tracking-[-1.55px]" : "text-[43px] leading-[73.7px] tracking-[-2.15px]"
+            mobile
+              ? "text-[31px] leading-[39px] tracking-[-1.55px]"
+              : "text-[43px] leading-[73.7px] tracking-[-2.15px]"
           }`}
         >
           {l.name}
         </h3>
-        <p className={`text-[16.1px] font-medium leading-[21px] text-[#71717A] ${mobile ? "" : "mt-[16.1px]"}`}>{l.role}</p>
-        <p className={`text-[18.8px] font-medium leading-[24px] text-[#71717A] ${mobile ? "min-h-[72px]" : "mt-[16.1px] w-[393px]"}`}>{l.bio}</p>
+        <p
+          className={`text-[16.1px] font-medium leading-[21px] text-[#71717A] ${mobile ? "" : "mt-[16.1px]"}`}
+        >
+          {l.role}
+        </p>
+        <p
+          className={`text-[18.8px] font-medium leading-[24px] text-[#71717A] ${mobile ? "min-h-[72px]" : "mt-[16.1px] w-[393px]"}`}
+        >
+          {l.bio}
+        </p>
       </motion.div>
     </AnimatePresence>
   );
@@ -71,9 +115,18 @@ function Desktop() {
   const box = useRef<HTMLDivElement>(null);
   const { active, setActive, setPaused } = useRotation(box);
   return (
-    <div ref={box} className="absolute left-[79.8px] top-[175.8px] h-[698.1px] w-[1280.3px] bg-white">
-      <span aria-hidden className="absolute left-[89.8px] top-[79.2px] h-[3.6px] w-[164.5px] bg-[#F99621]" />
-      <h2 id="co-leaders" className="absolute left-[89.8px] top-[90.9px] text-[43px] font-medium leading-[64.6px] tracking-[-2.15px] text-[#18181B]">
+    <div
+      ref={box}
+      className="absolute left-[79.8px] top-[175.8px] h-[698.1px] w-[1280.3px] bg-white"
+    >
+      <span
+        aria-hidden
+        className="absolute left-[89.8px] top-[79.2px] h-[3.6px] w-[164.5px] bg-[#F99621]"
+      />
+      <h2
+        id="co-leaders"
+        className="absolute left-[89.8px] top-[90.9px] text-[43px] font-medium leading-[64.6px] tracking-[-2.15px] text-[#18181B]"
+      >
         Leadership Team
       </h2>
       <p className="absolute left-[89.8px] top-[163.5px] w-[653px] text-[16.1px] font-medium leading-[21px] text-[#71717A]">
@@ -89,28 +142,43 @@ function Desktop() {
         onFocus={() => setPaused(true)}
         onBlur={() => setPaused(false)}
       >
-        {LEADERS.map((l, i) => {
-          const on = i === active;
-          return (
-            <button
-              key={l.name}
-              type="button"
-              aria-pressed={on}
-              aria-label={`Show ${l.name}, ${l.role}`}
-              onClick={() => setActive(i)}
-              className="group relative h-full overflow-hidden outline-none transition-[width] duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#F99621] motion-reduce:transition-none"
-              style={{ width: on ? 325.9 : 93.2 }}
-            >
+        <Play amount={0.3} className="flex">
+          {LEADERS.map((_, slot) => {
+            const at = (active + slot) % LEADERS.length;
+            const cls = "ag-step relative block h-full overflow-hidden";
+            const style = { "--d": `${0.1 + slot * 0.12}s`, "--f": "0.6s" } as CSSProperties;
+            const photos = LEADERS.map((l, i) => (
               <Image
+                key={l.name}
                 src={src(l.img)}
                 alt=""
-                fill
+                width={326}
+                height={327}
                 sizes="326px"
-                className={`object-cover object-[50%_18%] transition-[filter] duration-700 ${on ? "" : "brightness-[0.92] grayscale group-hover:brightness-100"}`}
+                style={{ left: slot ? 46.6 - l.face : 0 }}
+                className={`absolute top-0 h-full w-[325.9px] max-w-none object-cover object-[50%_18%] transition-opacity duration-[600ms] ease-[cubic-bezier(0.42,0,0.58,1)] motion-reduce:transition-none ${
+                  slot ? "grayscale" : ""
+                } ${i === at ? "opacity-100" : "opacity-0"}`}
               />
-            </button>
-          );
-        })}
+            ));
+            return slot ? (
+              <button
+                key={slot}
+                type="button"
+                aria-label={`Show ${LEADERS[at].name}, ${LEADERS[at].role}`}
+                onClick={() => setActive(at)}
+                className={`${cls} w-[93.2px] outline-none after:absolute after:inset-0 after:transition-colors after:duration-300 hover:after:bg-[#F99621]/20 focus-visible:after:shadow-[inset_0_0_0_4px_#F99621]`}
+                style={style}
+              >
+                {photos}
+              </button>
+            ) : (
+              <div key={slot} className={`${cls} w-[325.9px]`} style={style}>
+                {photos}
+              </div>
+            );
+          })}
+        </Play>
       </div>
     </div>
   );
@@ -155,7 +223,13 @@ function Mobile() {
             onClick={() => setActive(i)}
             className="relative h-[260px] w-[240px] shrink-0 snap-start overflow-hidden rounded-[20px]"
           >
-            <Image src={src(l.img)} alt="" fill sizes="240px" className="object-cover object-[50%_18%]" />
+            <Image
+              src={src(l.img)}
+              alt=""
+              fill
+              sizes="240px"
+              className="object-cover object-[50%_18%]"
+            />
           </button>
         ))}
       </div>
@@ -166,9 +240,14 @@ function Mobile() {
 
 export default function Leadership() {
   return (
-    <section aria-labelledby="co-leaders" className="relative bg-[linear-gradient(90deg,#F9F2EB,#F5F4F4)]">
+    <section
+      aria-labelledby="co-leaders"
+      className="relative bg-[linear-gradient(90deg,#F9F2EB,#F5F4F4)]"
+    >
       <div className="flex flex-col gap-[16px] px-[24px] py-[48px] lg:hidden">
-        <h2 className="text-[31px] font-medium leading-[39px] tracking-[-1.55px] text-[#18181B]">Leadership Team</h2>
+        <h2 className="text-[31px] font-medium leading-[39px] tracking-[-1.55px] text-[#18181B]">
+          Leadership Team
+        </h2>
         <p className="text-[16.1px] font-medium leading-[21px] text-[#71717A]">
           The people driving All Talentz forward — across strategy, operations, and growth.
         </p>
