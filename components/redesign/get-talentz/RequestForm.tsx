@@ -70,7 +70,7 @@ export default function RequestForm() {
     if (status === "sent") thanks.current?.focus();
   }, [status]);
 
-  // Answers from the home page's short form, if the visitor came from there.
+  // Answers from the home page's short form, or the role picked on the Pricing page.
   useEffect(() => {
     const b = takeHiringBrief();
     if (!b) return;
@@ -81,6 +81,7 @@ export default function RequestForm() {
       timeline: b.timeline && TIMELINES.includes(b.timeline) ? b.timeline : f.timeline,
       size: b.size && SIZES.includes(b.size) ? b.size : f.size,
       email: b.email ?? f.email,
+      roles: b.roles ?? f.roles,
     }));
   }, []);
 

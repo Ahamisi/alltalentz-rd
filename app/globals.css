@@ -672,3 +672,17 @@ html.lenis {
 .it-core { animation: it-core 3s cubic-bezier(0.42, 0, 0.58, 1) 1.2s infinite; }
 .it-drift { animation: it-drift var(--t) cubic-bezier(0.42, 0, 0.58, 1) var(--d) infinite alternate; }
 @media (prefers-reduced-motion: reduce) { :is(.it-pop, .it-point, .it-look, .it-tap, .it-star, .it-tile, .it-ring, .it-chart, .it-count, .it-pill, .it-core, .it-drift) { animation: none; } }
+
+/* Pricing hero: Figma's motion timeline (632:21817). Each card fades and springs in, then drifts between
+   +/- --f on its own period. --d entrance delay, --f drift, --p half period, --fd drift start, --fl loop start. */
+@keyframes pr-fade { from { opacity: 0; } }
+@keyframes pr-rise { from { translate: 0 24px; } }
+@keyframes pr-grow { from { scale: var(--s, 0.94); } }
+@keyframes pr-lift { from { translate: 0 0; } to { translate: 0 var(--f); } }
+@keyframes pr-drift { from { translate: 0 var(--f); } to { translate: 0 calc(var(--f) * -1); } }
+@keyframes pr-pulse { 0% { scale: 1; animation-timing-function: cubic-bezier(0, 0, 0.58, 1); } 12.5% { scale: 1.18; } 37.5%, 100% { scale: 1; } }
+.pr-in { animation: pr-fade 0.6s cubic-bezier(0, 0, 0.58, 1) var(--d) backwards, pr-rise 0.7s cubic-bezier(0.45, 1.45, 0.8, 1) var(--d) backwards, pr-grow 0.7s cubic-bezier(0, 0, 0.58, 1) var(--d) backwards; }
+.pr-price { --s: 0.6; animation: pr-fade 0.3s cubic-bezier(0, 0, 0.58, 1) var(--d) backwards, pr-grow 0.5s cubic-bezier(0.45, 1.45, 0.8, 1) var(--d) backwards; }
+.pr-drift { animation: pr-lift var(--p) cubic-bezier(0.42, 0, 0.58, 1) var(--fd), pr-drift var(--p) cubic-bezier(0.42, 0, 0.58, 1) var(--fl) infinite alternate; }
+.pr-pulse { animation: pr-pulse 2.4s cubic-bezier(0.42, 0, 0.58, 1) 1.6s infinite; }
+@media (prefers-reduced-motion: reduce) { .pr-in, .pr-price, .pr-drift, .pr-pulse { animation: none; } }

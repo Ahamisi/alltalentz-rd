@@ -10,5 +10,7 @@ Nothing here runs in the app; no token is needed.
 4. `node scripts/figma/dumpk.js fig/<name>.json <frameId>` prints a spec tree (positions, auto layout, fills, effects, text).
 5. `node scripts/figma/vec.js fig/<name>.json <vectorId>` turns a vector network into an SVG path.
 6. `node scripts/figma/imgs.js fig/<name>.html` downloads the frame's images (signed links in the clipboard metadata).
+7. `python3 -I scripts/figma/tl.py fig/<name>.json` lists the frame's motion timeline (seconds, value, easing).
+8. `FIG=fig/<name>.json node scripts/figma/ico.js <symbolId>` prints an icon component as SVG.
 
 The copy includes the master components of every instance, so instance contents and variants can be dumped by id.

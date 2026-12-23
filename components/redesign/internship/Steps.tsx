@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import Play from "../Play";
-import Icon, { type IconName } from "./Icon";
+import Icon, { type IconName } from "../Icon";
 
 // Figma: "How to apply" (490:2, 1440×856; Mobile 1036:29250, 390×1480, where the cards are the same at 0.89).
 // The motion is the frame's own timeline; keyframes are "it-" in globals.css.
