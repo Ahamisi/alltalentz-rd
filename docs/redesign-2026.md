@@ -64,10 +64,9 @@ Component-level loops (marquees, glass stacks, story roadmap) live on the Design
   - Hovers from Figma variants: logo tiles 300ms ease-out (mono → colour logo, scale 1.06, brand ring);
     stat cards 250ms ease-out (brand ring, deeper shadow, icon tile turns brand); fan cards 350ms
     ease-out-back (lift 24px, stronger rim + shadow).
-  - Stat counters: the design stacks each value down to zero, so the column rolls up to the target
-    when the panel enters view (1.4s). Reduced motion shows the target straight away.
-  - Stat charts loop on a shared 4s cycle once in view: donut and line draw in, area wipes in, end
-    dot and "Day 7" pop, bars grow with a 70ms stagger; hold, retract, repeat. Static under reduced motion.
+  - Stats run Figma's timeline (`st-*` in globals.css, same on mobile): counters roll up and charts draw in about
+    2s, then hold until the 10s loop restarts. Figma sets no hold on the charts, which would slowly undo them
+    under a finished number, so ours hold like the counters. Static under reduced motion.
   - Wax seals are Figma renders (2x WebP, shadow included), placed at the 198px instance scale.
   - Serif display lines use Instrument Serif Italic (`font-serif italic`).
   - Assets: `public/redesign/{seals,logos,industries,home}`.
@@ -270,8 +269,9 @@ Desktop 345:6026 (1440×5446.8), mobile 1034:25406 (390×4681.2). Built in `comp
   motion nothing pins: the road is shown still, all stops reached, and it scrolls sideways.
 - On wide screens the road runs out straight to the window's edges. The flags flutter (`co-flag`).
 - Our standard: the Agency medals (`Medal` from `agency/Certifications.tsx`) on the dark glass panel.
-- Leadership: the large photo plus four strips is an accordion. Click a strip or wait 5s, paused on
-  hover or focus. Mobile is a snap row in step with the bio.
+- Leadership (desktop) runs Figma's timeline: the slots rise in and stay put while the people crossfade through
+  them (0.6s). Click a strip to bring that person forward; hover or focus pauses it. Figma moves on every 3.2s
+  but its text never changes; ours does, so it waits 5s. Mobile has no timeline: a snap row in step with the bio.
   - The Figma photos are stock placeholders, so the real team photos (`/redesign-25/teams/`) are used:
     Sadiq Isu, Abdul Isu, Thompson Opurum, Gina Isu, Michael Nwoseh. Only Sadiq's bio is in Figma; the
     other short bios are condensed from the old About page.
@@ -289,8 +289,10 @@ Desktop 314:5623 (1440×6197), mobile 1034:24498 (390×7299.3). Built in `compon
   lands on top of the team card.
 - Compare: ticks spring in on view. Who this is for: hover state 321:8 (photo 110%, deeper shade,
   headline +10px up, orange border and glow), 450ms.
-- Process: four vignettes loop while on screen (bubbles and typing dots, lens sweep with "Match" pulse,
-  deployment frame snaps in and goes live, performance line draws).
+- Process runs Figma's timeline (`ag-*`, same on mobile): cards rise in one after another, each scene enters once,
+  then repeats every 3s (bubbles float, lens sweeps to "Match", cursor clicks and "Live" pulses, line redraws).
+  The line's end dot sits on its tip (Figma has it 14px lower).
+  On mobile each card starts when it is reached (`--o` removes the wait for the cards before it).
 - Certifications: CSS gold medals (symbol 326:2) holding the real certificate logos, which are in
   `public/redesign/certs/`. The `seals/` images are the orange wax-stamp versions used on Home. The
   medals stamp in on view and lift on hover.
@@ -396,8 +398,9 @@ Desktop 454:7637 (1440×4691), mobile 1036:25440 (390×5608.5). Built in `compon
 - The previous page's "What happens next" steps aren't in Figma. No lead popup here, as on Contact.
 
 **Figma timelines.** Clipboard captures include them: `KEYFRAME_TRACK` / `KEYFRAME` nodes, linked from each layer's
-`parameterConsumptionMap`, times in microseconds. Keyframes at time 0 have no `timelinePosition`. Only Get
-Talentz, Global Talentz, PDP, Internship and Pricing have one so far. The pages built from the REST API (Home to Company) haven't been checked for timelines.
+`parameterConsumptionMap`, times in microseconds. Keyframes at time 0 have no `timelinePosition`. Every page
+and shared frame has been checked (2026-12-23): Home, Agency, Company, Global Talentz, Get Talentz, PDP, Internship
+and Pricing have one. In Figma, a frame with a timeline shows Static / Animated under Export.
 
 ## PDP (`/professional-development-programme`)
 
