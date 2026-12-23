@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, MotionConfig } from "framer-motion";
 import Image from "next/image";
 import { useId } from "react";
 
@@ -18,11 +18,28 @@ const AWARDS = [
 const GOLD =
   "conic-gradient(from 90deg, #FFF3B0, #C8901E 12%, #FCE38A 25%, #A8701A 40%, #FFEFA6 55%, #B57E1E 70%, #F7D774 85%, #FFF3B0)";
 const LEAVES: [number, number, number][] = [
-  [148.3, 186.1, 38.4], [162.9, 178.7, 26.5], [175.8, 168.4, 14.6], [186.2, 155.7, 2.8], [193.8, 141.2, -9.1],
-  [198.2, 125.4, -21], [199.3, 109, -32.9], [197, 92.7, -44.8], [191.3, 77.3, -56.6], [182.7, 63.4, -68.5],
-  [171.3, 51.5, -80.4], [79.2, 196, -38.4], [62.7, 185.8, -26.5], [48.8, 172.5, -14.6], [37.8, 156.5, -2.8],
-  [30.4, 138.6, 9.1], [26.9, 119.6, 21], [27.3, 100.3, 32.9], [31.7, 81.5, 44.8], [39.9, 63.9, 56.6],
-  [51.5, 48.5, 68.5], [66, 35.7, 80.4],
+  [148.3, 186.1, 38.4],
+  [162.9, 178.7, 26.5],
+  [175.8, 168.4, 14.6],
+  [186.2, 155.7, 2.8],
+  [193.8, 141.2, -9.1],
+  [198.2, 125.4, -21],
+  [199.3, 109, -32.9],
+  [197, 92.7, -44.8],
+  [191.3, 77.3, -56.6],
+  [182.7, 63.4, -68.5],
+  [171.3, 51.5, -80.4],
+  [79.2, 196, -38.4],
+  [62.7, 185.8, -26.5],
+  [48.8, 172.5, -14.6],
+  [37.8, 156.5, -2.8],
+  [30.4, 138.6, 9.1],
+  [26.9, 119.6, 21],
+  [27.3, 100.3, 32.9],
+  [31.7, 81.5, 44.8],
+  [39.9, 63.9, 56.6],
+  [51.5, 48.5, 68.5],
+  [66, 35.7, 80.4],
 ];
 
 function Ribbon({ x, rot }: { x: number; rot: number }) {
@@ -47,7 +64,13 @@ function Ribbon({ x, rot }: { x: number; rot: number }) {
         </clipPath>
       </defs>
       {/* Inside stroke: draw it 4 wide and clip to the shape. */}
-      <path d="M0 0H46V120L23 100L0 120Z" fill={`url(#${id}g)`} stroke="#F7D774" strokeWidth="4" clipPath={`url(#${id}c)`} />
+      <path
+        d="M0 0H46V120L23 100L0 120Z"
+        fill={`url(#${id}g)`}
+        stroke="#F7D774"
+        strokeWidth="4"
+        clipPath={`url(#${id}c)`}
+      />
     </svg>
   );
 }
@@ -71,21 +94,31 @@ export function Medal({ k }: { k: string }) {
           style={{ left: x, top: y, transform: `rotate(${r}deg)` }}
         />
       ))}
-      <span className="absolute left-[45px] top-[45px] h-[150px] w-[150px] rounded-full" style={{ background: GOLD }} />
+      <span
+        className="absolute left-[45px] top-[45px] h-[150px] w-[150px] rounded-full"
+        style={{ background: GOLD }}
+      />
       <span className="absolute left-[52px] top-[52px] h-[136px] w-[136px] rounded-full bg-[radial-gradient(circle,#fff,#F1E8D6)] shadow-[inset_0_2px_6px_rgba(89,51,0,0.35)]" />
-      <span className={`absolute overflow-hidden ${hipaa ? "left-[55px] top-[55px] h-[130px] w-[130px] rounded-full" : "left-[72px] top-[72px] h-[96px] w-[96px]"}`}>
-        <Image src={`/redesign/certs/${k}.webp`} alt="" fill sizes="130px" className={`object-contain ${hipaa ? "p-[4px]" : ""}`} />
+      <span
+        className={`absolute overflow-hidden ${hipaa ? "left-[55px] top-[55px] h-[130px] w-[130px] rounded-full" : "left-[72px] top-[72px] h-[96px] w-[96px]"}`}
+      >
+        <Image
+          src={`/redesign/certs/${k}.webp`}
+          alt=""
+          fill
+          sizes="130px"
+          className={`object-contain ${hipaa ? "p-[4px]" : ""}`}
+        />
       </span>
     </div>
   );
 }
 
 function Award({ k, label, i, mobile }: { k: string; label: string; i: number; mobile?: boolean }) {
-  const reduce = useReducedMotion();
   return (
     <motion.figure
       className="flex flex-col items-center"
-      initial={reduce ? false : { opacity: 0, scale: 1.25, y: -12 }}
+      initial={{ opacity: 0, scale: 1.25, y: -12 }}
       whileInView={{ opacity: 1, scale: 1, y: 0 }}
       viewport={{ once: true, amount: 0.5 }}
       transition={{ type: "spring", stiffness: 260, damping: 16, delay: i * 0.15 }}
@@ -109,30 +142,43 @@ function Award({ k, label, i, mobile }: { k: string; label: string; i: number; m
 
 export default function Certifications() {
   return (
-    <section aria-labelledby="ag-certs" className="relative overflow-hidden bg-white">
-      <div className="relative flex flex-col gap-[28px] px-[24px] py-[48px] lg:hidden">
-        <span aria-hidden className="absolute left-[25px] top-[160px] h-[320px] w-[340px] rounded-full bg-[#F7D774] opacity-[0.18] blur-[160px]" />
-        <h2 className="relative text-center text-[35px] font-bold leading-[44px] tracking-[-0.35px] text-[#18181B]">Certifications</h2>
-        <div className="relative grid grid-cols-2 gap-x-[12px] gap-y-[24px]">
-          {AWARDS.map((a, i) => (
-            <Award key={a.k} {...a} i={i} mobile />
-          ))}
-        </div>
-      </div>
-
-      <div className="desk-zoom relative hidden h-[666px] lg:block">
-        <div className="absolute inset-y-0 left-1/2 w-[1440px] -translate-x-1/2">
-          <span aria-hidden className="absolute left-[220px] top-[260px] h-[360px] w-[1000px] rounded-full bg-[#F7D774] opacity-[0.18] blur-[160px]" />
-          <h2 id="ag-certs" className="absolute inset-x-0 top-[96px] text-center text-[48px] font-bold leading-[56px] tracking-[-0.48px] text-[#18181B]">
+    <MotionConfig reducedMotion="user">
+      <section aria-labelledby="ag-certs" className="relative overflow-hidden bg-white">
+        <div className="relative flex flex-col gap-[28px] px-[24px] py-[48px] lg:hidden">
+          <span
+            aria-hidden
+            className="absolute left-[25px] top-[160px] h-[320px] w-[340px] rounded-full bg-[#F7D774] opacity-[0.18] blur-[160px]"
+          />
+          <h2 className="relative text-center text-[35px] font-bold leading-[44px] tracking-[-0.35px] text-[#18181B]">
             Certifications
           </h2>
-          <div className="absolute left-[156px] top-[216px] flex gap-[56px]">
+          <div className="relative grid grid-cols-2 gap-x-[12px] gap-y-[24px]">
             {AWARDS.map((a, i) => (
-              <Award key={a.k} {...a} i={i} />
+              <Award key={a.k} {...a} i={i} mobile />
             ))}
           </div>
         </div>
-      </div>
-    </section>
+
+        <div className="desk-zoom relative hidden h-[666px] lg:block">
+          <div className="absolute inset-y-0 left-1/2 w-[1440px] -translate-x-1/2">
+            <span
+              aria-hidden
+              className="absolute left-[220px] top-[260px] h-[360px] w-[1000px] rounded-full bg-[#F7D774] opacity-[0.18] blur-[160px]"
+            />
+            <h2
+              id="ag-certs"
+              className="absolute inset-x-0 top-[96px] text-center text-[48px] font-bold leading-[56px] tracking-[-0.48px] text-[#18181B]"
+            >
+              Certifications
+            </h2>
+            <div className="absolute left-[156px] top-[216px] flex gap-[56px]">
+              {AWARDS.map((a, i) => (
+                <Award key={a.k} {...a} i={i} />
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    </MotionConfig>
   );
 }
