@@ -397,7 +397,7 @@ Desktop 454:7637 (1440×4691), mobile 1036:25440 (390×5608.5). Built in `compon
 
 **Figma timelines.** Clipboard captures include them: `KEYFRAME_TRACK` / `KEYFRAME` nodes, linked from each layer's
 `parameterConsumptionMap`, times in microseconds. Keyframes at time 0 have no `timelinePosition`. Only Get
-Talentz, Global Talentz and PDP have one so far. The pages built from the REST API (Home to Company) haven't been checked for timelines.
+Talentz, Global Talentz, PDP and Internship have one so far. The pages built from the REST API (Home to Company) haven't been checked for timelines.
 
 ## PDP (`/professional-development-programme`)
 
@@ -415,4 +415,22 @@ takes three lines, not four). Built in `components/redesign/pdp/`.
 - Moved from Figma: the hero's left column is 20px higher (it was cut off), the group photo shows the faces, the
   recording bars clear the timer, and all four mobile photos fill the width.
 - White text on the pale end of the orange background is hard to read (as in Figma). To be decided.
+- No lead popup: it asks for hiring enquiries.
+
+## Internship (`/internship`)
+
+Desktop 478:7938 (1440×6438, exact), mobile 1036:28304 (390×8834; ours is 8872). Built in
+`components/redesign/internship/`.
+
+- "More than an internship" and "Three simple steps" run Figma's timeline: keyframes `it-*` in globals.css, one `Play`
+  per card.
+- **Applications are closed**, as on the previous page. The hero form is shown but disabled and says so, and every
+  Apply link and department row scrolls to the "Applications closed" section (`#apply`).
+- To reopen, the form needs more than Figma draws: `/api/internship` also requires a CV, course, two department choices
+  and three written answers.
+- "Learn more" scrolls to the programme section. In Figma it opens the PDP page.
+- `public/redesign/internship/doodles.svg` is one 1440px tile, repeated sideways on wide screens.
+- Changed from Figma: the star's eyes are centred, mobile form labels are 12px (9.8px in Figma), the mobile eyebrow is
+  above the heading, and the two hero tabs are fully rounded on mobile.
+- White text on the orange card and orange text on the white card are low contrast, as in Figma. To be decided.
 - No lead popup: it asks for hiring enquiries.

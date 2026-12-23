@@ -640,3 +640,35 @@ html.lenis {
 .pd-bar { animation: pd-bar var(--t) cubic-bezier(0.42, 0, 0.58, 1) var(--d) infinite; }
 .pd-spin { animation: pd-spin 18s linear infinite; }
 @media (prefers-reduced-motion: reduce) { :is(.pd-hop, .pd-pulse, .pd-pill, .pd-arrow, .pd-blink, .pd-breathe, .pd-tick, .pd-bar, .pd-spin) { animation: none; } }
+
+/* Internship: Figma's motion timeline (478:7938). Durations and delays are the file's own. */
+@keyframes it-fade { from { opacity: 0; } }
+@keyframes it-rise { from { translate: 0 50px; } }
+@keyframes it-point { 0% { translate: 0 0; animation-timing-function: cubic-bezier(0, 0, 0.58, 1); } 15% { translate: 10px 0; } 35%, 100% { translate: 0 0; } }
+@keyframes it-look { 0%, 92.5%, 100% { translate: 0 0; } 12.5%, 40% { translate: -6px -3px; } 52.5%, 80% { translate: 6px -3px; } }
+@keyframes it-tap { 0% { translate: 0 0; animation-timing-function: cubic-bezier(0, 0, 0.58, 1); } 25% { translate: 0 -10px; } 50%, 100% { translate: 0 0; } }
+@keyframes it-twinkle { 0% { scale: 1; animation-timing-function: cubic-bezier(0, 0, 0.58, 1); } 16% { scale: 1.15; } 40%, 100% { scale: 1; } }
+@keyframes it-rock { 0%, 100% { rotate: 0deg; } 25% { rotate: 12deg; } 75% { rotate: -12deg; } }
+@keyframes it-tile-0 { 0% { opacity: 0; translate: 0 10px; } 8% { opacity: 1; } 10%, 100% { opacity: 1; translate: 0 0; } }
+@keyframes it-tile-1 { 0%, 7% { opacity: 0; translate: 0 10px; } 15% { opacity: 1; } 17%, 100% { opacity: 1; translate: 0 0; } }
+@keyframes it-tile-2 { 0%, 14% { opacity: 0; translate: 0 10px; } 22% { opacity: 1; } 24%, 100% { opacity: 1; translate: 0 0; } }
+@keyframes it-tile-3 { 0%, 21% { opacity: 0; translate: 0 10px; } 29% { opacity: 1; } 31%, 100% { opacity: 1; translate: 0 0; } }
+@keyframes it-ring { 0% { scale: 1; animation-timing-function: cubic-bezier(0, 0, 0.58, 1); } 7% { scale: 1.08; } 18%, 100% { scale: 1; } }
+@keyframes it-chart { 0% { opacity: 0; } 7.5% { opacity: 0; animation-timing-function: cubic-bezier(0, 0, 0.58, 1); } 30%, 90% { opacity: 1; } 97.5%, 100% { opacity: 0; } }
+@keyframes it-count { 0% { opacity: 0.2; animation-timing-function: cubic-bezier(0, 0, 0.58, 1); } 30%, 90% { opacity: 1; } 97.5%, 100% { opacity: 0.2; } }
+@keyframes it-pill { 0% { scale: 0.7; } 10%, 100% { scale: 1; } }
+@keyframes it-core { 0% { scale: 1; animation-timing-function: cubic-bezier(0, 0, 0.58, 1); } 10% { scale: 1.12; } 26.667%, 100% { scale: 1; } }
+@keyframes it-drift { to { translate: var(--x) -10px; } }
+.it-pop { animation: it-fade 0.6s cubic-bezier(0, 0, 0.58, 1) var(--d) backwards, it-rise 0.7s cubic-bezier(0.45, 1.45, 0.8, 1) var(--d) backwards; }
+.it-point { animation: it-point 2s cubic-bezier(0.42, 0, 0.58, 1) 1.2s infinite; }
+.it-look { animation: it-look 4s cubic-bezier(0.42, 0, 0.58, 1) 1.4s infinite; }
+.it-tap { animation: it-tap 1.2s cubic-bezier(0.42, 0, 0.58, 1) var(--d) infinite; }
+.it-star { transform-box: fill-box; transform-origin: center; animation: it-twinkle 2.5s cubic-bezier(0.42, 0, 0.58, 1) 1s infinite, it-rock 2s cubic-bezier(0.42, 0, 0.58, 1) 1s infinite; }
+.it-tile { animation: var(--n) 5s cubic-bezier(0, 0, 0.58, 1) 1.2s infinite backwards; }
+.it-ring { animation: it-ring 5s cubic-bezier(0.42, 0, 0.58, 1) 2.8s infinite; }
+.it-chart { animation: it-chart 4s cubic-bezier(0.42, 0, 0.58, 1) 1.2s infinite backwards; }
+.it-count { animation: it-count 4s cubic-bezier(0.42, 0, 0.58, 1) 1.2s infinite backwards; }
+.it-pill { animation: it-pill 4s cubic-bezier(0.45, 1.45, 0.8, 1) 2.4s infinite backwards; }
+.it-core { animation: it-core 3s cubic-bezier(0.42, 0, 0.58, 1) 1.2s infinite; }
+.it-drift { animation: it-drift var(--t) cubic-bezier(0.42, 0, 0.58, 1) var(--d) infinite alternate; }
+@media (prefers-reduced-motion: reduce) { :is(.it-pop, .it-point, .it-look, .it-tap, .it-star, .it-tile, .it-ring, .it-chart, .it-count, .it-pill, .it-core, .it-drift) { animation: none; } }
