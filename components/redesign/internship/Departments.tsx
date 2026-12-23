@@ -1,4 +1,4 @@
-import Icon, { type IconName } from "./Icon";
+import Icon, { type IconName } from "../Icon";
 
 // Figma: "Departments" (488:2, 1440×860; Mobile 1036:29211, 390×1213).
 

@@ -397,7 +397,7 @@ Desktop 454:7637 (1440×4691), mobile 1036:25440 (390×5608.5). Built in `compon
 
 **Figma timelines.** Clipboard captures include them: `KEYFRAME_TRACK` / `KEYFRAME` nodes, linked from each layer's
 `parameterConsumptionMap`, times in microseconds. Keyframes at time 0 have no `timelinePosition`. Only Get
-Talentz, Global Talentz, PDP and Internship have one so far. The pages built from the REST API (Home to Company) haven't been checked for timelines.
+Talentz, Global Talentz, PDP, Internship and Pricing have one so far. The pages built from the REST API (Home to Company) haven't been checked for timelines.
 
 ## PDP (`/professional-development-programme`)
 
@@ -434,3 +434,18 @@ Desktop 478:7938 (1440×6438, exact), mobile 1036:28304 (390×8834; ours is 8872
   above the heading, and the two hero tabs are fully rounded on mobile.
 - White text on the orange card and orange text on the white card are low contrast, as in Figma. To be decided.
 - No lead popup: it asks for hiring enquiries.
+
+## Pricing Model (`/pricing-model`)
+
+Desktop 632:21817 (1440×5373, exact), mobile 1036:30002 (390×9444; ours is 9277). Built in
+`components/redesign/pricing/`.
+
+- The hero cards run Figma's timeline: keyframes `pr-*` in globals.css, values in `Hero.tsx`. Same on mobile, starting
+  when the cards come into view.
+- "Hire Now" opens the request form with the role filled in (`HireNow.tsx`, through `lib/redesign/hiringBrief.ts`).
+- Changed from Figma: "Hire Now" buttons line up across a row, the hero text starts under the logo (15px further right),
+  the mobile label is above the heading, the heading lines have no gaps between them, and the mobile rate cards
+  alternate left and right as on desktop. A few small greys are slightly darker so they can be read.
+- Deployment times disagree and are kept as they are: "under 48 hours" in the hero, "within 2 weeks" on the Call Center
+  card and in the page description, "within 7 days" elsewhere on the site. To be decided.
+- `components/redesign/Icon.tsx` (Figma's Linear icons) is shared with Internship.

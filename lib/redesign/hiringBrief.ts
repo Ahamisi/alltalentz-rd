@@ -1,8 +1,9 @@
-// Hand-off from the home page's hiring brief (mobile Get started) to the request-talent form.
+// Hand-off to the request-talent form from the home page's hiring brief (mobile Get started) and from the
+// Pricing page's "Hire Now" buttons (roles).
 // Kept in sessionStorage so nothing personal (the email) goes into the URL.
 export const HIRING_BRIEF_KEY = "at-hiring-brief";
 
-export type HiringBrief = { industry?: string; timeline?: string; email?: string; size?: string };
+export type HiringBrief = { industry?: string; timeline?: string; email?: string; size?: string; roles?: string };
 
 export function saveHiringBrief(brief: HiringBrief) {
   try {

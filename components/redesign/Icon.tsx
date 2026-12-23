@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-// Figma's "Linear" icons (24px grid), exported from the Internship frame. The stroke stays 1.5px at any size.
+// Figma's "Linear" icons (24px grid), exported from the Internship and Pricing frames. The stroke stays 1.5px at any size.
 
 const ICONS = {
   volume: (
@@ -217,6 +217,16 @@ const ICONS = {
       </g>
     </>
   ),
+  dollar: (
+    <>
+      <circle cx="12" cy="12" r="10" />
+      <path
+        d="M12 6V18M12 12C10.34 12 9 10.88 9 9.5C9 8.12 10.34 7 12 7C13.66 7 15 8.12 15 9.5M12 12C13.66 12 15 13.12 15 14.5C15 15.88 13.66 17 12 17C10.34 17 9 15.88 9 14.5"
+        strokeLinecap="round"
+      />
+    </>
+  ),
+  arrow: <path d="M4 12H20L14 6M20 12L14 18" />,
 } satisfies Record<string, ReactNode>;
 
 export type IconName = keyof typeof ICONS;

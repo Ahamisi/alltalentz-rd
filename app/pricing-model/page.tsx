@@ -1,5 +1,5 @@
-import PricingModelPageFragment from "@/fragments/PricingModelPageFragment";
+import PricingPage from "@/components/redesign/pricing/PricingPage";
 
-export default function PricingModelPage() {
-  return <PricingModelPageFragment />;
+export default function Page() {
+  return <PricingPage />;
 }

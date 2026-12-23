@@ -27,7 +27,7 @@ export const ROUTES = {
 } as const;
 
 // Pages already rebuilt in the 2026 design. Legacy global widgets are hidden on these.
-export const REDESIGNED_PATHS: readonly string[] = [ROUTES.home, ROUTES.hireTalentz, ROUTES.healthcare, ROUTES.tech, ROUTES.finance, ROUTES.construction, ROUTES.legal, ROUTES.pestControl, ROUTES.ourSolutions, ROUTES.agency, ROUTES.company, ROUTES.globalTalentz, ROUTES.successStories, ROUTES.contact, ROUTES.resources, ROUTES.blog, ROUTES.faq, ROUTES.getTalentz, ROUTES.pdp, ROUTES.internship];
+export const REDESIGNED_PATHS: readonly string[] = [ROUTES.home, ROUTES.hireTalentz, ROUTES.healthcare, ROUTES.tech, ROUTES.finance, ROUTES.construction, ROUTES.legal, ROUTES.pestControl, ROUTES.ourSolutions, ROUTES.agency, ROUTES.company, ROUTES.globalTalentz, ROUTES.successStories, ROUTES.contact, ROUTES.resources, ROUTES.blog, ROUTES.faq, ROUTES.getTalentz, ROUTES.pdp, ROUTES.internship, ROUTES.pricing];
 
 export const isRedesignedPath = (pathname: string | null) =>
   pathname != null && REDESIGNED_PATHS.includes(pathname);
