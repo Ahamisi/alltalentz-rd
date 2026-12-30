@@ -1,5 +1,6 @@
-import HealthcareTalentsPageFragment from "@/fragments/HealthcareTalentsPageFragment";
+import { healthcare } from "@/components/redesign/industry/content/healthcare";
+import IndustryPage from "@/components/redesign/industry/IndustryPage";
 
 export default function HealthcareTalentsPage() {
-  return <HealthcareTalentsPageFragment />;
+  return <IndustryPage c={healthcare} />;
 }

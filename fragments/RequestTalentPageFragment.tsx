@@ -1,5 +1,6 @@
 "use client";
 import PageHeader from "@/components/PageHeader";
+import { takeHiringBrief } from "@/lib/redesign/hiringBrief";
 import MainFooter from "@/components/MainFooter";
 import React, { useState, useEffect, useRef } from "react";
 import Script from "next/script";
@@ -142,6 +143,18 @@ export default function RequestTalent() {
       window.removeEventListener("recaptchaSuccess", handleRecaptchaSuccess);
       window.removeEventListener("recaptchaExpired", handleRecaptchaExpired);
     };
+  }, []);
+
+  // Prefill from the home page's hiring brief, if the visitor came from there.
+  useEffect(() => {
+    const brief = takeHiringBrief();
+    if (!brief) return;
+    setFormData((prev) => ({
+      ...prev,
+      industry: brief.industry && INDUSTRIES.includes(brief.industry) ? brief.industry : prev.industry,
+      timeline: brief.timeline && TIMELINES.includes(brief.timeline) ? brief.timeline : prev.timeline,
+      email: brief.email ?? prev.email,
+    }));
   }, []);
 
   const handleInput = (

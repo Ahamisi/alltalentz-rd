@@ -1,5 +1,5 @@
-import InternshipPageFragment from "@/fragments/InternshipPageFragment";
+import InternshipPage from "@/components/redesign/internship/InternshipPage";
 
-export default function InternshipPage() {
-  return <InternshipPageFragment />;
+export default function Page() {
+  return <InternshipPage />;
 }

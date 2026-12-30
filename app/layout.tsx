@@ -1,21 +1,14 @@
 import type { ReactNode } from "react";
 import "./globals.css";
-import { Montserrat } from "next/font/google";
+import { fontVariables, montserrat } from "@/lib/fonts";
 import Script from "next/script";
-import SocialMedia from "@/components/SocialMedia";
-import WelcomeLeadModal from "@/components/shared/WelcomeLeadModal";
+import { LegacySocialMedia, LegacyWelcomeLeadModal } from "@/components/redesign/LegacyWidgets";
 import {
   OrganizationSchema,
   WebsiteSchema,
   EmploymentAgencySchema,
   LocalBusinessSchema,
 } from "@/components/SchemaMarkup";
-
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  display: "swap",
-  preload: true,
-});
 
 export const metadata = {
   metadataBase: new URL("https://alltalentz.com"),
@@ -50,7 +43,7 @@ export const metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className={`scroll-smooth ${fontVariables}`}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -80,14 +73,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         />
       </head>
       <body className={montserrat.className} id="body" style={{ overflowY: "hidden" }}>
-        <SocialMedia />
+        <LegacySocialMedia />
 
         <main className="">
           {/* <Header/> */}
           {children}
         </main>
 
-        <WelcomeLeadModal />
+        <LegacyWelcomeLeadModal />
 
         {/* Meta Pixel Code */}
         <Script id="meta-pixel-global" strategy="afterInteractive">

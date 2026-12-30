@@ -27,6 +27,7 @@ export default async function sitemap() {
     { url: "/faq", priority: 0.6, changeFrequency: "monthly" },
     { url: "/news", priority: 0.5, changeFrequency: "weekly" },
     { url: "/blog", priority: 0.8, changeFrequency: "weekly" },
+    { url: "/resources", priority: 0.7, changeFrequency: "weekly" },
     { url: "/privacy-policy", priority: 0.3, changeFrequency: "yearly" },
   ];
 

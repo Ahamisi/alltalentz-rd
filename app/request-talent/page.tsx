@@ -1,10 +1,5 @@
-import { Suspense } from "react";
-import RequestTalentPageFragment from "@/fragments/RequestTalentPageFragment";
+import GetTalentzPage from "@/components/redesign/get-talentz/GetTalentzPage";
 
-export default function RequestTalentPage() {
-  return (
-    <Suspense>
-      <RequestTalentPageFragment />
-    </Suspense>
-  );
+export default function Page() {
+  return <GetTalentzPage />;
 }

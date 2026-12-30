@@ -1,5 +1,5 @@
-import ContactUsPageFragment from "@/fragments/ContactUsPageFragment";
+import ContactPage from "@/components/redesign/contact/ContactPage";
 
 export default function ContactUsPage() {
-  return <ContactUsPageFragment />;
+  return <ContactPage />;
 }

@@ -1,5 +1,6 @@
-import TechTalentsPageFragment from "@/fragments/TechTalentsPageFragment";
+import { tech } from "@/components/redesign/industry/content/tech";
+import IndustryPage from "@/components/redesign/industry/IndustryPage";
 
 export default function TechTalentsPage() {
-  return <TechTalentsPageFragment />;
+  return <IndustryPage c={tech} />;
 }
