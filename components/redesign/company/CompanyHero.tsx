@@ -19,11 +19,11 @@ const CARDS: [number, number, number, number][] = [
 // Mobile gallery order (3 + 2) as in the frame.
 const MOBILE = [2, 3, 4, 1, 5];
 const ALT = [
-  "Professional smiling in a patterned shirt",
-  "Professional resting her chin on her hand",
-  "Smiling professional in a white T-shirt",
-  "Professional laughing in profile",
-  "Professional celebrating with raised fists",
+  "Smiling professional in a denim jacket",
+  "Smiling professional in a white T-shirt holding a laptop",
+  "Professional with long curly hair in a mustard jumper",
+  "Smiling professional in a checked shirt typing on a laptop",
+  "Smiling professional in a blue shirt and orange scarf",
 ];
 
 function Actions() {

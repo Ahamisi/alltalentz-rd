@@ -109,8 +109,17 @@ export default function Hero() {
             alt=""
             fill
             priority
-            sizes="(max-width: 1023px) 1600px, 100vw"
-            className="object-cover"
+            sizes="(min-width: 1024px) 100vw, (min-width: 640px) 1600px, 1px"
+            className="object-cover max-sm:hidden"
+          />
+          {/* Figma has a taller crop for phones, with one person. */}
+          <Image
+            src="/redesign/internship/hero-mobile.webp"
+            alt=""
+            fill
+            priority
+            sizes="(max-width: 639px) 100vw, 1px"
+            className="object-cover sm:hidden"
           />
           <span
             aria-hidden

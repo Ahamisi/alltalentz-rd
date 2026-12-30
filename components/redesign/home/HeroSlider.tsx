@@ -126,22 +126,26 @@ export default function HeroSlider() {
             exit={{ opacity: 0 }}
             transition={{ duration: DISSOLVE / 1000, ease: EASE_IN_OUT }}
           >
-            {/* Photo runs to the viewport edge on screens wider than the 1440 stage */}
+            {/* A cut-out that stays in Figma's 860×800 box on wide screens, so the hotspots keep pointing at it.
+                The developer's laptop is cropped by the photo's right edge, so it fades out once that edge shows. */}
             <div
-              className="absolute top-0 h-full"
-              style={{ left: pct(580), right: "min(0px, calc((1440px - 100vw) / 2))" }}
+              className={`absolute right-0 top-0 h-full w-[860px] ${
+                current.key === "technology"
+                  ? "min-[1441px]:[mask-image:linear-gradient(90deg,#000_calc(100%-90px),transparent)]"
+                  : ""
+              }`}
             >
-              <Image src={current.photo} alt="" fill priority={slide === 0} sizes="60vw" className="object-cover" />
-              <div className="absolute inset-y-0 left-0 w-[260px] bg-[linear-gradient(90deg,#FFF6EC_0%,rgba(255,246,236,0)_100%)]" />
+              <Image src={current.photo} alt="" fill priority={slide === 0} sizes="(min-width: 1024px) 860px, 1px" className="object-cover" />
             </div>
 
-            {/* Gradient wash */}
+            {/* Gradient wash, out to the window edges on wide screens */}
             <div
               aria-hidden
-              className="absolute inset-0"
+              className="absolute inset-y-0"
               style={{
-                background:
-                  "radial-gradient(806px 806px at -6% 79%, rgba(249,150,33,0.10) 0%, rgba(249,150,33,0) 100%), linear-gradient(114deg, rgba(255,255,255,0) 0%, rgba(191,219,254,0) 55%, rgba(191,219,254,0.32) 100%)",
+                left: "min(0px, calc((1440px - 100vw) / 2))",
+                right: "min(0px, calc((1440px - 100vw) / 2))",
+                background: `radial-gradient(806px 806px at -6% 79%, rgba(249,150,33,0.10) 0%, rgba(249,150,33,0) 100%), linear-gradient(114deg, rgba(255,255,255,0) 0%, rgba(${current.tint},0) 55%, rgba(${current.tint},0.32) 100%)`,
               }}
             />
 
@@ -295,11 +299,18 @@ function MobileHero({
           </Link>
 
           <div className="relative h-[400px] overflow-hidden rounded-[28px] bg-[#FFF1E2]">
-            {/* Figma crops the square photo to 460×428 at x −80 inside the 342-wide frame. */}
-            <div className="absolute left-[-23.4%] top-0 h-[107%] w-[134.5%]">
-              <Image src={current.photo} alt="" fill priority={slide === 0} sizes="(max-width: 1023px) 130vw, 1px" className="object-cover" />
+            {/* Figma: 460×428 at x −98 inside the 342-wide frame; it keeps that size, centred, on wider phones and tablets. */}
+            <div
+              className={`absolute left-[calc(50%-269px)] top-0 h-[428px] w-[460px] ${
+                current.key === "technology"
+                  ? "min-[440px]:[mask-image:linear-gradient(90deg,#000_calc(100%-50px),transparent)]"
+                  : ""
+              }`}
+            >
+              <Image src={current.photo} alt="" fill priority={slide === 0} sizes="(max-width: 1023px) 460px, 1px" className="object-cover" />
             </div>
-            <div className="absolute bottom-[16px] left-[16px] h-[150px] w-[260px]">
+            {/* 60px lower than Figma, so the card stays off the faces. */}
+            <div className="absolute left-[calc(50%-142px)] top-[221px] h-[150px] w-[260px]">
               <motion.div
                 key={f.title}
                 variants={cardVariants}

@@ -21,13 +21,13 @@ export const legal: IndustryContent = {
     underline: { left: 276, top: 168, width: 334 },
     sub: "Cut costs. Maintain compliance. Meet every deadline.",
     cta: CTA,
-    avatars: ["1c7c75b729", "5faf88c663", "9cfa101922", "d861c6f5df"],
+    avatars: ["56fa564df7", "d9eede178a", "1866735bc3", "8210f01ac9"],
     stat: { value: "48 h", label: "to your first vetted shortlist" },
     photos: {
       topLeft: "/redesign/legal/paralegal.webp",
       bottomLeft: "/redesign/legal/transcriptionist.webp",
       tall: "/redesign/legal/team.webp",
-      alt: ["Paralegal working with an attorney", "Legal transcriptionist at work", "Legal team"],
+      alt: ["Paralegal and attorney reviewing documents", "Legal professional talking through a case at a table", "Three legal professionals standing together"],
     },
     cards: {
       shortlist: { label: "Shortlist in", value: "48 hours" },

@@ -12,5 +12,8 @@ Nothing here runs in the app; no token is needed.
 6. `node scripts/figma/imgs.js fig/<name>.html` downloads the frame's images (signed links in the clipboard metadata).
 7. `python3 -I scripts/figma/tl.py fig/<name>.json` lists the frame's motion timeline (seconds, value, easing).
 8. `FIG=fig/<name>.json node scripts/figma/ico.js <symbolId>` prints an icon component as SVG.
+9. `node scripts/figma/imgmap.js` lists every image fill per frame with its position, size and crop.
+
+Cmd+A on a page, then Cmd+C, copies all of its frames in one go.
 
 The copy includes the master components of every instance, so instance contents and variants can be dumped by id.

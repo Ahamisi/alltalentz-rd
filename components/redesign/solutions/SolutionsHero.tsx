@@ -12,10 +12,10 @@ import { Bolt } from "@/components/redesign/industry/solar";
 // step 3 is reached (0, 0, −130, −250). Clicking a card jumps to it.
 
 export const STEPS = [
-  { n: "01", title: "Request", body: "Tell us the role and timeline you need filled.", img: "/redesign/solutions/request.webp", alt: "Client describing a role on a call" },
-  { n: "02", title: "Match", body: "We match you to the right professional.", img: "/redesign/solutions/match.webp", alt: "Recruiter matching a professional" },
-  { n: "03", title: "Deploy", body: "Your hire is onboarded within 7 days.", img: "/redesign/solutions/deploy.webp", alt: "New hire starting work" },
-  { n: "04", title: "Support", body: "24/7 support, from day one onward.", img: "/redesign/solutions/support.webp", alt: "Support specialist with a headset" },
+  { n: "01", title: "Request", body: "Tell us the role and timeline you need filled.", img: "/redesign/solutions/request.webp", alt: "Client writing a request on her laptop" },
+  { n: "02", title: "Match", body: "We match you to the right professional.", img: "/redesign/solutions/match.webp", alt: "Recruiter studying profiles on a laptop" },
+  { n: "03", title: "Deploy", body: "Your hire is onboarded within 7 days.", img: "/redesign/solutions/deploy.webp", alt: "New hire working at his laptop" },
+  { n: "04", title: "Support", body: "24/7 support, from day one onward.", img: "/redesign/solutions/support.webp", alt: "Support specialist on a late-night call" },
 ] as const;
 const ROW_X = [0, 0, -130, -250];
 const STEP_MS = 3000;
