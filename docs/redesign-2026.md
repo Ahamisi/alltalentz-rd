@@ -466,3 +466,9 @@ The designer replaced the AI-generated photos in Figma with real ones. Ours were
   faces, PDP highlights and steps, testimonials, pricing roles.
 - Not applied: Figma's Blog post images (ours come from Sanity) and Leadership stock photos (ours are the real team).
 - Changed from Figma: the card over the Home photo on phones sits 60px lower, off the faces.
+
+## Hire Talentz phone hero (2026-12-30)
+
+Below 1024px the hero no longer follows Figma's mobile frame: its side cards were cut off on the right and the tabs
+wrapped into a tall block past the photo. It now mirrors the desktop: active card in the centre with a neighbour either
+side (tap or swipe to change), and one row of tabs that scrolls to keep the active one in view.

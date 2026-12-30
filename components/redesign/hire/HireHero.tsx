@@ -27,9 +27,6 @@ const slotFor = (d: number) => (d === 0 ? SLOT.center : d === 1 ? SLOT.right : d
 const TAB_W = [112, 115, 218, 122, 92, 76];
 const TAB_X = TAB_W.map((_, i) => 6 + TAB_W.slice(0, i).reduce((a, b) => a + b + 4, 0));
 
-// Mobile carousel order: active, previous, next, then the rest (hidden).
-const MOBILE_ORDER = [0, N - 1, 1, 2, 3, 4];
-
 function useIndustryCycle() {
   const [active, setActive] = useState(0);
   const [cycle, setCycle] = useState(0);
@@ -173,59 +170,96 @@ function DesktopStack({ active, go }: { active: number; go: (i: number) => void 
   );
 }
 
+// Below 1024px we don't follow Figma's mobile frame (side cards cut off on the right, tabs wrapped into a tall block).
+// It mirrors the desktop instead: active card in the centre, a neighbour either side, one row of tabs.
+const MOBILE_SLOT = {
+  center: { x: "0px", y: 0, scale: 1, rot: 0, op: 1, z: 30 },
+  right: { x: "clamp(104px, 27vw, 220px)", y: 10, scale: 0.82, rot: 6, op: 1, z: 20 },
+  left: { x: "calc(-1 * clamp(104px, 27vw, 220px))", y: 10, scale: 0.82, rot: -6, op: 1, z: 20 },
+  hidden: { x: "0px", y: 0, scale: 0.7, rot: 0, op: 0, z: 10 },
+};
+const mobileSlotFor = (d: number) =>
+  d === 0 ? MOBILE_SLOT.center : d === 1 ? MOBILE_SLOT.right : d === N - 1 ? MOBILE_SLOT.left : MOBILE_SLOT.hidden;
+
 function MobileStack({ active, go }: { active: number; go: (i: number) => void }) {
+  const tabs = useRef<HTMLDivElement>(null);
+  const touchX = useRef<number | null>(null);
+
+  // Keep the active tab in the middle of the row. Scrolls only the row, never the page.
+  useEffect(() => {
+    const row = tabs.current;
+    const tab = row?.children[active] as HTMLElement | undefined;
+    if (!row || !tab) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    row.scrollTo({ left: tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2, behavior: reduce ? "auto" : "smooth" });
+  }, [active]);
+
   return (
-    <div className="flex flex-col gap-[12px]">
-      <div className="relative h-[360px]">
+    <div className="flex flex-col items-center">
+      <div
+        className="relative h-[308px] w-full touch-pan-y sm:h-[360px]"
+        onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
+        onTouchEnd={(e) => {
+          if (touchX.current === null) return;
+          const dx = e.changedTouches[0].clientX - touchX.current;
+          touchX.current = null;
+          if (Math.abs(dx) > 40) go(active + (dx < 0 ? 1 : -1));
+        }}
+      >
         {INDUSTRIES.map((ind, i) => {
-          const pos = MOBILE_ORDER.indexOf((i - active + N) % N);
-          const big = pos === 0;
-          const shown = pos <= 2;
-          const left = pos === 0 ? 0 : pos === 1 ? 312 : pos === 2 ? 544 : 776 + (pos - 3) * 192;
-          const w = big ? 300 : shown ? 220 : 180;
-          const h = big ? 360 : shown ? 290 : 230;
+          const s = mobileSlotFor((i - active + N) % N);
+          const big = s === MOBILE_SLOT.center;
           return (
             <div
               key={ind.key}
-              onClick={big || !shown ? undefined : () => go(i)}
+              onClick={big || s === MOBILE_SLOT.hidden ? undefined : () => go(i)}
               aria-hidden={!big}
-              className={`absolute top-0 overflow-hidden bg-[#F4E7D8] transition-[left,width,height,opacity,border-radius,box-shadow] ${T} ${
-                big ? "shadow-[0_24px_48px_rgba(102,51,0,0.28)]" : "shadow-[0_12px_28px_rgba(102,51,0,0.16)]"
-              }`}
-              style={{ left, width: w, height: h, opacity: shown ? 1 : 0, borderRadius: big ? 28 : 22, zIndex: 10 - pos }}
+              className={`absolute left-1/2 top-0 h-full w-[256px] overflow-hidden rounded-[28px] bg-[#F4E7D8] transition-[transform,opacity,box-shadow] sm:w-[300px] ${T} ${
+                big ? "shadow-[0_20px_40px_rgba(102,51,0,0.26)]" : "shadow-[0_12px_28px_rgba(102,51,0,0.16)]"
+              } ${s === MOBILE_SLOT.hidden ? "pointer-events-none" : ""}`}
+              style={{
+                opacity: s.op,
+                zIndex: s.z,
+                transform: `translateX(calc(-50% + ${s.x})) translateY(${s.y}px) rotate(${s.rot}deg) scale(${s.scale})`,
+              }}
             >
               <CardFace i={i} active={big} />
-              <span
-                aria-hidden
-                className="pointer-events-none absolute inset-0"
-                style={{ borderRadius: big ? 28 : 22, boxShadow: `inset 0 0 0 ${big ? 4 : 3}px rgba(255,255,255,0.7)` }}
-              />
+              <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[28px] shadow-[inset_0_0_0_4px_rgba(255,255,255,0.7)]" />
             </div>
           );
         })}
       </div>
-      <p key={active} aria-live="polite" className="min-h-[69px] animate-[ai-fade_550ms_ease-out] text-center text-[18px] leading-[23px] text-[#52525B]">
+
+      <p
+        key={active}
+        aria-live="polite"
+        className="mt-[24px] min-h-[66px] max-w-[340px] min-[380px]:min-h-[44px] animate-[ai-fade_550ms_ease-out] text-center text-[16px] leading-[22px] text-[#3F3F46] [text-wrap:balance] sm:min-h-[52px] sm:max-w-[480px] sm:text-[18px] sm:leading-[26px]"
+      >
         {INDUSTRIES[active].desc}
       </p>
-      <div
-        role="tablist"
-        aria-label="Industries"
-        className="flex flex-wrap gap-[8px] rounded-[28px] bg-white/[0.56] px-[21px] py-[25px] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.72),0_12px_32px_rgba(102,51,0,0.12)] backdrop-blur-[10px]"
-      >
-        {INDUSTRIES.map((ind, i) => (
-          <button
-            key={ind.key}
-            type="button"
-            role="tab"
-            aria-selected={i === active}
-            onClick={() => go(i)}
-            className={`h-[40px] rounded-full px-[20px] text-[14px] font-medium leading-[20px] transition-colors ${T} ${
-              i === active ? "bg-[#18181B] text-white" : "text-[#52525B]"
-            }`}
-          >
-            {ind.tab}
-          </button>
-        ))}
+
+      <div className="mt-[20px] max-w-full overflow-hidden rounded-full bg-white/[0.56] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.72),0_12px_32px_rgba(102,51,0,0.12)] backdrop-blur-[10px]">
+        <div
+          ref={tabs}
+          role="tablist"
+          aria-label="Industries"
+          className="relative flex gap-[4px] overflow-x-auto overscroll-x-contain p-[6px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {INDUSTRIES.map((ind, i) => (
+            <button
+              key={ind.key}
+              type="button"
+              role="tab"
+              aria-selected={i === active}
+              onClick={() => go(i)}
+              className={`h-[44px] shrink-0 whitespace-nowrap rounded-full px-[18px] text-[14px] sm:px-[14px] font-medium leading-[20px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#F99621] ${T} ${
+                i === active ? "bg-[#18181B] text-white" : "text-[#3F3F46]"
+              }`}
+            >
+              {ind.tab}
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -236,15 +270,15 @@ export default function HireHero() {
 
   return (
     <section ref={root} aria-label="Find talent by industry" className="relative overflow-hidden bg-[#FCE6CF]">
-      {/* Mobile (1030:23265): 390 wide, 48px top/bottom padding under the sticky header. */}
-      <div className="relative px-[24px] pb-[48px] pt-[48px] lg:hidden">
-        <Image src="/redesign/hire/hero-bg.webp" alt="" fill priority sizes="(max-width: 1023px) 100vw, 1px" className="!h-[799px] object-cover" />
+      {/* Phones and tablets: sized to fit one phone screen under the sticky header. */}
+      <div className="relative px-[24px] pb-[40px] pt-[32px] sm:pb-[56px] sm:pt-[48px] lg:hidden">
+        <Image src="/redesign/hire/hero-bg.webp" alt="" fill priority sizes="(max-width: 1023px) 100vw, 1px" className="object-cover" />
         <span
           aria-hidden
-          className="absolute inset-x-0 top-0 h-[799px] bg-[linear-gradient(180deg,rgba(255,246,236,0.55)_0%,rgba(255,246,236,0.1)_60%,rgba(255,246,236,0)_100%)]"
+          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,246,236,0.55)_0%,rgba(255,246,236,0.1)_60%,rgba(255,246,236,0)_100%)]"
         />
-        <div className="relative flex flex-col gap-[16px]">
-          <h1 className="text-center text-[38px] font-medium leading-[48px] tracking-[-0.95px] text-[#18181B]">
+        <div className="relative flex flex-col gap-[24px] sm:gap-[32px]">
+          <h1 className="text-center text-[clamp(31px,9.7vw,38px)] font-medium leading-[1.16] tracking-[-0.025em] sm:text-[48px] text-[#18181B]">
             Find the right talent
             <br />
             for your industry.
