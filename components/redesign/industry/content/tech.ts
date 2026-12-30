@@ -21,13 +21,13 @@ export const tech: IndustryContent = {
     underline: { left: 372, top: 168, width: 169 },
     sub: "Scale your team without the salary overhead.",
     cta: CTA,
-    avatars: ["1c7c75b729", "d1655b1c82", "78c486b126", "4f73892a2b"],
+    avatars: ["56fa564df7", "c0be1c79de", "966ffea892", "cc33cb3d25"],
     stat: { value: "48 h", label: "to your first vetted shortlist" },
     photos: {
       topLeft: "/redesign/tech/pair.webp",
       bottomLeft: "/redesign/tech/annotator.webp",
       tall: "/redesign/tech/team.webp",
-      alt: ["Developers pair programming", "Data annotator at work", "Tech team"],
+      alt: ["Two developers working together at a laptop", "Data annotator thinking at her laptop", "Smiling tech professional putting on headphones"],
     },
     cards: {
       shortlist: { label: "Shortlist in", value: "48 hours" },

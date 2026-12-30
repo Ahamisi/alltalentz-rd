@@ -21,13 +21,13 @@ export const healthcare: IndustryContent = {
     underline: { left: 116, top: 230, width: 363 },
     sub: "Reduce denials. Clear backlogs. Cut costs by up to 75%.",
     cta: CTA,
-    avatars: ["1c7c75b729", "6703fdde77", "5ead287204", "ec37b7b337"],
+    avatars: ["56fa564df7", "1362661f47", "0a3317de48", "9a207c9b2c"],
     stat: { value: "48 h", label: "to your first vetted shortlist" },
     photos: {
       topLeft: "/redesign/healthcare/billing.webp",
       bottomLeft: "/redesign/healthcare/rcm.webp",
       tall: "/redesign/healthcare/admin.webp",
-      alt: ["Medical billing specialist at work", "Revenue cycle specialist on a call", "Healthcare administrator"],
+      alt: ["Three medical professionals smiling in scrubs", "Specialist on a phone call reviewing paperwork", "Smiling healthcare professional with her arms crossed"],
     },
     cards: {
       shortlist: { label: "Shortlist in", value: "48 hours" },

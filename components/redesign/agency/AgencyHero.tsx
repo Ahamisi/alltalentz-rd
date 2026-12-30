@@ -147,7 +147,7 @@ export default function AgencyHero() {
 
       {/* Desktop */}
       <div className="desk-zoom relative hidden h-[820px] lg:block">
-        <Image src="/redesign/agency/hero.webp" alt="A team working together at sunset" fill priority sizes="100vw" className="object-cover" />
+        <Image src="/redesign/agency/hero.webp" alt="A smiling team working together around a laptop" fill priority sizes="100vw" className="object-cover" />
         <span aria-hidden className="absolute inset-x-0 top-0 h-[180px] bg-[linear-gradient(180deg,rgba(255,247,237,0.85),rgba(255,247,237,0))]" />
         <div className="absolute inset-y-0 left-1/2 w-[1440px] -translate-x-1/2">
           <span aria-hidden className="absolute left-[116px] top-[100px] h-px w-[1208px] bg-white/60" />
@@ -157,7 +157,7 @@ export default function AgencyHero() {
           <div className="absolute left-[116px] top-[508px]">
             <TeamCard />
           </div>
-          <div className="absolute left-[1000px] top-[280px]">
+          <div className="absolute left-[1000px] top-[432px]">
             <Pulse />
             <svg width="31" height="47" viewBox="0 0 31 47" fill="none" aria-hidden className="absolute left-[11px] top-[22px]">
               <path d="M0.6 0V46.4H31" stroke="#fff" strokeWidth="1.2" strokeDasharray="3 3" />

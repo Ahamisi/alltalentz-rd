@@ -452,3 +452,17 @@ Desktop 632:21817 (1440×5373, exact), mobile 1036:30002 (390×9444; ours is 927
 - Deployment times disagree and are kept as they are: "under 48 hours" in the hero, "within 2 weeks" on the Call Center
   card and in the page description, "within 7 days" elsewhere on the site. To be decided.
 - `components/redesign/Icon.tsx` (Figma's Linear icons) is shared with Internship.
+
+## Real photos (2026-12-30)
+
+The designer replaced the AI-generated photos in Figma with real ones. Ours were re-exported with Figma's crops.
+
+- Changed: the hero photos on Home, Hire Talentz, the six industry pages, Our Solutions, Agency, Company, Global,
+  Success Stories, Resources, Get Talentz, PDP, Internship and Pricing, plus the Hire Talentz tiles and industry avatars.
+- Home: people are now transparent cut-outs, the dots moved to Figma's new spots, and each slide has its own wash colour.
+  Technology's laptop is cut off in the source photo, so its edge fades out on wide screens.
+- Agency: the "Dedicated account manager" dot moved to y 432.
+- Unchanged in Figma, so unchanged here: story and article cards, review avatars, role cards, talent profiles, vetting
+  faces, PDP highlights and steps, testimonials, pricing roles.
+- Not applied: Figma's Blog post images (ours come from Sanity) and Leadership stock photos (ours are the real team).
+- Changed from Figma: the card over the Home photo on phones sits 60px lower, off the faces.

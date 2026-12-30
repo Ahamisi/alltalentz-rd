@@ -22,13 +22,13 @@ export const pestControl: IndustryContent = {
     underline: { left: 185, top: 230, width: 307 },
     sub: "Free your field team. Let us handle the admin.",
     cta: CTA,
-    avatars: ["1c7c75b729", "93caf7260f", "6a7c1a6c72", "28ad234724"],
+    avatars: ["56fa564df7", "f04d600126", "fe7e2e3695", "e4c0a07122"],
     stat: { value: "48 h", label: "to your first vetted shortlist" },
     photos: {
       topLeft: "/redesign/pest/scheduling.webp",
       bottomLeft: "/redesign/pest/service.webp",
       tall: "/redesign/pest/team.webp",
-      alt: ["Scheduling team at work", "Customer service agent on a call", "Pest control team"],
+      alt: ["Scheduling team talking at their desks", "Customer service agent smiling on a headset call", "Pest control technician in protective gear"],
     },
     cards: {
       shortlist: { label: "Shortlist in", value: "48 hours" },

@@ -21,13 +21,13 @@ export const finance: IndustryContent = {
     underline: { left: 293, top: 168, width: 200 },
     sub: "Clean books. Healthy cash flow. Lower costs.",
     cta: CTA,
-    avatars: ["1c7c75b729", "b55bab7bb5", "9d4130ed81", "3c041ecf06"],
+    avatars: ["56fa564df7", "8cfc7c869f", "cad6fa652f", "70c2d02f80"],
     stat: { value: "48 h", label: "to your first vetted shortlist" },
     photos: {
       topLeft: "/redesign/finance/review.webp",
       bottomLeft: "/redesign/finance/bookkeeper.webp",
       tall: "/redesign/finance/team.webp",
-      alt: ["Finance professionals reviewing reports", "Bookkeeper at work", "Finance team"],
+      alt: ["Two finance professionals reviewing work at a laptop", "Bookkeeper going through paperwork at his desk", "Finance team looking at a tablet together"],
     },
     cards: {
       shortlist: { label: "Shortlist in", value: "48 hours" },

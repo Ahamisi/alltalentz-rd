@@ -21,13 +21,13 @@ export const construction: IndustryContent = {
     underline: { left: 116, top: 230, width: 323 },
     sub: "Keep your bids moving. Keep your back office lean.",
     cta: CTA,
-    avatars: ["1c7c75b729", "13ed8ee28c", "c448bdb93b", "6de6e2be20"],
+    avatars: ["56fa564df7", "c39e8e0c17", "4e2f7b756a", "a349ec5a4d"],
     stat: { value: "48 h", label: "to your first vetted shortlist" },
     photos: {
       topLeft: "/redesign/construction/estimating.webp",
       bottomLeft: "/redesign/construction/admin.webp",
       tall: "/redesign/construction/site.webp",
-      alt: ["Estimating team reviewing plans", "Project administrator at work", "Site team"],
+      alt: ["Site crew in hard hats reviewing plans", "Two construction professionals holding a blueprint", "Project lead in a hard hat reading plans"],
     },
     cards: {
       shortlist: { label: "Shortlist in", value: "48 hours" },

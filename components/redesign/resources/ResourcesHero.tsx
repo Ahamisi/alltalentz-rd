@@ -24,7 +24,7 @@ const TOPICS: {
   {
     tag: "Tech",
     lines: ["Hire AI talent", "without the", "salary overhead"],
-    img: "4f73892a2b",
+    img: "tech",
     bg: "#F7C531",
     x: 52.8,
     y: 480.3,
@@ -34,7 +34,7 @@ const TOPICS: {
   {
     tag: "Healthcare",
     lines: ["Cut denials", "with dedicated", "billing teams"],
-    img: "ec37b7b337",
+    img: "healthcare",
     bg: "#17110C",
     dark: true,
     x: 273.3,
@@ -45,7 +45,7 @@ const TOPICS: {
   {
     tag: "Finance",
     lines: ["Clean books,", "healthy", "cash flow"],
-    img: "3c041ecf06",
+    img: "finance",
     bg: "#F99621",
     x: 494.3,
     y: 550.1,
@@ -55,7 +55,7 @@ const TOPICS: {
   {
     tag: "Construction",
     lines: ["Win more bids", "with faster", "estimates"],
-    img: "6de6e2be20",
+    img: "construction",
     bg: "#17110C",
     dark: true,
     x: 715.8,
@@ -66,7 +66,7 @@ const TOPICS: {
   {
     tag: "Legal",
     lines: ["Meet every", "filing deadline"],
-    img: "d861c6f5df",
+    img: "legal",
     bg: "#F7C531",
     x: 938,
     y: 544.8,
@@ -76,7 +76,7 @@ const TOPICS: {
   {
     tag: "Pest Control",
     lines: ["Free your", "field team"],
-    img: "28ad234724",
+    img: "pest",
     bg: "#17110C",
     dark: true,
     x: 1160.7,
@@ -97,7 +97,7 @@ function Topic({ t, pick }: { t: (typeof TOPICS)[number]; pick: (i: Industry) =>
     >
       <span className="absolute inset-x-0 bottom-0 h-[174px]">
         <Image
-          src={`/redesign/people/${t.img}.webp`}
+          src={`/redesign/resources/topic-${t.img}.webp`}
           alt=""
           fill
           sizes="230px"

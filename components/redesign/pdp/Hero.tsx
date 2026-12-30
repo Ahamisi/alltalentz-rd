@@ -158,7 +158,7 @@ const CARDS: {
     m: 3,
     body: (
       <Photo
-        src="/redesign/pdp/training.webp"
+        src="/redesign/pdp/hero-training.webp"
         tag="Training"
         title={
           <>
@@ -208,7 +208,7 @@ const CARDS: {
     m: 4,
     body: (
       <Photo
-        src="/redesign/pdp/certification.webp"
+        src="/redesign/pdp/hero-certification.webp"
         tag="Certification"
         title={
           <>
@@ -233,12 +233,12 @@ const CARDS: {
       <>
         <span className="absolute inset-x-[12px] top-[12px] h-[170px] overflow-hidden rounded-[16px]">
           <Image
-            src="/redesign/pdp/placement.webp"
+            src="/redesign/pdp/hero-placement.webp"
             alt=""
             fill
             priority
             sizes="256px"
-            className="object-cover object-[50%_18%]"
+            className="object-cover"
           />
         </span>
         <a

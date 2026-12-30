@@ -9,37 +9,39 @@ import { ROUTES } from "@/lib/redesign/routes";
 // Figma has no motion here: the photo pills open one after the other on load.
 
 const SUB = "See how companies across the U.S. are working smarter with All Talentz.";
-const P = "/redesign/people/";
+const P = "/redesign/stories/";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 const PILLS = [
   {
-    src: "/redesign/global/w1.webp",
-    alt: "Two colleagues reviewing files together",
+    src: `${P}hero-top.webp`,
+    alt: "Three medical professionals in scrubs",
     x: 0,
     y: 0,
     w: 230,
     h: 140,
   },
   {
-    src: "/redesign/stories/hero-desk.webp",
-    alt: "Bookkeeper working through receipts at a laptop",
+    src: `${P}hero-desk.webp`,
+    mobile: `${P}hero-desk-mobile.webp`,
+    alt: "Bookkeeper going through paperwork at his desk",
     x: 0,
     y: 156,
     w: 230,
     h: 330,
   },
   {
-    src: "/redesign/stories/hero-team.webp",
-    alt: "Three healthcare workers in scrubs",
+    src: `${P}hero-team.webp`,
+    mobile: `${P}hero-team-mobile.webp`,
+    alt: "Smiling healthcare professional with her arms crossed",
     x: 246,
     y: 0,
     w: 230,
     h: 486,
   },
   {
-    src: "/redesign/stories/hero-beanie.webp",
-    alt: "Smiling professional in a yellow beanie",
+    src: `${P}hero-yellow.webp`,
+    alt: "Professional with glasses in a yellow jumper",
     x: 246,
     y: 270,
     w: 230,
@@ -52,8 +54,8 @@ const STATS = [
   { v: "48 h", l: "To shortlist" },
   { v: "6", l: "Industries served" },
 ];
-const ROW = ["5ead287204", "d8a6306c8c", "b55bab7bb5", "803e3d9f18"];
-const rowSrc = (h: string) => (h === "d8a6306c8c" ? "/redesign/global/p2.webp" : `${P}${h}.webp`);
+// Figma crops these tighter on desktop than on mobile.
+const ROW = [1, 2, 3, 4];
 
 const CTA =
   "inline-flex h-[60px] w-[166px] items-center justify-center rounded-full bg-[#18181B] text-[16px] font-medium leading-[24px] text-white transition-colors duration-200 hover:bg-[#3F3F46]";
@@ -110,10 +112,10 @@ function MobilePhoto({ i, h }: { i: number; h: number }) {
   return (
     <Pill i={i} className="relative flex-1 rounded-[16px]" style={{ height: h }}>
       <Image
-        src={PILLS[i].src}
+        src={PILLS[i].mobile ?? PILLS[i].src}
         alt={PILLS[i].alt}
         fill
-        sizes="50vw"
+        sizes="205px"
         className="object-cover"
         priority={i !== 1}
       />
@@ -134,12 +136,12 @@ export default function StoriesHero() {
           <Link href={ROUTES.getTalentz} className={CTA}>
             Get Talentz
           </Link>
-          <div className="flex h-[216px] items-start gap-[10px]">
+          <div className="flex h-[216px] max-w-[420px] items-start gap-[10px]">
             <MobilePhoto i={0} h={101} />
             <MobilePhoto i={2} h={216} />
           </div>
           <Badge />
-          <div className="flex h-[216px] items-start gap-[10px]">
+          <div className="flex h-[216px] max-w-[420px] items-start gap-[10px]">
             <MobilePhoto i={1} h={216} />
             <MobilePhoto i={3} h={156} />
           </div>
@@ -156,10 +158,16 @@ export default function StoriesHero() {
             ))}
           </dl>
           <a href="#stories" className="flex flex-col gap-[12px]">
-            <span className="grid grid-cols-3 gap-[10px]">
+            <span className="grid max-w-[420px] grid-cols-3 gap-[10px]">
               {ROW.map((h) => (
                 <span key={h} className="relative aspect-square overflow-hidden rounded-full">
-                  <Image src={rowSrc(h)} alt="" fill sizes="107px" className="object-cover" />
+                  <Image
+                    src={`${P}row-${h}-mobile.webp`}
+                    alt=""
+                    fill
+                    sizes="134px"
+                    className="object-cover"
+                  />
                 </span>
               ))}
             </span>
@@ -210,10 +218,10 @@ export default function StoriesHero() {
               <Stat {...STATS[0]} />
               <Stat {...STATS[1]} />
               <span className="flex">
-                {["88d94bdc63", "c355402c36", "2249672ede"].map((h, i) => (
+                {[1, 2, 3].map((h, i) => (
                   <Image
                     key={h}
-                    src={`${P}${h}.webp`}
+                    src={`${P}stat-${h}.webp`}
                     alt=""
                     width={80}
                     height={80}
@@ -273,9 +281,9 @@ export default function StoriesHero() {
   );
 }
 
-const RowPhoto = ({ h }: { h: string }) => (
+const RowPhoto = ({ h }: { h: number }) => (
   <Image
-    src={rowSrc(h)}
+    src={`${P}row-${h}.webp`}
     alt=""
     width={128}
     height={128}

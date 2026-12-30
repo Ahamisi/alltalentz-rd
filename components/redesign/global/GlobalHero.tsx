@@ -9,43 +9,51 @@ import Image from "next/image";
 
 type Print = { src: string; alt: string; x: number; y: number; w: number; h: number; r: number };
 
-const WOMAN_TEE = "Smiling professional with curly hair in a white T-shirt";
-const MAN_SHIRT = "Professional with a moustache in a patterned shirt";
-const WOMAN_BLOUSE = "Professional resting her chin on her hand";
-const MAN_BEANIE = "Smiling professional in a yellow beanie";
-const WOMAN_RED = "Professional in a red jumper celebrating";
-const MAN_PROFILE = "Professional laughing in profile";
+const CURLS = "Smiling professional with long curly hair in a mustard jumper";
+const DENIM = "Smiling professional in a denim jacket";
+const LAPTOP = "Smiling professional in a white T-shirt holding a laptop";
+const YELLOW = "Professional with glasses in a yellow jumper";
+const SCARF = "Smiling professional in a blue shirt and orange scarf";
+const CHECKS = "Smiling professional in a checked shirt typing on a laptop";
 
 // Figma transforms: rotated about the top-left corner.
 const BACK: Print[] = [
-  { src: "p1", alt: WOMAN_TEE, x: -20, y: 410, w: 250, h: 290, r: 5 },
-  { src: "p2", alt: MAN_SHIRT, x: 224, y: 416, w: 250, h: 300, r: -3 },
-  { src: "p3", alt: WOMAN_BLOUSE, x: 470, y: 406, w: 280, h: 320, r: 2 },
-  { src: "p4", alt: MAN_BEANIE, x: 740, y: 414, w: 260, h: 300, r: -4 },
-  { src: "p5", alt: WOMAN_RED, x: 990, y: 402, w: 260, h: 300, r: 3 },
-  { src: "p6", alt: MAN_PROFILE, x: 1230, y: 418, w: 250, h: 300, r: -5 },
+  { src: "back-1", alt: CURLS, x: -20, y: 410, w: 250, h: 290, r: 5 },
+  { src: "back-2", alt: DENIM, x: 224, y: 416, w: 250, h: 300, r: -3 },
+  { src: "back-3", alt: LAPTOP, x: 470, y: 406, w: 280, h: 320, r: 2 },
+  { src: "back-4", alt: YELLOW, x: 740, y: 414, w: 260, h: 300, r: -4 },
+  { src: "back-5", alt: SCARF, x: 990, y: 402, w: 260, h: 300, r: 3 },
+  { src: "back-6", alt: CHECKS, x: 1230, y: 418, w: 250, h: 300, r: -5 },
 ];
 // Repeats outside the 1440 frame, so the row still reaches the edges of wide windows.
 const WIDE: Print[] = [
-  { src: "p5", alt: "", x: -540, y: 404, w: 260, h: 300, r: 3 },
-  { src: "p4", alt: "", x: -292, y: 420, w: 260, h: 300, r: -3 },
-  { src: "p3", alt: "", x: 1488, y: 400, w: 260, h: 300, r: 3 },
-  { src: "p2", alt: "", x: 1736, y: 420, w: 260, h: 300, r: -4 },
+  { src: "back-5", alt: "", x: -540, y: 404, w: 260, h: 300, r: 3 },
+  { src: "back-4", alt: "", x: -292, y: 420, w: 260, h: 300, r: -3 },
+  { src: "back-3", alt: "", x: 1488, y: 400, w: 260, h: 300, r: 3 },
+  { src: "back-2", alt: "", x: 1736, y: 420, w: 260, h: 300, r: -4 },
 ];
 const FRONT: Print[] = [
   {
-    src: "w1",
-    alt: "Two colleagues reviewing files together",
+    src: "front-1",
+    alt: "Three medical professionals in scrubs",
     x: 110,
     y: 610,
     w: 190,
     h: 170,
     r: 6,
   },
-  { src: "w3", alt: "Three healthcare workers in scrubs", x: 620, y: 624, w: 160, h: 180, r: 4 },
   {
-    src: "w5",
-    alt: "Support agent with a headset at two monitors",
+    src: "front-2",
+    alt: "Healthcare team smiling with their arms crossed",
+    x: 620,
+    y: 624,
+    w: 160,
+    h: 180,
+    r: 4,
+  },
+  {
+    src: "front-3",
+    alt: "Specialist on a phone call reviewing paperwork",
     x: 1110,
     y: 610,
     w: 190,
@@ -53,8 +61,8 @@ const FRONT: Print[] = [
     r: 5,
   },
   {
-    src: "w2",
-    alt: "Estimator in a hard hat holding a tablet",
+    src: "front-4",
+    alt: "Smiling construction professional in a hard hat",
     x: 380,
     y: 646,
     w: 180,
@@ -62,8 +70,8 @@ const FRONT: Print[] = [
     r: -5,
   },
   {
-    src: "w4",
-    alt: "Customer service professional on a headset call",
+    src: "front-5",
+    alt: "Smiling customer service professional with a headset",
     x: 860,
     y: 650,
     w: 180,

@@ -238,7 +238,7 @@ export default function Hero() {
           <div className="relative mt-[16px] aspect-square max-lg:overflow-hidden max-lg:rounded-[20px] lg:absolute lg:left-[761px] lg:top-[185px] lg:mt-0 lg:h-[700px] lg:w-[700px]">
             <Image
               src="/redesign/pricing/hero.webp"
-              alt="Smiling professional holding an open laptop"
+              alt="Smiling professional in a striped shirt holding a laptop"
               fill
               priority
               sizes="(min-width: 1024px) 700px, 100vw"
